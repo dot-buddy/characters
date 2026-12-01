@@ -20,6 +20,12 @@ Characters people drew for [Dot Buddy](https://github.com/doldoldol21/dot-buddy)
 | <img src="packs/teacup/preview.gif" width="220" alt="Teacup"> | **Teacup** <img src="site/official.svg" width="14" height="14" alt="Official" title="Official: drawn by the Dot Buddy team"><br>A little teacup that steams while it waits. | [@doldoldol21](https://github.com/doldoldol21) | CC-BY-4.0 |
 <!-- gallery:end -->
 
+## Supporter characters
+
+Made only for sponsors. [Sponsor Dot Buddy](https://github.com/sponsors/doldoldol21) and you get all of them, and new ones show up for you first.
+
+<table><tr><td align="center" width="20%"><img src="supporters/bean.gif" width="150" alt="Bean"><br><b>Bean</b></td><td align="center" width="20%"><img src="supporters/goldbean.gif" width="150" alt="Golden Bean"><br><b>Golden Bean</b></td><td align="center" width="20%"><img src="supporters/gem.gif" width="150" alt="Gem"><br><b>Gem</b></td><td align="center" width="20%"><img src="supporters/disco.gif" width="150" alt="Disco Ball"><br><b>Disco Ball</b></td><td align="center" width="20%"><img src="supporters/star.gif" width="150" alt="Twinkle Star"><br><b>Twinkle Star</b></td></tr></table>
+
 ## Artists
 
 Thank you to everyone who drew a character for the gallery. Draw one and you'll be here too.

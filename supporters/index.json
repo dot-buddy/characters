@@ -1,0 +1,60 @@
+{
+  "_note": "Supporter-only characters shown on the gallery site and in the README. Only the previews live here; the packs are given to sponsors.",
+  "characters": [
+    {
+      "id": "bean",
+      "names": {
+        "ko": "원두",
+        "en": "Bean"
+      },
+      "description": "A roasted coffee bean, for the people who bought Dot Buddy a coffee.",
+      "descriptions": {
+        "ko": "도트 친구에게 커피를 사 준 분들께 드리는 원두"
+      }
+    },
+    {
+      "id": "goldbean",
+      "names": {
+        "ko": "금빛 원두",
+        "en": "Golden Bean"
+      },
+      "description": "A golden coffee bean that shines, for supporters.",
+      "descriptions": {
+        "ko": "후원해 주신 분들께 드리는 반짝이는 금빛 원두"
+      }
+    },
+    {
+      "id": "gem",
+      "names": {
+        "ko": "보석",
+        "en": "Gem"
+      },
+      "description": "A cut gem with a sparkle, for supporters.",
+      "descriptions": {
+        "ko": "후원해 주신 분들께 드리는 반짝이는 보석"
+      }
+    },
+    {
+      "id": "disco",
+      "names": {
+        "ko": "디스코볼",
+        "en": "Disco Ball"
+      },
+      "description": "A mirror ball that throws coloured glints, for supporters.",
+      "descriptions": {
+        "ko": "후원해 주신 분들께 드리는 색 조각이 반짝이는 디스코볼"
+      }
+    },
+    {
+      "id": "star",
+      "names": {
+        "ko": "반짝별",
+        "en": "Twinkle Star"
+      },
+      "description": "A chubby gold star that twinkles, for supporters.",
+      "descriptions": {
+        "ko": "후원해 주신 분들께 드리는 통통한 반짝별"
+      }
+    }
+  ]
+}

@@ -8,6 +8,12 @@
 
 <p align="center"><a href="https://github.com/sponsors/doldoldol21"><img src="site/sponsor.ko.gif" width="560" alt="도트 친구를 후원하면 후원자 전용 캐릭터를 드려요"></a></p>
 
+## 후원자 캐릭터
+
+후원해 주신 분들께만 드리는 캐릭터예요. [도트 친구를 후원](https://github.com/sponsors/doldoldol21)하시면 전부 받을 수 있고, 새 캐릭터도 가장 먼저 받아요.
+
+<table><tr><td align="center" width="20%"><img src="supporters/bean.gif" width="150" alt="Bean"><br><b>원두</b></td><td align="center" width="20%"><img src="supporters/goldbean.gif" width="150" alt="Golden Bean"><br><b>금빛 원두</b></td><td align="center" width="20%"><img src="supporters/gem.gif" width="150" alt="Gem"><br><b>보석</b></td><td align="center" width="20%"><img src="supporters/disco.gif" width="150" alt="Disco Ball"><br><b>디스코볼</b></td><td align="center" width="20%"><img src="supporters/star.gif" width="150" alt="Twinkle Star"><br><b>반짝별</b></td></tr></table>
+
 ## 그려 주신 분들
 
 갤러리에 캐릭터를 그려 주신 분들, 고마워요. 하나 그려 올리면 여기에 함께 나와요.

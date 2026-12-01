@@ -4,7 +4,8 @@
     python3 scripts/site.py [out_dir]      # default _site
 
 One page in English (/) and one in Korean (/ko/). Each pack gets its preview and a zip of its files
-(<id>.zip, one folder inside) that people can drop on their pet to install. CI runs this after the gallery
+(<id>.zip, one folder inside) that people can drop on their pet to install. Below the gallery, a showcase of the
+supporter-only characters (supporters/index.json + previews; their packs are not here, they go to sponsors). CI runs this after the gallery
 is updated on main (.github/workflows/packs.yml). Standard library only.
 """
 import html, json, os, shutil, sys, zipfile
@@ -23,13 +24,17 @@ TEXT = {
                search="Search", by="by", fan="Fan art of {}", get="Download zip", add="Add your character", app="Get Dot Buddy",
                other="한국어", other_href="ko/", count="{} characters", empty="No match", report="Report a character",
                like="Like it on GitHub (❤️ or 👍)", official="Official: drawn by the Dot Buddy team", newest="Newest", popular="Most liked", sort="Sort",
-               sponsor="Sponsor Dot Buddy and get supporter-only characters", foot="Each character keeps the license its author chose. The original characters behind fan art belong to their owners."),
+               sponsor="Sponsor Dot Buddy and get supporter-only characters", sup="Supporter characters", sup_nav="Supporters",
+               sup_lede="Made only for sponsors. Sponsor Dot Buddy and you get all of them, and new ones show up for you first.",
+               sup_tag="Supporters only", sup_get="Sponsor to get", foot="Each character keeps the license its author chose. The original characters behind fan art belong to their owners."),
     "ko": dict(title="도트 친구 캐릭터", lede="코딩 에이전트가 끝나면 알려 주는 맥 바탕화면 도트 펫, 도트 친구에 쓸 수 있게 사람들이 그린 캐릭터예요.",
                how="앱에서 펫을 오른쪽 클릭 → 캐릭터 → <b>다른 캐릭터 받기…</b> 로 받거나, 여기서 zip 을 받아 펫에 끌어다 놓아도 돼요.",
                search="검색", by="그린 사람", fan="팬아트 · 원작 {}", get="zip 받기", add="내 캐릭터 올리기", app="도트 친구 받기",
                other="English", other_href="../", count="캐릭터 {}개", empty="맞는 캐릭터가 없어요", report="캐릭터 신고",
                like="GitHub에서 좋아요 누르기 (❤️ 또는 👍)", official="공식: 도트 친구 팀이 그린 캐릭터", newest="최신순", popular="인기순", sort="정렬",
-               sponsor="도트 친구를 후원하면 후원자 전용 캐릭터를 드려요", foot="캐릭터마다 그린 사람이 고른 라이선스를 따라요. 팬아트의 원작 캐릭터 권리는 원작자에게 있어요."),
+               sponsor="도트 친구를 후원하면 후원자 전용 캐릭터를 드려요", sup="후원자 캐릭터", sup_nav="후원자 캐릭터",
+               sup_lede="후원해 주신 분들께만 드리는 캐릭터예요. 후원하시면 전부 받을 수 있고, 새 캐릭터도 가장 먼저 받아요.",
+               sup_tag="후원자 전용", sup_get="후원하고 받기", foot="캐릭터마다 그린 사람이 고른 라이선스를 따라요. 팬아트의 원작 캐릭터 권리는 원작자에게 있어요."),
 }
 
 CSS = """
@@ -72,13 +77,18 @@ h1 { font-size: 36px; line-height: 1.2; margin: 8px 0 8px; }
 .card .get:focus-visible, .bar input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .empty { color: var(--muted); }
 footer { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.showcase { margin: 56px 0 0; padding: 24px 0 0; border-top: 1px solid var(--line); scroll-margin-top: 64px; }
+.showcase > h2 { font-size: 26px; margin: 0 0 4px; }
+.showcase .lede { margin: 0 0 20px; }
+.showcase .grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.card .tag { font-size: 12px; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 1px 8px; align-self: flex-start; }
 .sponsor { display: block; max-width: 560px; margin: 4px 0 24px; } .sponsor img { display: block; width: 100%; height: auto; image-rendering: pixelated; border-radius: 8px; }
 @media (max-width: 600px) { h1 { font-size: 28px; } header nav a.long { display: none; } }
 """
 
 JS = """
-const q = document.getElementById('q'), cards = [...document.querySelectorAll('.card')], count = document.getElementById('count'), empty = document.getElementById('empty');
-const sort = document.getElementById('sort'), grid = document.querySelector('.grid');
+const grid = document.getElementById('packs'), q = document.getElementById('q'), cards = [...grid.querySelectorAll('.card')], count = document.getElementById('count'), empty = document.getElementById('empty');
+const sort = document.getElementById('sort');
 sort.addEventListener('change', () => {
   const by = sort.value === 'popular' ? (a, b) => (b.dataset.likes - a.dataset.likes) || b.dataset.added.localeCompare(a.dataset.added) : (a, b) => b.dataset.added.localeCompare(a.dataset.added);
   for (const c of [...cards].sort(by)) grid.appendChild(c);
@@ -91,7 +101,24 @@ q.addEventListener('input', () => {
 """
 
 
-def page(lang, packs, prefix):
+def showcase(lang, sups, prefix):
+    """Supporter-only characters: preview, name and line, and the way to get them (sponsoring), no download."""
+    if not sups:
+        return ""
+    t, e = TEXT[lang], html.escape
+    sponsor = "https://github.com/sponsors/doldoldol21"
+    cards = []
+    for c in sups:
+        name = c["names"].get(lang) or c["names"]["en"]
+        about = c.get("descriptions", {}).get(lang) or c.get("description", "")
+        cards.append(f'<article class="card"><div class="pic"><img src="{prefix}supporters/{e(c["id"])}.gif" alt="{e(name)}" loading="lazy"></div>'
+                     f'<div class="body"><h2>{e(name)}</h2><span class="tag">{t["sup_tag"]}</span><p>{e(about)}</p>'
+                     f'<div class="acts"><a class="get" href="{sponsor}">{t["sup_get"]}</a></div></div></article>')
+    return (f'<section class="showcase" id="supporters"><h2>{t["sup"]}</h2><p class="lede">{e(t["sup_lede"])}</p>'
+            f'<div class="grid">\n{chr(10).join(cards)}\n</div></section>')
+
+
+def page(lang, packs, prefix, sups=()):
     t, e = TEXT[lang], html.escape
     mark = (ROOT / "site" / "official.svg").read_text(encoding="utf-8").replace("<title>Official</title>", "")   # the pixel check (title comes from the span)
     cards = []
@@ -131,7 +158,7 @@ def page(lang, packs, prefix):
 <body>
 <header>
   <a class="name" href="{url}"><img src="{ICON}" alt="">{t["title"]}</a>
-  <nav><a href="{t["other_href"]}">{t["other"]}</a><a class="long" href="{APP}">{t["app"]}</a><a href="https://github.com/{REPO}">GitHub</a></nav>
+  <nav><a href="#supporters">{t["sup_nav"]}</a><a href="{t["other_href"]}">{t["other"]}</a><a class="long" href="{APP}">{t["app"]}</a><a href="https://github.com/{REPO}">GitHub</a></nav>
 </header>
 <main>
 <h1>{t["title"]}</h1>
@@ -144,10 +171,11 @@ def page(lang, packs, prefix):
   <select id="sort" aria-label="{t["sort"]}"><option value="newest">{t["newest"]}</option><option value="popular">{t["popular"]}</option></select>
   <a class="add" href="https://github.com/{REPO}/blob/main/{"README.ko.md" if lang == "ko" else "README.md"}#{"내-캐릭터-올리기" if lang == "ko" else "share-your-character"}">{t["add"]}</a>
 </div>
-<div class="grid">
+<div class="grid" id="packs">
 {chr(10).join(cards)}
 </div>
 <p class="empty" id="empty" hidden>{t["empty"]}</p>
+{showcase(lang, sups, prefix)}
 </main>
 <footer>{t["foot"]} <a href="https://github.com/{REPO}/issues/new?template=report_character.yml">{t["report"]}</a></footer>
 <script>{JS}</script>
@@ -172,8 +200,14 @@ def main():
         with zipfile.ZipFile(out / f'{p["id"]}.zip', "w", zipfile.ZIP_DEFLATED) as z:   # only the files the index lists (what the app would install)
             for f in p["files"]:
                 z.write(src / f["name"], f'{p["id"]}/{f["name"]}')
-    (out / "index.html").write_text(page("en", packs, ""))
-    (out / "ko" / "index.html").write_text(page("ko", packs, "../"))
+    sf = ROOT / "supporters" / "index.json"
+    sups = json.load(open(sf, encoding="utf-8"))["characters"] if sf.exists() else []
+    if sups:
+        (out / "supporters").mkdir()
+        for c in sups:
+            shutil.copy(ROOT / "supporters" / f'{c["id"]}.gif', out / "supporters" / f'{c["id"]}.gif')
+    (out / "index.html").write_text(page("en", packs, "", sups))
+    (out / "ko" / "index.html").write_text(page("ko", packs, "../", sups))
     for f in sorted((ROOT / "site").glob("*")):                                       # files served as they are (the Search Console check, the social preview image)
         if f.is_file():
             shutil.copy(f, out / f.name)
