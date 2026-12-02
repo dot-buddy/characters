@@ -1,6 +1,8 @@
 # 도트 친구 캐릭터
 
-[English](README.md) | 한국어 | **[갤러리 보기](https://dot-buddy.github.io/characters/ko/)**
+[English](README.md) | 한국어
+
+[앱](https://github.com/doldoldol21/dot-buddy/blob/main/README.ko.md) · **캐릭터** · [갤러리](https://dot-buddy.github.io/characters/ko/)
 
 [도트 친구](https://github.com/doldoldol21/dot-buddy)(Dot Buddy)에 쓸 수 있게 사람들이 그린 캐릭터예요. 도트 친구는 코딩 에이전트가 끝나면 알려 주는 맥 바탕화면 도트 펫이에요.
 

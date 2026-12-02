@@ -1,6 +1,8 @@
 # Dot Buddy characters
 
-English | [한국어](README.ko.md) | **[Browse the gallery](https://dot-buddy.github.io/characters/)**
+English | [한국어](README.ko.md)
+
+[App](https://github.com/doldoldol21/dot-buddy) · **Characters** · [Gallery](https://dot-buddy.github.io/characters/)
 
 Characters people drew for [Dot Buddy](https://github.com/doldoldol21/dot-buddy), the pixel desktop pet that tells you when your coding agent is done.
 
