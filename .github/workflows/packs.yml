@@ -6,6 +6,8 @@ name: Packs
 # Every Monday: check every pack against the app's latest main, so a change in the app that breaks a pack shows up here
 # even when nobody opens a pull request (a failed scheduled run emails the maintainers).
 # Every day: count the likes (❤️ or 👍 on each pack's discussion) into packs/index.json and publish the site again.
+# Every hour: count the likes only (no app build), and run the publish job when a count changed. The gallery also asks
+# GitHub for live counts, but without a token that fails behind a shared IP (an office) once 60 requests an hour are used.
 on:
   pull_request:
   push:
@@ -13,6 +15,7 @@ on:
   schedule:
     - cron: "17 3 * * 1"
     - cron: "41 4 * * *"
+    - cron: "23 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -63,6 +66,28 @@ jobs:
           name: previews
           path: ${{ runner.temp }}/previews
           if-no-files-found: ignore
+
+  likes:
+    name: Count likes
+    if: github.event_name == 'schedule' && github.event.schedule == '23 * * * *'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      discussions: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Likes
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/packs.py likes
+      - name: Publish when a count changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet packs/index.json; then echo "no change"; exit 0; fi
+          git diff packs/index.json
+          gh workflow run packs.yml --ref main
 
   publish:
     name: Update the gallery and the site
