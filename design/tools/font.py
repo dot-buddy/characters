@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Dot Buddy Pixel (draft): chunky 10-dot caps, 2-dot stems and bars, rounded outer corners like the characters' outlines.
+# Dot Buddy Pixel (draft): 16 dots to the em, so it is sharp at 16 px and its multiples. Chunky 10-dot caps, 2-dot stems and bars, rounded outer corners like the characters' outlines.
 # <python with fontTools> design/tools/font.py  → design/font/DotBuddyPixel.ttf (caps, digits, a few marks and Hangul: the 2,350 KS X 1001 syllables from design/tools/hangul.py; lowercase types caps)
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
@@ -58,9 +58,23 @@ G = {
 ')': "##..|.##.|..##|..##|..##|..##|..##|..##|.##.|##..",
 '/': "....##|....##|...##.|...##.|..##..|..##..|.##...|.##...|##....|##....",
 '~': "........|........|........|.###..##|########|##..###.|........|........|........|........",
+'"': "##.##|##.##|##.##|.....|.....|.....|.....|.....|.....|.....",
+'…': "........|........|........|........|........|........|........|........|##.##.##|##.##.##",
+'%': "##....##|##...###|....###.|...###..|..###...|.###....|###.....|##......|......##|......##",
+'#': ".##..##.|.##..##.|########|########|.##..##.|.##..##.|########|########|.##..##.|.##..##.",
+'=': "......|......|######|######|......|......|######|######|......|......",
+';': "..|..|##|##|..|..|..|..|##|##|.#",
+'→': "..........|.....##...|......##..|.......##.|##########|##########|.......##.|......##..|.....##...|..........",
+'_': "........|........|........|........|........|........|........|........|########|########",
+'*': "..##..|######|.####.|##..##|......|......|......|......|......|......",
+'[': "####|####|##..|##..|##..|##..|##..|##..|####|####",
+']': "####|####|..##|..##|..##|..##|..##|..##|####|####",
+'<': "....##|...##.|..##..|.##...|##....|##....|.##...|..##..|...##.|....##",
+'>': "##....|.##...|..##..|...##.|....##|....##|...##.|..##..|.##...|##....",
 '♥': ".###..###.|##########|##########|##########|.########.|..######..|...####...|....##....|..........|..........",
 }
 U, CAP, GAP = 80, 10, 2                     # one dot = 80 units, caps 800 units tall, 2 dots between letters
+EM = 16 * U                                 # 16 dots to the em: at 16 px (or 32, 48…) every dot lands on whole pixels
 
 def rects(rows):
     # horizontal runs, merged downward when the same run continues on the next row
@@ -99,13 +113,13 @@ for ch in hangul.ksx1001() + [chr(c) for c in range(0x3131, 0x3164)]:   # Hangul
     n = f'u{ord(ch):04X}'; names.append(n)
     glyphs[n] = glyph(hangul.glyph(ch), 13); metrics[n] = ((hangul.N + GAP) * U, 0); cmap[ord(ch)] = n
 
-fb = FontBuilder(1000, isTTF=True)
+fb = FontBuilder(EM, isTTF=True)
 fb.setupGlyphOrder(names); fb.setupCharacterMap(cmap); fb.setupGlyf(glyphs); fb.setupHorizontalMetrics(metrics)
-fb.setupHorizontalHeader(ascent=1100, descent=-200)
-fb.setupNameTable({'familyName': 'Dot Buddy Pixel', 'styleName': 'Regular', 'version': 'Version 0.1 draft', 'uniqueFontIdentifier': 'DotBuddyPixel-Regular-0.1', 'psName': 'DotBuddyPixel-Regular',
+fb.setupHorizontalHeader(ascent=14 * U, descent=-2 * U)            # Hangul reaches 13 dots up and 1 down; 14 + 2 = the 16-dot em
+fb.setupNameTable({'familyName': 'Dot Buddy Pixel', 'styleName': 'Regular', 'version': 'Version 0.2 draft', 'uniqueFontIdentifier': 'DotBuddyPixel-Regular-0.2', 'psName': 'DotBuddyPixel-Regular',
                   'copyright': 'Copyright 2026 doldoldol21', 'licenseDescription': 'Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Selling this font or things made with it needs permission.',
                   'licenseInfoURL': 'https://creativecommons.org/licenses/by-nc/4.0/'})
-fb.setupOS2(sTypoAscender=1100, sTypoDescender=-200, usWinAscent=1100, usWinDescent=200, ulCodePageRange1=(1 << 0) | (1 << 19), sCapHeight=800, sxHeight=800)
-fb.setupPost(); fb.setupHead(unitsPerEm=1000)
+fb.setupOS2(sTypoAscender=14 * U, sTypoDescender=-2 * U, sTypoLineGap=0, usWinAscent=14 * U, usWinDescent=2 * U, ulCodePageRange1=(1 << 0) | (1 << 19), sCapHeight=800, sxHeight=800)
+fb.setupPost(); fb.setupHead(unitsPerEm=EM)
 out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "font", "DotBuddyPixel.ttf"); os.makedirs(os.path.dirname(out), exist_ok=True); fb.save(out)
 print(out, len(names) - 2, 'glyphs')
