@@ -101,6 +101,22 @@ q.addEventListener('input', () => {
   for (const c of cards) { const on = !t || c.dataset.text.includes(t); c.hidden = !on; n += on; }
   count.textContent = count.dataset.fmt.replace('{}', n); empty.hidden = n > 0;
 });
+// The like counts in the page come from the last site build (once a day). Ask GitHub for the live count, so a like shows
+// as soon as the page is opened again. Without a token GitHub only gives the totals per emoji (the list of who reacted
+// needs a token), so ❤️ + 👍 here; the daily count counts a person who left both once. Without a token GitHub allows
+// 60 requests an hour per visitor, so answers are kept for five minutes.
+for (const a of document.querySelectorAll('a.like')) {
+  const m = a.href.match(/github\\.com\\/([^/]+\\/[^/]+)\\/discussions\\/(\\d+)/); if (!m) continue;
+  const show = n => { a.lastChild.textContent = '♥ ' + n; a.setAttribute('aria-label', a.title + ': ' + n); const c = a.closest('.card'); if (c) c.dataset.likes = n; };
+  const key = 'likes:' + m[2];
+  try { const s = JSON.parse(sessionStorage.getItem(key) || 'null'); if (s && Date.now() - s.t < 300000) { show(s.n); continue; } } catch (e) {}
+  fetch(`https://api.github.com/repos/${m[1]}/discussions/${m[2]}`, { headers: { Accept: 'application/vnd.github+json' } })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(d => {
+      const n = (d.reactions && (d.reactions.heart || 0) + (d.reactions['+1'] || 0)) || 0;
+      show(n); try { sessionStorage.setItem(key, JSON.stringify({ n, t: Date.now() })); } catch (e) {}
+    }).catch(() => {});
+}
 """
 
 
