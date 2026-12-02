@@ -24,7 +24,7 @@ TEXT = {
                poses={"": "standing", "happy": "happy", "cheer": "cheer", "sleep": "sleep", "wave": "wave"},
                move={"wave": "Wave", "cheer": "Cheer", "party": "Party", "shy": "Shy", "dizzy": "Dizzy", "sleep": "Sleep"},
                party="party hat", santa="Santa hat", sticker="sticker",
-               foot="The characters are the app's six built-ins and the official packs. Packs by other artists are not part of the kit."),
+               foot="The characters are the app's seven built-ins and the official packs. Packs by other artists are not part of the kit."),
     "ko": dict(title="도트 친구 디자인 키트", lede="도트 친구로 내 물건을 만들 때 쓰는 그림과 폰트예요. 팀 채팅 이모지, 스티커, 배경화면에 써 보세요.",
                license='출처(Dot Buddy)를 밝히면 개인 용도로 자유롭게 쓸 수 있어요. 만든 물건을 팔려면 먼저 허락을 받아 주세요 (<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ko">CC BY-NC 4.0</a>, <a href="{license}">자세히</a>).',
                zip="전체 받기 (zip)", gallery="캐릭터", other="English",
@@ -37,7 +37,7 @@ TEXT = {
                poses={"": "서 있기", "happy": "기뻐함", "cheer": "응원", "sleep": "잠", "wave": "손 흔들기"},
                move={"wave": "손 흔들기", "cheer": "응원", "party": "파티", "shy": "부끄", "dizzy": "어질", "sleep": "잠"},
                party="파티 모자", santa="산타 모자", sticker="스티커",
-               foot="앱 기본 캐릭터 6종과 공식 팩으로 만들었어요. 다른 작가의 팩은 키트에 넣지 않았어요."),
+               foot="앱 기본 캐릭터 7종과 공식 팩으로 만들었어요. 다른 작가의 팩은 키트에 넣지 않았어요."),
 }
 
 KIT_CSS = """

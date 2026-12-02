@@ -1,6 +1,29 @@
 {
  "characters": [
   {
+   "id": "pip",
+   "names": {
+    "ko": "핍",
+    "en": "Pip"
+   },
+   "official_pack": false,
+   "poses": [
+    "happy",
+    "cheer",
+    "sleep",
+    "wave"
+   ],
+   "emoji": [
+    "wave",
+    "cheer",
+    "party",
+    "shy",
+    "dizzy",
+    "sleep"
+   ],
+   "hats": true
+  },
+  {
    "id": "mandu",
    "names": {
     "ko": "만두",

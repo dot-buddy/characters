@@ -14,7 +14,7 @@ Free for your own use; selling things made with it needs permission ([LICENSE.md
 | `font/` | Dot Buddy Pixel, a chunky pixel font (draft): capital letters, digits, a few marks and the 2,350 common Korean syllables (KS X 1001); lowercase letters type capitals. The Hangul is put together from its letters by rule (`tools/hangul.py`) |
 | `kit.json` | The characters' names, poses and emoji, read by the gallery page |
 
-The characters are the app's six built-ins and the official packs in this repository. Packs by other artists are not
+The characters are the app's seven built-ins and the official packs in this repository. Packs by other artists are not
 part of the kit.
 
 ## Making it again

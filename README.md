@@ -42,7 +42,7 @@ Thank you to everyone who drew a character for the gallery. Draw one and you'll 
 
 1. Draw a character pack as described in [CHARACTERS.md](https://github.com/doldoldol21/dot-buddy/blob/main/CHARACTERS.md). The gallery needs at least `idle`, `walk`, `work`, `sleep`, `ask` and `fall` (or `jump`); every motion you add makes it livelier.
 2. Try it: drop the folder on your pet (or put it in your characters folder and choose **Reload Characters**).
-3. Fork this repo and add the folder as `packs/<name>/`. The name is 2–32 characters of `a-z`, `0-9` and `-`, and can't be a built-in character's name (mandu, acorn, sprout, cloud, candle, pebble). One character per pull request, and nothing outside its folder.
+3. Fork this repo and add the folder as `packs/<name>/`. The name is 2–32 characters of `a-z`, `0-9` and `-`, and can't be a built-in character's name (pip, mandu, acorn, sprout, cloud, candle, pebble). One character per pull request, and nothing outside its folder.
 4. Open a pull request. CI checks the pack, loads it in the app and attaches its preview (the `previews` artifact on the run). After the merge, CI draws the preview and adds it to the gallery, the site and the in-app list, and you to the [artists](#artists).
 
 ### chara.json

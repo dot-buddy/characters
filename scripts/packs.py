@@ -28,7 +28,7 @@ README_KO = os.path.join(HERE, "README.ko.md")
 APP_SRC = "https://raw.githubusercontent.com/doldoldol21/dot-buddy/main/Sources/Charas.swift"
 
 ID = re.compile(r"^[a-z0-9][a-z0-9-]{1,31}$")
-RESERVED = {"acorn", "mandu", "sprout", "cloud", "candle", "pebble", "index", "readme"}   # the built-in characters keep their names
+RESERVED = {"pip", "acorn", "mandu", "sprout", "cloud", "candle", "pebble", "index", "readme"}   # the built-in characters keep their names
 LICENSES = {"CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "MIT"}
 KEYS = {"name", "names", "descriptions", "frame", "height", "fps", "eyes", "hat", "author", "license", "description", "based_on"}
 REQUIRED = ["idle", "walk", "work", "sleep", "ask"]                      # the motions people see most (fall/jump: one of the two)

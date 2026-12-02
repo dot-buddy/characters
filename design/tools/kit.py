@@ -15,7 +15,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'design')
 APP_SRC = os.environ.get('DOTBUDDY_SRC') or sys.exit('set DOTBUDDY_SRC to a dot-buddy checkout (with bin/DotBuddy built)')
-BUILTIN = ['mandu', 'acorn', 'cloud', 'pebble', 'sprout', 'candle']
+BUILTIN = ['pip', 'mandu', 'acorn', 'cloud', 'pebble', 'sprout', 'candle']
 EMOJI = ['wave', 'cheer', 'party', 'shy', 'dizzy', 'sleep']
 SVGS = ['happy', 'cheer', 'sleep', 'wave']
 WHITE = (255, 255, 255)
