@@ -7,6 +7,7 @@ Free for your own use; selling things made with it needs permission ([LICENSE.md
 
 | Folder | What's in it |
 |---|---|
+| `mascot/` | Pip, the mascot, drawn large (64×64 dots) with seven faces: `pip[-<face>].svg`, `.png`, `@8x.png`, and `pip-faces.png` with all of them. Drawn by `tools/mascot.py` |
 | `svg/` | Each character as an SVG, one square per dot, so it stays sharp at any size: `<id>.svg` standing, `<id>-<pose>.svg` for happy, cheer, sleep and wave |
 | `sticker/` | Die-cut stickers (PNG) with a white margin around the drawing |
 | `emoji/` | 128×128 emoji for Slack and Discord: `<id>.png`, and animated `<id>-<move>.gif` for wave, cheer, party, shy, dizzy and sleep |
@@ -25,4 +26,5 @@ The files are drawn from the app's own sprites, so the kit matches the app exact
 python3 -m venv /tmp/kit && /tmp/kit/bin/pip install pillow fonttools
 DOTBUDDY_SRC=~/dot-buddy /tmp/kit/bin/python design/tools/kit.py    # needs a built bin/DotBuddy in that checkout
 /tmp/kit/bin/python design/tools/font.py
+/tmp/kit/bin/python design/tools/mascot.py                          # Pip at 64 dots (no app checkout needed)
 ```

@@ -9,12 +9,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 KIT = ROOT / "design"
 ZIP = "dot-buddy-design-kit.zip"
-PARTS = ("svg", "sticker", "emoji", "hat", "font")
+PARTS = ("mascot", "svg", "sticker", "emoji", "hat", "font")
 
 TEXT = {
     "en": dict(title="Dot Buddy design kit", lede="Pictures and a font to make your own Dot Buddy things: emoji for your team chat, stickers, wallpapers.",
                license='Free for your own use with credit to Dot Buddy. Selling anything made with it needs permission first (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, <a href="{license}">details</a>).',
                zip="Download everything (zip)", gallery="Characters", other="한국어",
+               mascot="Pip, the mascot", mascot_note="Pip drawn large, 64×64 dots, with seven faces. Click a face to download its SVG.",
+               faces={"": "smile", "happy": "happy", "surprised": "surprised", "wink": "wink", "sleepy": "sleepy", "dizzy": "dizzy", "cheer": "cheer"},
                chars="Characters", chars_note="SVG with one square per dot, so it stays sharp at any size. Click a pose to download it.",
                emoji="Emoji", emoji_note="128×128 for Slack and Discord. Click one to download it.",
                stickers="Stickers", stickers_note="Die-cut stickers with a white margin around the drawing.",
@@ -28,6 +30,8 @@ TEXT = {
     "ko": dict(title="도트 친구 디자인 키트", lede="도트 친구로 내 물건을 만들 때 쓰는 그림과 폰트예요. 팀 채팅 이모지, 스티커, 배경화면에 써 보세요.",
                license='출처(Dot Buddy)를 밝히면 개인 용도로 자유롭게 쓸 수 있어요. 만든 물건을 팔려면 먼저 허락을 받아 주세요 (<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ko">CC BY-NC 4.0</a>, <a href="{license}">자세히</a>).',
                zip="전체 받기 (zip)", gallery="캐릭터", other="English",
+               mascot="마스코트 핍", mascot_note="핍을 64×64 도트로 크게 그리고 표정 일곱 가지를 담았어요. 표정 이름을 누르면 SVG가 받아져요.",
+               faces={"": "웃음", "happy": "기쁨", "surprised": "놀람", "wink": "윙크", "sleepy": "졸림", "dizzy": "어지러움", "cheer": "응원"},
                chars="캐릭터", chars_note="도트 하나가 사각형 하나인 SVG라 크게 뽑아도 선명해요. 자세 이름을 누르면 받아져요.",
                emoji="이모지", emoji_note="Slack·Discord 규격 128×128이에요. 누르면 받아져요.",
                stickers="스티커", stickers_note="그림 둘레에 흰 테두리를 두른 칼선 스티커예요.",
@@ -43,6 +47,7 @@ TEXT = {
 KIT_CSS = """
 @font-face { font-family: "Dot Buddy Pixel"; src: url("{font}") format("truetype"); font-display: swap; }
 .px { image-rendering: pixelated; }
+.mascot { display: block; width: 100%; max-width: 592px; height: auto; border-radius: 12px; margin-bottom: 10px; }
 html:lang(ko) body { word-break: keep-all; }
 .kit-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 0 0 8px; }
 .kit-top .get { font-size: 15px; font-weight: 600; text-decoration: none; color: #fff; background: #1f2328; padding: 8px 14px; border-radius: 8px; }
@@ -123,6 +128,7 @@ def design_page(lang, kit, css, icon, app, repo, site):
                   for c in chars if first in c["emoji"])
     moves = "".join(f'<button type="button" data-m="{m}" aria-pressed="{str(m == first).lower()}">{e(t["move"][m])}</button>'
                     for m in ["wave", "cheer", "party", "shy", "dizzy", "sleep"])
+    faces = " ".join(f'<a href="{a}mascot/pip{"-" + f if f else ""}.svg" download>{e(n)}</a>' for f, n in t["faces"].items())
     stickers = "".join(f'<a href="{a}sticker/{c["id"]}.png" download><img class="px" src="{a}sticker/{c["id"]}.png" alt="{name(c)} {t["sticker"]}" loading="lazy"></a>' for c in chars)
     hats = "".join(f'<div><img class="px" src="{a}hat/{c["id"]}-party.png" alt="{name(c)} {t["party"]}" loading="lazy">'
                    f'<img class="px" src="{a}hat/{c["id"]}-santa.png" alt="{name(c)} {t["santa"]}" loading="lazy"></div>' for c in chars if c.get("hats"))
@@ -154,6 +160,10 @@ def design_page(lang, kit, css, icon, app, repo, site):
 <p class="lede">{e(t["lede"])}</p>
 <p class="lic">{t["license"].format(license=lic)}</p>
 <div class="kit-top"><a class="get" href="{a}dot-buddy-design-kit.zip" download>{t["zip"]}</a></div>
+
+<section class="kit" id="mascot"><h2>{t["mascot"]}</h2><p class="note">{e(t["mascot_note"])}</p>
+<img class="px mascot" src="{a}mascot/pip-faces.png" alt="{e(t["mascot"])}" width="592" height="304" loading="lazy">
+<div class="poses">{faces}</div></section>
 
 <section class="kit" id="characters"><h2>{t["chars"]}</h2><p class="note">{e(t["chars_note"])}</p>
 <div class="chars">{"".join(cards)}</div></section>
