@@ -1,0 +1,234 @@
+{
+ "characters": [
+  {
+   "id": "mandu",
+   "names": {
+    "ko": "만두",
+    "en": "Dumpling"
+   },
+   "official_pack": false,
+   "poses": [
+    "happy",
+    "cheer",
+    "sleep",
+    "wave"
+   ],
+   "emoji": [
+    "wave",
+    "cheer",
+    "party",
+    "shy",
+    "dizzy",
+    "sleep"
+   ],
+   "hats": true
+  },
+  {
+   "id": "acorn",
+   "names": {
+    "ko": "도토리",
+    "en": "Acorn"
+   },
+   "official_pack": false,
+   "poses": [
+    "happy",
+    "cheer",
+    "sleep",
+    "wave"
+   ],
+   "emoji": [
+    "wave",
+    "cheer",
+    "party",
+    "shy",
+    "dizzy",
+    "sleep"
+   ],
+   "hats": true
+  },
+  {
+   "id": "cloud",
+   "names": {
+    "ko": "구름",
+    "en": "Cloud"
+   },
+   "official_pack": false,
+   "poses": [
+    "happy",
+    "cheer",
+    "sleep",
+    "wave"
+   ],
+   "emoji": [
+    "wave",
+    "cheer",
+    "party",
+    "shy",
+    "dizzy",
+    "sleep"
+   ],
+   "hats": true
+  },
+  {
+   "id": "pebble",
+   "names": {
+    "ko": "이끼돌",
+    "en": "Pebble"
+   },
+   "official_pack": false,
+   "poses": [
+    "happy",
+    "cheer",
+    "sleep",
+    "wave"
+   ],
+   "emoji": [
+    "wave",
+    "cheer",
+    "party",
+    "shy",
+    "dizzy",
+    "sleep"
+   ],
+   "hats": true
+  },
+  {
+   "id": "sprout",
+   "names": {
+    "ko": "새싹 화분",
+    "en": "Sprout"
+   },
+   "official_pack": false,
+   "poses": [
+    "happy",
+    "cheer",
+    "sleep",
+    "wave"
+   ],
+   "emoji": [
+    "wave",
+    "cheer",
+    "party",
+    "shy",
+    "dizzy",
+    "sleep"
+   ],
+   "hats": false
+  },
+  {
+   "id": "candle",
+   "names": {
+    "ko": "촛불",
+    "en": "Candle"
+   },
+   "official_pack": false,
+   "poses": [
+    "happy",
+    "cheer",
+    "sleep",
+    "wave"
+   ],
+   "emoji": [
+    "wave",
+    "cheer",
+    "party",
+    "shy",
+    "dizzy",
+    "sleep"
+   ],
+   "hats": false
+  },
+  {
+   "id": "ghost",
+   "names": {
+    "en": "Ghost",
+    "ko": "유령"
+   },
+   "official_pack": true,
+   "poses": [
+    "happy",
+    "cheer",
+    "sleep",
+    "wave"
+   ],
+   "emoji": [
+    "wave",
+    "cheer",
+    "party",
+    "shy",
+    "dizzy",
+    "sleep"
+   ],
+   "hats": true
+  },
+  {
+   "id": "onigiri",
+   "names": {
+    "en": "Rice Ball",
+    "ko": "주먹밥"
+   },
+   "official_pack": true,
+   "poses": [
+    "happy",
+    "cheer",
+    "sleep",
+    "wave"
+   ],
+   "emoji": [
+    "wave",
+    "cheer",
+    "party",
+    "shy",
+    "dizzy",
+    "sleep"
+   ],
+   "hats": true
+  },
+  {
+   "id": "snowman",
+   "names": {
+    "en": "Snowman",
+    "ko": "눈사람"
+   },
+   "official_pack": true,
+   "poses": [
+    "happy",
+    "cheer",
+    "sleep",
+    "wave"
+   ],
+   "emoji": [
+    "wave",
+    "cheer",
+    "party",
+    "shy",
+    "dizzy",
+    "sleep"
+   ],
+   "hats": true
+  },
+  {
+   "id": "teacup",
+   "names": {
+    "en": "Teacup",
+    "ko": "찻잔"
+   },
+   "official_pack": true,
+   "poses": [
+    "happy",
+    "cheer",
+    "sleep",
+    "wave"
+   ],
+   "emoji": [
+    "wave",
+    "cheer",
+    "party",
+    "shy",
+    "dizzy",
+    "sleep"
+   ],
+   "hats": true
+  }
+ ]
+}

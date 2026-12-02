@@ -14,6 +14,10 @@
 
 <table><tr><td align="center" width="20%"><img src="supporters/bean.gif" width="150" alt="Bean"><br><b>원두</b></td><td align="center" width="20%"><img src="supporters/goldbean.gif" width="150" alt="Golden Bean"><br><b>금빛 원두</b></td><td align="center" width="20%"><img src="supporters/gem.gif" width="150" alt="Gem"><br><b>보석</b></td><td align="center" width="20%"><img src="supporters/disco.gif" width="150" alt="Disco Ball"><br><b>디스코볼</b></td><td align="center" width="20%"><img src="supporters/star.gif" width="150" alt="Twinkle Star"><br><b>반짝별</b></td></tr></table>
 
+## 디자인 키트
+
+Slack·Discord 이모지, 칼선 스티커, 크게 뽑아도 선명한 SVG, 특별한 날 모자, 픽셀 폰트를 앱의 도트 그대로 뽑아 두었어요. [디자인 키트 페이지](https://dot-buddy.github.io/characters/ko/design/)에서 보고 받거나 [design/](design/) 폴더를 보세요. 출처를 밝히면 개인 용도로 자유롭게 쓸 수 있고, 만든 물건을 팔려면 먼저 허락을 받아 주세요([CC BY-NC 4.0](design/LICENSE.md)).
+
 ## 그려 주신 분들
 
 갤러리에 캐릭터를 그려 주신 분들, 고마워요. 하나 그려 올리면 여기에 함께 나와요.
@@ -84,4 +88,4 @@ python3 scripts/packs.py check --app <DotBuddy 실행 파일>     # 앱으로 �
 
 ## 라이선스
 
-꾸러미마다 그린 사람이 고른 라이선스(`chara.json` 의 `license`)를 따라요. 스크립트와 사이트는 MIT 예요([LICENSE](LICENSE)).
+꾸러미마다 그린 사람이 고른 라이선스(`chara.json` 의 `license`)를 따라요. [design/](design/) 의 디자인 키트는 CC BY-NC 4.0 이에요([design/LICENSE.md](design/LICENSE.md)). 스크립트와 사이트는 MIT 예요([LICENSE](LICENSE)).

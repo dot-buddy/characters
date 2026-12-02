@@ -26,6 +26,10 @@ Made only for sponsors. [Sponsor Dot Buddy](https://github.com/sponsors/doldoldo
 
 <table><tr><td align="center" width="20%"><img src="supporters/bean.gif" width="150" alt="Bean"><br><b>Bean</b></td><td align="center" width="20%"><img src="supporters/goldbean.gif" width="150" alt="Golden Bean"><br><b>Golden Bean</b></td><td align="center" width="20%"><img src="supporters/gem.gif" width="150" alt="Gem"><br><b>Gem</b></td><td align="center" width="20%"><img src="supporters/disco.gif" width="150" alt="Disco Ball"><br><b>Disco Ball</b></td><td align="center" width="20%"><img src="supporters/star.gif" width="150" alt="Twinkle Star"><br><b>Twinkle Star</b></td></tr></table>
 
+## Design kit
+
+Emoji for Slack and Discord, die-cut stickers, SVGs that stay sharp at any size, the special-day hats and a pixel font, all drawn from the app's own sprites: browse and download them on the [design kit page](https://dot-buddy.github.io/characters/design/), or see [design/](design/). Free for your own use with credit; selling things made with them needs permission ([CC BY-NC 4.0](design/LICENSE.md)).
+
 ## Artists
 
 Thank you to everyone who drew a character for the gallery. Draw one and you'll be here too.
@@ -96,4 +100,4 @@ The app downloads `packs/index.json` from this repo only when you open **More Ch
 
 ## License
 
-Each pack keeps the license its author chose (the `license` key in its `chara.json`). The scripts and site are MIT ([LICENSE](LICENSE)).
+Each pack keeps the license its author chose (the `license` key in its `chara.json`). The design kit in [design/](design/) is CC BY-NC 4.0 ([design/LICENSE.md](design/LICENSE.md)). The scripts and site are MIT ([LICENSE](LICENSE)).

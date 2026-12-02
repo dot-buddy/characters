@@ -5,10 +5,13 @@
 
 One page in English (/) and one in Korean (/ko/). Each pack gets its preview and a zip of its files
 (<id>.zip, one folder inside) that people can drop on their pet to install. Below the gallery, a showcase of the
-supporter-only characters (supporters/index.json + previews; their packs are not here, they go to sponsors). CI runs this after the gallery
+supporter-only characters (supporters/index.json + previews; their packs are not here, they go to sponsors).
+The design kit (design/) gets its own page in both languages (scripts/design_page.py). CI runs this after the gallery
 is updated on main (.github/workflows/packs.yml). Standard library only.
 """
 import html, json, os, shutil, sys, zipfile
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+from design_page import design_page, write_kit
 from datetime import date
 from pathlib import Path
 
@@ -26,7 +29,7 @@ TEXT = {
                like="Like it on GitHub (❤️ or 👍)", official="Official: drawn by the Dot Buddy team", newest="Newest", popular="Most liked", sort="Sort",
                sponsor="Sponsor Dot Buddy and get supporter-only characters", sup="Supporter characters", sup_nav="Supporters",
                sup_lede="Made only for sponsors. Sponsor Dot Buddy and you get all of them, and new ones show up for you first.",
-               sup_tag="Supporters only", sup_get="Sponsor to get", foot="Each character keeps the license its author chose. The original characters behind fan art belong to their owners."),
+               sup_tag="Supporters only", sup_get="Sponsor to get", kit="Design kit", foot="Each character keeps the license its author chose. The original characters behind fan art belong to their owners."),
     "ko": dict(title="도트 친구 캐릭터", lede="코딩 에이전트가 끝나면 알려 주는 맥 바탕화면 도트 펫, 도트 친구에 쓸 수 있게 사람들이 그린 캐릭터예요.",
                how="앱에서 펫을 오른쪽 클릭 → 캐릭터 → <b>다른 캐릭터 받기…</b> 로 받거나, 여기서 zip 을 받아 펫에 끌어다 놓아도 돼요.",
                search="검색", by="그린 사람", fan="팬아트 · 원작 {}", get="zip 받기", add="내 캐릭터 올리기", app="도트 친구 받기",
@@ -34,7 +37,7 @@ TEXT = {
                like="GitHub에서 좋아요 누르기 (❤️ 또는 👍)", official="공식: 도트 친구 팀이 그린 캐릭터", newest="최신순", popular="인기순", sort="정렬",
                sponsor="도트 친구를 후원하면 후원자 전용 캐릭터를 드려요", sup="후원자 캐릭터", sup_nav="후원자 캐릭터",
                sup_lede="후원해 주신 분들께만 드리는 캐릭터예요. 후원하시면 전부 받을 수 있고, 새 캐릭터도 가장 먼저 받아요.",
-               sup_tag="후원자 전용", sup_get="후원하고 받기", foot="캐릭터마다 그린 사람이 고른 라이선스를 따라요. 팬아트의 원작 캐릭터 권리는 원작자에게 있어요."),
+               sup_tag="후원자 전용", sup_get="후원하고 받기", kit="디자인 키트", foot="캐릭터마다 그린 사람이 고른 라이선스를 따라요. 팬아트의 원작 캐릭터 권리는 원작자에게 있어요."),
 }
 
 CSS = """
@@ -158,7 +161,7 @@ def page(lang, packs, prefix, sups=()):
 <body>
 <header>
   <a class="name" href="{url}"><img src="{ICON}" alt="">{t["title"]}</a>
-  <nav><a href="#supporters">{t["sup_nav"]}</a><a href="{t["other_href"]}">{t["other"]}</a><a class="long" href="{APP}">{t["app"]}</a><a href="https://github.com/{REPO}">GitHub</a></nav>
+  <nav><a href="design/">{t["kit"]}</a><a class="long" href="#supporters">{t["sup_nav"]}</a><a href="{t["other_href"]}">{t["other"]}</a><a class="long" href="{APP}">{t["app"]}</a><a href="https://github.com/{REPO}">GitHub</a></nav>
 </header>
 <main>
 <h1>{t["title"]}</h1>
@@ -211,9 +214,15 @@ def main():
     for f in sorted((ROOT / "site").glob("*")):                                       # files served as they are (the Search Console check, the social preview image)
         if f.is_file():
             shutil.copy(f, out / f.name)
+    kit = write_kit(out)                                                                # the design kit page (design/), if the kit is there
+    if kit:
+        (out / "design" / "index.html").write_text(design_page("en", kit, CSS, ICON, APP, REPO, SITE))
+        (out / "ko" / "design").mkdir(parents=True)
+        (out / "ko" / "design" / "index.html").write_text(design_page("ko", kit, CSS, ICON, APP, REPO, SITE))
     today = date.today().isoformat()
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                     f"  <url><loc>{SITE}</loc><lastmod>{today}</lastmod></url>\n  <url><loc>{SITE}ko/</loc><lastmod>{today}</lastmod></url>\n</urlset>\n")
+                                     + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in ["", "ko/"] + (["design/", "ko/design/"] if kit else []))
+                                     + "</urlset>\n")
     print(f"site: {out} ({len(packs)} packs)")
 
 

@@ -1,0 +1,28 @@
+# Dot Buddy design kit
+
+Pictures and a font to make your own Dot Buddy things: emoji for your team chat, stickers, wallpapers, a sign for your desk.
+Browse it on the [design kit page](https://dot-buddy.github.io/characters/design/) or download everything there as one zip.
+
+Free for your own use; selling things made with it needs permission ([LICENSE.md](LICENSE.md), CC BY-NC 4.0).
+
+| Folder | What's in it |
+|---|---|
+| `svg/` | Each character as an SVG, one square per dot, so it stays sharp at any size: `<id>.svg` standing, `<id>-<pose>.svg` for happy, cheer, sleep and wave |
+| `sticker/` | Die-cut stickers (PNG) with a white margin around the drawing |
+| `emoji/` | 128×128 emoji for Slack and Discord: `<id>.png`, and animated `<id>-<move>.gif` for wave, cheer, party, shy, dizzy and sleep |
+| `hat/` | Each character in the party hat and the Santa hat the app puts on for special days |
+| `font/` | Dot Buddy Pixel, a chunky pixel font: capital letters, digits and a few marks (draft; lowercase letters type capitals, no Korean yet) |
+| `kit.json` | The characters' names, poses and emoji, read by the gallery page |
+
+The characters are the app's six built-ins and the official packs in this repository. Packs by other artists are not
+part of the kit.
+
+## Making it again
+
+The files are drawn from the app's own sprites, so the kit matches the app exactly. After a character changes:
+
+```sh
+python3 -m venv /tmp/kit && /tmp/kit/bin/pip install pillow fonttools
+DOTBUDDY_SRC=~/dot-buddy /tmp/kit/bin/python design/tools/kit.py    # needs a built bin/DotBuddy in that checkout
+/tmp/kit/bin/python design/tools/font.py
+```
