@@ -11,7 +11,7 @@ Free for your own use; selling things made with it needs permission ([LICENSE.md
 | `sticker/` | Die-cut stickers (PNG) with a white margin around the drawing |
 | `emoji/` | 128×128 emoji for Slack and Discord: `<id>.png`, and animated `<id>-<move>.gif` for wave, cheer, party, shy, dizzy and sleep |
 | `hat/` | Each character in the party hat and the Santa hat the app puts on for special days |
-| `font/` | Dot Buddy Pixel, a chunky pixel font: capital letters, digits and a few marks (draft; lowercase letters type capitals, no Korean yet) |
+| `font/` | Dot Buddy Pixel, a chunky pixel font (draft): capital letters, digits, a few marks and the 2,350 common Korean syllables (KS X 1001); lowercase letters type capitals. The Hangul is put together from its letters by rule (`tools/hangul.py`) |
 | `kit.json` | The characters' names, poses and emoji, read by the gallery page |
 
 The characters are the app's six built-ins and the official packs in this repository. Packs by other artists are not

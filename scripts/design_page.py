@@ -19,8 +19,8 @@ TEXT = {
                emoji="Emoji", emoji_note="128×128 for Slack and Discord. Click one to download it.",
                stickers="Stickers", stickers_note="Die-cut stickers with a white margin around the drawing.",
                hats="Hats", hats_note="The party hat and the Santa hat the app puts on for special days.",
-               font="Dot Buddy Pixel", font_note="A chunky pixel font (draft): capital letters, digits and a few marks. Lowercase letters type capitals; no Korean yet.",
-               try_="Type to try", get_font="Download the font (TTF)", moves="Move",
+               font="Dot Buddy Pixel", font_note="A chunky pixel font (draft): capital letters, digits, a few marks and the 2,350 common Korean syllables (KS X 1001). Lowercase letters type capitals.",
+               try_="Type to try", sample="Hello, buddy! 오늘도 수고했어요", get_font="Download the font (TTF)", moves="Move",
                poses={"": "standing", "happy": "happy", "cheer": "cheer", "sleep": "sleep", "wave": "wave"},
                move={"wave": "Wave", "cheer": "Cheer", "party": "Party", "shy": "Shy", "dizzy": "Dizzy", "sleep": "Sleep"},
                party="party hat", santa="Santa hat", sticker="sticker",
@@ -32,8 +32,8 @@ TEXT = {
                emoji="이모지", emoji_note="Slack·Discord 규격 128×128이에요. 누르면 받아져요.",
                stickers="스티커", stickers_note="그림 둘레에 흰 테두리를 두른 칼선 스티커예요.",
                hats="모자", hats_note="앱이 특별한 날에 씌워 주는 파티 모자와 산타 모자예요.",
-               font="Dot Buddy Pixel", font_note="굵은 픽셀 폰트 시안이에요. 영문 대문자·숫자·기호만 있어서 소문자도 대문자로 나오고, 한글은 아직 없어요.",
-               try_="입력해 보기", get_font="폰트 받기 (TTF)", moves="동작",
+               font="Dot Buddy Pixel", font_note="굵은 픽셀 폰트 시안이에요. 영문 대문자·숫자·기호와 자주 쓰는 한글 2,350자(KS X 1001)가 들어 있어요. 영문 소문자는 대문자로 나와요.",
+               try_="입력해 보기", sample="안녕, 버디! 오늘도 수고했어요 12:30", get_font="폰트 받기 (TTF)", moves="동작",
                poses={"": "서 있기", "happy": "기뻐함", "cheer": "응원", "sleep": "잠", "wave": "손 흔들기"},
                move={"wave": "손 흔들기", "cheer": "응원", "party": "파티", "shy": "부끄", "dizzy": "어질", "sleep": "잠"},
                party="파티 모자", santa="산타 모자", sticker="스티커",
@@ -43,6 +43,7 @@ TEXT = {
 KIT_CSS = """
 @font-face { font-family: "Dot Buddy Pixel"; src: url("{font}") format("truetype"); font-display: swap; }
 .px { image-rendering: pixelated; }
+html:lang(ko) body { word-break: keep-all; }
 .kit-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 0 0 8px; }
 .kit-top .get { font-size: 15px; font-weight: 600; text-decoration: none; color: #fff; background: #1f2328; padding: 8px 14px; border-radius: 8px; }
 @media (prefers-color-scheme: dark) { .kit-top .get, .font .get { background: #e6e8eb; color: #111316; } }
@@ -168,9 +169,9 @@ def design_page(lang, kit, css, icon, app, repo, site):
 <div class="hats">{hats}</div></section>
 
 <section class="kit font" id="font"><h2>{t["font"]}</h2><p class="note">{e(t["font_note"])}</p>
-<label for="try">{t["try_"]}</label><input id="try" value="Hello, buddy! 12:30" maxlength="60" autocomplete="off">
+<label for="try">{t["try_"]}</label><input id="try" value="{e(t["sample"])}" maxlength="60" autocomplete="off">
 <div class="type s1" aria-live="polite"></div><div class="type s2"></div><div class="type s3"></div>
-<div class="type set">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789 !?.,:-+&amp;' ♥</div>
+<div class="type set">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789 !?.,:-+&amp;'·()/~ ♥<br>가나다라마바사아자차카타파하 ㅋㅋㅋ ㅠㅠ 도트 친구</div>
 <a class="get" href="{a}font/DotBuddyPixel.ttf" download>{t["get_font"]}</a></section>
 </main>
 <footer>{e(t["foot"])} <a href="{lic}">CC BY-NC 4.0</a></footer>
