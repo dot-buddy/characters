@@ -10,6 +10,7 @@ JUNG = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ"
 JONG = " ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ"
 VERT, HORI = set("ㅏㅐㅑㅒㅓㅔㅕㅖㅣ"), set("ㅗㅛㅜㅠㅡ")
 MIX = {"ㅘ": "ㅗㅏ", "ㅙ": "ㅗㅐ", "ㅚ": "ㅗㅣ", "ㅝ": "ㅜㅓ", "ㅞ": "ㅜㅔ", "ㅟ": "ㅜㅣ", "ㅢ": "ㅡㅣ"}
+TALL = set("ㄹㅋㅌㅎ")                                  # need 5 rows (three bars or a ring under a bar), so they keep the 2-row vowel
 DOUBLE = {"ㄲ": "ㄱㄱ", "ㄸ": "ㄷㄷ", "ㅃ": "ㅂㅂ", "ㅆ": "ㅅㅅ", "ㅉ": "ㅈㅈ", "ㄳ": "ㄱㅅ", "ㄵ": "ㄴㅈ", "ㄶ": "ㄴㅎ", "ㄺ": "ㄹㄱ",
           "ㄻ": "ㄹㅁ", "ㄼ": "ㄹㅂ", "ㄽ": "ㄹㅅ", "ㄾ": "ㄹㅌ", "ㄿ": "ㄹㅍ", "ㅀ": "ㄹㅎ", "ㅄ": "ㅂㅅ"}
 
@@ -18,7 +19,7 @@ LAYOUT = {
     "V0": dict(cho=(0, 1, 7, 12), v=(8, 0, 6, 14)),
     "V1": dict(cho=(0, 0, 7, 7), v=(8, 0, 6, 8), jong=(1, 9, 12, 5)),
     "H0": dict(cho=(2, 0, 10, 8), h=(0, 9, 14, 4)),
-    "H1": dict(cho=(2, 0, 10, 5), h=(0, 6, 14, 2), jong=(1, 9, 12, 5)),
+    "H1": dict(cho=(2, 0, 10, 5), h=(0, 6, 14, 2), jong=(2, 9, 10, 5)),
     "M0": dict(cho=(0, 0, 7, 7), h=(0, 8, 8, 4), v=(8, 0, 6, 14)),
     "M1": dict(cho=(0, 0, 7, 5), h=(0, 6, 8, 2), v=(8, 0, 6, 8), jong=(1, 9, 12, 5)),
 }
@@ -106,7 +107,9 @@ def horizontal(g, c, box):                               # ㅗ ㅛ ㅜ ㅠ ㅡ: 
 def syllable(ch):
     n = ord(ch) - 0xAC00; cho, jung, jong = CHO[n // 588], JUNG[n % 588 // 28], JONG[n % 28]
     shape = ("V" if jung in VERT else "H" if jung in HORI else "M") + ("1" if jong != " " else "0")
-    L = LAYOUT[shape]; g = Grid()
+    L = dict(LAYOUT[shape]); g = Grid()
+    if shape in ("H1", "M1") and cho not in TALL:         # a 4-row first consonant leaves the vowel 3 rows: a 2-dot stem on ㅗ ㅜ
+        x, y, w, h = L["cho"]; L["cho"] = (x, y, w, 4); x, y, w, h = L["h"]; L["h"] = (x, 5, w, 3)
     consonant(g, cho, L["cho"])
     if shape[0] == "V": vertical(g, jung, L["v"])
     elif shape[0] == "H": horizontal(g, jung, L["h"])

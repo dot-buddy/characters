@@ -116,7 +116,7 @@ for ch in hangul.ksx1001() + [chr(c) for c in range(0x3131, 0x3164)]:   # Hangul
 fb = FontBuilder(EM, isTTF=True)
 fb.setupGlyphOrder(names); fb.setupCharacterMap(cmap); fb.setupGlyf(glyphs); fb.setupHorizontalMetrics(metrics)
 fb.setupHorizontalHeader(ascent=14 * U, descent=-2 * U)            # Hangul reaches 13 dots up and 1 down; 14 + 2 = the 16-dot em
-fb.setupNameTable({'familyName': 'Dot Buddy Pixel', 'styleName': 'Regular', 'version': 'Version 0.2 draft', 'uniqueFontIdentifier': 'DotBuddyPixel-Regular-0.2', 'psName': 'DotBuddyPixel-Regular',
+fb.setupNameTable({'familyName': 'Dot Buddy Pixel', 'styleName': 'Regular', 'version': 'Version 0.3 draft', 'uniqueFontIdentifier': 'DotBuddyPixel-Regular-0.3', 'psName': 'DotBuddyPixel-Regular',
                   'copyright': 'Copyright 2026 doldoldol21', 'licenseDescription': 'Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Selling this font or things made with it needs permission.',
                   'licenseInfoURL': 'https://creativecommons.org/licenses/by-nc/4.0/'})
 fb.setupOS2(sTypoAscender=14 * U, sTypoDescender=-2 * U, sTypoLineGap=0, usWinAscent=14 * U, usWinDescent=2 * U, ulCodePageRange1=(1 << 0) | (1 << 19), sCapHeight=800, sxHeight=800)
