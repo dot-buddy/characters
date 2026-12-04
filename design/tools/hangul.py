@@ -36,12 +36,21 @@ class Grid:
     def rows(self, w=N): return ["".join("#" if (x, y) in self.on else "." for x in range(w)) for y in range(N)]
 
 
-def consonant(g, c, box):
+def consonant(g, c, box, sw=None):
     x, y, w, h = box
+    if c in ("ㅆ", "ㅉ") and w < 9:                    # a narrow ㅆ ㅉ (beside a vowel): two stems that meet and stand on three feet
+        if c == "ㅉ": g.h(x, x + w - 1, y); y += 1; h -= 1
+        b = y + h - 1; g.v(x + 1, y, b - 2); g.v(x + 4, y, b - 2); g.h(x + 1, x + 5, b - 1)
+        g.h(x, x + 1, b); g.dot(x + 3, b); g.h(x + 5, x + 6, b); return
+    if c in ("ㅆ", "ㅉ"):                               # ㅆ ㅉ: the two halves touch, so the inner legs (and ㅉ's bars) meet
+        hw = (w + 1) // 2                               # halves side by side: the inner legs meet only at the foot
+        sw = 2 if hw >= 4 else 1                        # halves of 4 keep 2-dot stems: .##.##.
+        consonant(g, DOUBLE[c][0], (x, y, hw, h), sw); consonant(g, DOUBLE[c][1], (x + w - hw, y, hw, h), sw); return
     if c in DOUBLE:                                     # two letters side by side, a dot apart
         a, b = DOUBLE[c]; hw = (w - 1) // 2
-        consonant(g, a, (x, y, hw, h)); consonant(g, b, (x + w - hw, y, hw, h)); return
-    sw = 2 if w >= 6 else 1                             # vertical stroke width
+        def sw_of(l): return 2 if hw >= (5 if l in "ㅁㅂ" else 3) else 1   # 2-dot stems like every other letter; ㅁ ㅂ need 5 to keep a hole
+        consonant(g, a, (x, y, hw, h), sw_of(a)); consonant(g, b, (x + w - hw, y, hw, h), sw_of(b)); return
+    sw = sw or (2 if w >= 6 else 1)                     # vertical stroke width
     r, b, m = x + w - sw, y + h - 1, y + (h - 1) // 2   # right stroke x, bottom row, middle row
     if c == "ㄱ": g.h(x, x + w - 1, y); g.v(r, y, b, sw)
     elif c == "ㄴ": g.v(x, y, b, sw); g.h(x, x + w - 1, b)
@@ -66,19 +75,31 @@ def tick(g, x, w, y):                                    # the short stroke on t
     c = x + (w - 2) // 2; g.h(c, c + 1 if w > 3 else c, y)
 
 
-def hat(g, x, y, w, h, sw):                              # ㅅ: two legs from the top middle to the bottom corners
+def hat(g, x, y, w, h, sw):                              # ㅅ: a stem down the middle that opens into two legs at the bottom
     if h <= 1: g.h(x, x + w - 1, y); return
-    mid = (w - 1) / 2
-    for k in range(h):
-        t = k / (h - 1); lx = round(mid - t * mid - 0.01); rx = round(mid + t * mid + 0.01)
-        for d in range(sw):
-            g.dot(x + min(w - 1, lx + d), y + k); g.dot(x + max(0, rx - d), y + k)
+    s0 = x + (w - sw) // 2; se = s0 + sw - 1; R = x + w - 1
+    k = min(1 if h <= 2 else 2 if h <= 3 else 3 if h <= 9 else 4, s0 - x + 1)   # rows that open
+    legs, last = [], (s0, se)
+    for i in range(1, k + 1):                            # where the legs reach on each opening row (eased: the first step is small)
+        t = (i / k) ** 1.5; p = (s0 - int(t * (s0 - x) + 0.5), se + int(t * (R - se) + 0.5))
+        if p != last: legs.append(p); last = p           # a row that would not move goes to the stem instead
+    top = y + h - len(legs)
+    g.v(s0, y, top - 1, sw) if top > y else None
+    pl, pr = s0, se
+    for i, (l, rr) in enumerate(legs):                   # each row's run touches the one above, so the legs never break into dots
+        g.h(l, max(l + sw - 1, pl), top + i); g.h(min(rr - sw + 1, pr), rr, top + i); pl, pr = l, rr
 
 
-def ring(g, x, y, w, h, sw):                             # ㅇ: a box with the corners cut
+def ring(g, x, y, w, h, sw):                             # ㅇ: an octagon, so it never reads as ㅁ
     if h < 3: g.h(x, x + w - 1, y); return
-    g.h(x + 1, x + w - 2, y); g.h(x + 1, x + w - 2, y + h - 1)
-    g.v(x, y + 1, y + h - 2, sw); g.v(x + w - sw, y + 1, y + h - 2, sw)
+    if w < 6: sw = 1                                     # a small ring keeps a hole: 1-dot sides
+    c = 2 if w >= 7 and h >= 4 else 0 if w <= 3 else 1   # how far the top and bottom are cut in at the corners (a 3-wide ring stays a box)
+    sh = c == 2 and h >= 5                               # a shoulder row between the cut and the sides
+    g.h(x + c, x + w - 1 - c, y); g.h(x + c, x + w - 1 - c, y + h - 1)
+    if sh:
+        for yy in (y + 1, y + h - 2): g.h(x + 1, x + sw, yy); g.h(x + w - 1 - sw, x + w - 2, yy)
+    t, b = (y + 2, y + h - 3) if sh else (y + 1, y + h - 2)
+    g.v(x, t, b, sw); g.v(x + w - sw, t, b, sw)
 
 
 def vertical(g, c, box):                                 # ㅏ ㅐ ㅑ ㅒ ㅓ ㅔ ㅕ ㅖ ㅣ in a 6-wide box
