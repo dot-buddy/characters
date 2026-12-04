@@ -13,6 +13,7 @@ Free for your own use; selling things made with it needs permission ([LICENSE.md
 | `emoji/` | 128×128 emoji for Slack and Discord: `<id>.png`, and animated `<id>-<move>.gif` for wave, cheer, party, shy, dizzy and sleep; `dot-<name>.gif` are the pictures the app shows in its speech bubbles (zzz, heart, spark, bulb…), and `dot-face-<id>.gif` the Dot Buddy face in each buddy's colours |
 | `hat/` | Each character in the party hat and the Santa hat the app puts on for special days |
 | `font/` | Dot Buddy Pixel, a chunky pixel font (draft, sharp at 16 px and its multiples): capital letters, digits, common marks and the 2,350 common Korean syllables (KS X 1001); lowercase letters type capitals. The Hangul is put together from its letters by rule (`tools/hangul.py`) |
+| `platform/` | A theme for pixel game UI documents and decks: `manifest.json` (light and dark colours, fonts, each character's motion strips with frame counts and speeds, background tiles), `pixel.css` (notched boxes, buttons, HP bars, dialogue box, speech bubble, score board, item slots, game menu), `chars/<id>/<motion>.png`, and seamless tiles in `bg/` |
 | `kit.json` | The characters' names, poses and emoji, read by the gallery page |
 
 The characters are the app's seven built-ins and the official packs in this repository. Packs by other artists are not
@@ -27,4 +28,5 @@ python3 -m venv /tmp/kit && /tmp/kit/bin/pip install pillow fonttools
 DOTBUDDY_SRC=~/dot-buddy /tmp/kit/bin/python design/tools/kit.py    # needs a built bin/DotBuddy in that checkout
 /tmp/kit/bin/python design/tools/font.py
 /tmp/kit/bin/python design/tools/mascot.py                          # Pip at 64 dots (no app checkout needed)
+DOTBUDDY_SRC=~/dot-buddy /tmp/kit/bin/python design/tools/platform.py  # design/platform/, after kit.py
 ```

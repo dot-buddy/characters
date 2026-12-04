@@ -1,0 +1,146 @@
+/* Dot Buddy pixel UI pieces. Uses the theme tokens (--bg, --surface, --ink, --line-strong, --accent…) for light and dark alike.
+   --dot is one UI dot: 2px. Borders are 1 or 2 dots wide and their corners are notched one step (the box drawn again,
+   shifted up, down, left and right). Nothing is rounded: border-radius 0 everywhere, bars have square tops. */
+:root { --dot: 2px; }
+.px-box, .px-pill, .px-btn, .px-bar, .px-check, .px-dialog, .px-bubble, .px-score, .px-slot { border-radius: 0; }
+
+/* Panel, card, callout, slide frame: 2-dot border, notched corners. margin leaves room for the border, which sits outside the box */
+.px-box { --b: calc(var(--dot) * 2); --c: var(--line-strong); background: var(--surface); margin: var(--b);
+  box-shadow: 0 calc(-1 * var(--b)) 0 0 var(--c), 0 var(--b) 0 0 var(--c), calc(-1 * var(--b)) 0 0 0 var(--c), var(--b) 0 0 0 var(--c); }
+.px-box.is-thin { --b: var(--dot); }                         /* diagram boxes, table frames, the slide pager */
+.px-box.is-sunk { background: var(--surface-sunk); }
+.px-box.is-accent { --c: var(--accent); }                    /* the recommended card */
+.px-box.is-ok { --c: var(--ok); } .px-box.is-warn { --c: var(--warn); } .px-box.is-danger { --c: var(--danger); }
+.px-box.is-callout.is-ok { background: var(--ok-soft); } .px-box.is-callout.is-warn { background: var(--warn-soft); } .px-box.is-callout.is-danger { background: var(--danger-soft); }
+.px-box.is-raised { box-shadow: 0 calc(-1 * var(--b)) 0 0 var(--c), 0 var(--b) 0 0 var(--c), calc(-1 * var(--b)) 0 0 0 var(--c), var(--b) 0 0 0 var(--c),
+  0 calc(var(--b) * 2) 0 0 var(--line); }                    /* a 1-step shadow under the box, flat (no blur) */
+
+/* Dashed group border (diagram groups): 1-dot lines, 2-dot dashes with 2-dot gaps, square corners */
+.px-dashed { --c: var(--line-strong); background:
+  repeating-linear-gradient(90deg, var(--c) 0 calc(var(--dot) * 2), transparent 0 calc(var(--dot) * 4)) top / 100% var(--dot) no-repeat,
+  repeating-linear-gradient(90deg, var(--c) 0 calc(var(--dot) * 2), transparent 0 calc(var(--dot) * 4)) bottom / 100% var(--dot) no-repeat,
+  repeating-linear-gradient(180deg, var(--c) 0 calc(var(--dot) * 2), transparent 0 calc(var(--dot) * 4)) left / var(--dot) 100% no-repeat,
+  repeating-linear-gradient(180deg, var(--c) 0 calc(var(--dot) * 2), transparent 0 calc(var(--dot) * 4)) right / var(--dot) 100% no-repeat; }
+
+/* Pill-shaped labels become notched tags: the eyebrow line, the "recommended" badge, status tags */
+.px-pill { --b: var(--dot); --c: var(--line-strong); display: inline-block; padding: 0 calc(var(--dot) * 3); margin: var(--b);
+  background: var(--surface); color: var(--ink);
+  box-shadow: 0 calc(-1 * var(--b)) 0 0 var(--c), 0 var(--b) 0 0 var(--c), calc(-1 * var(--b)) 0 0 0 var(--c), var(--b) 0 0 0 var(--c); }
+.px-pill.is-solid { --c: var(--accent); background: var(--accent); color: var(--on-accent); }
+.px-pill.is-ok { --c: var(--ok-soft); background: var(--ok-soft); color: var(--ok); }
+.px-pill.is-warn { --c: var(--warn-soft); background: var(--warn-soft); color: var(--warn); }
+.px-pill.is-danger { --c: var(--danger-soft); background: var(--danger-soft); color: var(--danger); }
+
+/* Button: solid, notched, with a 1-step ink shade under it that goes away when pressed */
+.px-btn { --b: var(--dot); --c: var(--accent); --shade: var(--ink); border: 0; cursor: pointer; margin: var(--b) var(--b) calc(var(--b) * 3);
+  padding: calc(var(--dot) * 3) calc(var(--dot) * 6); background: var(--c); color: var(--on-accent);
+  box-shadow: 0 calc(-1 * var(--b)) 0 0 var(--c), calc(-1 * var(--b)) 0 0 0 var(--c), var(--b) 0 0 0 var(--c), 0 var(--b) 0 0 var(--c), 0 calc(var(--b) * 3) 0 0 var(--shade); }
+.px-btn:active { transform: translateY(calc(var(--b) * 2)); box-shadow: 0 calc(-1 * var(--b)) 0 0 var(--c), calc(-1 * var(--b)) 0 0 0 var(--c), var(--b) 0 0 0 var(--c), 0 var(--b) 0 0 var(--c); }
+.px-btn.is-quiet { --c: var(--surface-sunk); --shade: var(--line-strong); color: var(--ink); }
+.px-btn:focus-visible { outline: var(--dot) solid var(--accent-2); outline-offset: calc(var(--dot) * 3); }
+
+/* Progress (HP bar): a sunk track with a 1-dot border; the fill is segments, 4 dots on, 2 off */
+.px-bar { --b: var(--dot); --c: var(--line-strong); --v: 50%; --fill: var(--ok); height: calc(var(--dot) * 6); margin: var(--b);
+  background: var(--surface-sunk); padding: var(--dot);
+  box-shadow: 0 calc(-1 * var(--b)) 0 0 var(--c), 0 var(--b) 0 0 var(--c), calc(-1 * var(--b)) 0 0 0 var(--c), var(--b) 0 0 0 var(--c); }
+.px-bar > i { display: block; height: 100%; width: var(--v);
+  background: repeating-linear-gradient(90deg, var(--fill) 0 calc(var(--dot) * 4), transparent 0 calc(var(--dot) * 6)); }
+.px-bar.is-solid > i { background: var(--fill); }
+.px-bar.is-warn { --fill: var(--warn); } .px-bar.is-danger { --fill: var(--danger); } .px-bar.is-accent { --fill: var(--accent); }
+
+/* Checkbox: a notched 8-dot box; checked = accent with the app's dot check */
+.px-check { appearance: none; -webkit-appearance: none; --b: var(--dot); --c: var(--line-strong); width: calc(var(--dot) * 8); height: calc(var(--dot) * 8);
+  margin: var(--b); background: var(--surface); position: relative; vertical-align: middle;
+  box-shadow: 0 calc(-1 * var(--b)) 0 0 var(--c), 0 var(--b) 0 0 var(--c), calc(-1 * var(--b)) 0 0 0 var(--c), var(--b) 0 0 0 var(--c); }
+.px-check:checked { --c: var(--accent); background: var(--accent); }
+.px-check:checked::after { content: ""; position: absolute; inset: var(--dot); background: var(--on-accent);
+  -webkit-mask: var(--px-check-mask) center / contain no-repeat; mask: var(--px-check-mask) center / contain no-repeat; }
+
+/* Stepper dot and score badges: an octagon (a circle in dots) */
+.px-step { --s: calc(var(--dot) * 12); width: var(--s); height: var(--s); display: inline-grid; place-items: center; background: var(--accent); color: var(--on-accent);
+  clip-path: polygon(25% 0, 75% 0, 75% 8.33%, 91.67% 8.33%, 91.67% 25%, 100% 25%, 100% 75%, 91.67% 75%, 91.67% 91.67%, 75% 91.67%, 75% 100%, 25% 100%, 25% 91.67%, 8.33% 91.67%, 8.33% 75%, 0 75%, 0 25%, 8.33% 25%, 8.33% 8.33%, 25% 8.33%); }
+.px-step.is-todo { background: var(--line-strong); color: var(--surface); }
+.px-step.is-done { background: var(--ok); color: var(--surface); }
+
+/* Rules: dotted (2-dot dashes) or solid 1 dot */
+.px-rule { border: 0; height: var(--dot); margin: calc(var(--dot) * 8) 0;
+  background: repeating-linear-gradient(90deg, var(--line-strong) 0 calc(var(--dot) * 2), transparent 0 calc(var(--dot) * 4)); }
+.px-rule.is-solid { background: var(--line-strong); }
+
+/* Dot glyphs: <i class="px-g px-g-arrow"></i>, painted in the text colour; --k sets the dot size (default one --dot per glyph dot) */
+.px-g { --k: var(--dot); display: inline-block; vertical-align: middle; width: calc(var(--px-w) * var(--k)); height: calc(var(--px-h) * var(--k)); background: currentColor; }
+.px-g.is-x2 { --k: calc(var(--dot) * 2); }
+.px-g.is-off { color: var(--line-strong); }                 /* an empty heart in a lives row */
+
+/* ---- Game UI parts ---- */
+/* Sprite: one motion strip from chars/<id>/<motion>.png played frame by frame. Set --src: url(…), --frames and --fps from the manifest.
+   --scale is CSS px per sprite px: keep it a whole number (2, 3, 4) so the dots stay square */
+.px-sprite { --w: 26; --h: 26; --frames: 1; --fps: 3; --scale: 3; --src: none; display: inline-block; flex: none; vertical-align: bottom;
+  width: calc(var(--w) * var(--scale) * 1px); height: calc(var(--h) * var(--scale) * 1px);
+  background: var(--src) 0 0 / auto 100% no-repeat; image-rendering: pixelated;
+  animation: px-frames calc(var(--frames) / var(--fps) * 1s) steps(var(--frames)) infinite; }
+@keyframes px-frames { to { background-position-x: calc(var(--frames) * var(--w) * var(--scale) * -1px); } }
+.px-sprite.is-flip { transform: scaleX(-1); }                /* strips face right: flip to walk left */
+
+/* Dialogue box: the talk box of a game. 2-dot ink border with a 1-dot inner line, a name tab on the top edge,
+   an optional talking sprite on the left (px-sprite with talk.png), and a bobbing next arrow (px-g-tri-down) at the bottom right */
+.px-dialog { --b: calc(var(--dot) * 2); --c: var(--ink); position: relative; display: flex; gap: calc(var(--dot) * 8); align-items: center;
+  margin: calc(var(--b) + 1.5em) var(--b) var(--b); padding: calc(var(--dot) * 8) calc(var(--dot) * 14) calc(var(--dot) * 8) calc(var(--dot) * 8);
+  background: var(--surface); color: var(--ink);
+  box-shadow: inset 0 0 0 var(--dot) var(--surface), inset 0 0 0 calc(var(--dot) * 2) var(--line), 0 calc(-1 * var(--b)) 0 0 var(--c), 0 var(--b) 0 0 var(--c), calc(-1 * var(--b)) 0 0 0 var(--c), var(--b) 0 0 0 var(--c); }
+.px-dialog > p { margin: 0; }
+.px-dialog-name { position: absolute; left: calc(var(--dot) * 6); bottom: calc(100% + var(--b)); padding: var(--dot) calc(var(--dot) * 5) 0;
+  background: var(--c); color: var(--surface); font-weight: normal; }
+.px-dialog-next { position: absolute; right: calc(var(--dot) * 6); bottom: calc(var(--dot) * 5); color: var(--accent); animation: px-bob 0.8s steps(1) infinite; }
+@keyframes px-bob { 50% { transform: translateY(var(--dot)); } }
+
+/* Speech bubble, the app's own shape: 1-dot edge with clipped corners and a 6-4-2 staircase tail under it
+   (the bottom edge opens 4 dots wide, then edge rows 6, 4, 2). --tail-x moves the tail; is-x2 doubles the dot */
+.px-bubble { --u: var(--dot); --c: var(--ink); --fill: var(--surface); --tail-x: 50%; position: relative; display: inline-block;
+  background: var(--fill); color: var(--ink); padding: calc(var(--u) * 2) calc(var(--u) * 4); margin: var(--u) var(--u) calc(var(--u) * 4);
+  box-shadow: 0 calc(-1 * var(--u)) 0 0 var(--c), 0 var(--u) 0 0 var(--c), calc(-1 * var(--u)) 0 0 0 var(--c), var(--u) 0 0 0 var(--c); }
+.px-bubble::before, .px-bubble::after { content: ""; position: absolute; }
+.px-bubble::before { left: calc(var(--tail-x) - var(--u) * 3); top: calc(100% + var(--u)); width: calc(var(--u) * 6); height: calc(var(--u) * 3); background: var(--c);
+  clip-path: polygon(0 0, 100% 0, 100% 33.34%, 83.34% 33.34%, 83.34% 66.67%, 66.67% 66.67%, 66.67% 100%, 33.33% 100%, 33.33% 66.67%, 16.66% 66.67%, 16.66% 33.34%, 0 33.34%); }
+.px-bubble::after { left: calc(var(--tail-x) - var(--u) * 2); top: 100%; width: calc(var(--u) * 4); height: calc(var(--u) * 3); background: var(--fill);
+  clip-path: polygon(0 0, 100% 0, 100% 66.67%, 75% 66.67%, 75% 100%, 25% 100%, 25% 66.67%, 0 66.67%); }
+.px-bubble.is-x2 { --u: calc(var(--dot) * 2); }
+
+/* Score board: a sunk panel, a small label over display-font digits (Dot Buddy Pixel at 32px). Leading zeros go in <s> and are dimmed */
+.px-score { --b: var(--dot); --c: var(--line-strong); display: inline-grid; gap: calc(var(--dot) * 2); padding: calc(var(--dot) * 4) calc(var(--dot) * 6);
+  margin: var(--b); background: var(--surface-sunk); color: var(--ink-muted); box-shadow: 0 calc(-1 * var(--b)) 0 0 var(--c), 0 var(--b) 0 0 var(--c), calc(-1 * var(--b)) 0 0 0 var(--c), var(--b) 0 0 0 var(--c); }
+.px-score > b { font: 32px/1 var(--px-display, "Dot Buddy Pixel"), monospace; font-weight: normal; color: var(--accent); font-variant-numeric: tabular-nums; }
+.px-score > b s { text-decoration: none; color: var(--ink-muted); }
+.px-lives { display: inline-flex; gap: calc(var(--dot) * 2); color: var(--danger); }   /* <i class="px-g px-g-heart is-x2"> × max, empty ones is-off */
+
+/* Labelled meter row: HP / EXP label, a px-bar, the value */
+.px-meter { display: grid; grid-template-columns: 3em 1fr auto; align-items: center; gap: calc(var(--dot) * 4); }
+
+/* Item slot: a square sunk cell for one item (a px-sprite at --scale 2, or an image at a whole-number scale), a count in the
+   corner, is-active = the picked one (2-dot accent border), is-empty = nothing there yet */
+.px-slots { display: flex; flex-wrap: wrap; gap: calc(var(--dot) * 4); }
+.px-slot { --b: var(--dot); --c: var(--line-strong); --s: calc(var(--dot) * 30); position: relative; display: inline-grid; place-items: center;
+  width: var(--s); height: var(--s); margin: var(--b); background: var(--surface-sunk); box-shadow: 0 calc(-1 * var(--b)) 0 0 var(--c), 0 var(--b) 0 0 var(--c), calc(-1 * var(--b)) 0 0 0 var(--c), var(--b) 0 0 0 var(--c); }
+.px-slot > img { image-rendering: pixelated; }
+.px-slot > b { position: absolute; right: var(--dot); bottom: 0; padding: 0 var(--dot); font: 16px/1 var(--px-display, "Dot Buddy Pixel"), monospace; font-weight: normal;
+  color: var(--ink); background: var(--surface-sunk); }
+.px-slot.is-active { --b: calc(var(--dot) * 2); --c: var(--accent); }
+.px-slot.is-empty { --c: var(--line); background: var(--surface); }
+
+/* Game menu: the current item (aria-current) shows its px-g-play cursor and nudges it; the others keep the space */
+.px-menu { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--dot) * 3); }
+.px-menu > li { display: flex; align-items: center; gap: calc(var(--dot) * 3); }
+.px-menu > li > .px-g-play { visibility: hidden; }
+.px-menu > li[aria-current] { color: var(--accent); }
+.px-menu > li[aria-current] > .px-g-play { visibility: visible; animation: px-nudge 0.8s steps(1) infinite; }
+@keyframes px-nudge { 50% { transform: translateX(var(--dot)); } }
+
+@media (prefers-reduced-motion: reduce) { .px-sprite, .px-dialog-next, .px-menu .px-g-play { animation: none; } }
+.px-g-check { --px-w: 6; --px-h: 5; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 5' shape-rendering='crispEdges'%3E%3Cpath d='M5 0h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM3 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM1 4h1v1h-1z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 5' shape-rendering='crispEdges'%3E%3Cpath d='M5 0h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM3 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM1 4h1v1h-1z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.px-g-arrow { --px-w: 7; --px-h: 5; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 5' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM4 4h1v1h-1z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 5' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM4 4h1v1h-1z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.px-g-arrow-down { --px-w: 5; --px-h: 6; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h1v1h-1zM2 1h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM2 5h1v1h-1z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h1v1h-1zM2 1h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM2 5h1v1h-1z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.px-g-play { --px-w: 4; --px-h: 5; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.px-g-tri-down { --px-w: 5; --px-h: 3; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 3' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM2 2h1v1h-1z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 3' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM2 2h1v1h-1z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.px-g-heart { --px-w: 7; --px-h: 6; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h1v1h-1zM2 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h1v1h-1zM2 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.px-g-star { --px-w: 7; --px-h: 6; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath d='M3 0h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath d='M3 0h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1z'/%3E%3C/svg%3E") center / contain no-repeat; }
+:root { --px-check-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 5' shape-rendering='crispEdges'%3E%3Cpath d='M5 0h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM3 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM1 4h1v1h-1z'/%3E%3C/svg%3E"); }

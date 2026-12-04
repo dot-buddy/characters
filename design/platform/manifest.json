@@ -1,0 +1,902 @@
+{
+ "name": "dot-buddy",
+ "version": 1,
+ "paths": "relative to design/platform/ unless they start with design/ (then relative to the repository root)",
+ "colors": {
+  "light": {
+   "bg": "#f7f0e1",
+   "surface": "#fffaf0",
+   "surface-sunk": "#efe5d0",
+   "ink": "#2b2222",
+   "ink-muted": "#6a574a",
+   "line": "#d6c8ae",
+   "line-strong": "#8a7a68",
+   "accent": "#a64819",
+   "accent-soft": "#fbe2d2",
+   "accent-2": "#2c689e",
+   "on-accent": "#fffaf0",
+   "ok": "#38713e",
+   "ok-soft": "#e3f2dc",
+   "warn": "#835f0f",
+   "warn-soft": "#fbf0d2",
+   "danger": "#b8323f",
+   "danger-soft": "#fbe1e3"
+  },
+  "dark": {
+   "bg": "#1c1815",
+   "surface": "#26201b",
+   "surface-sunk": "#151210",
+   "ink": "#f4ecdc",
+   "ink-muted": "#b9aa95",
+   "line": "#3d342c",
+   "line-strong": "#7a6a5a",
+   "accent": "#f59a5f",
+   "accent-soft": "#3d2618",
+   "accent-2": "#8fd0ff",
+   "on-accent": "#1c1815",
+   "ok": "#8fd17a",
+   "ok-soft": "#1f2e1b",
+   "warn": "#f2c94c",
+   "warn-soft": "#33290f",
+   "danger": "#ff8a94",
+   "danger-soft": "#3a1a1e"
+  }
+ },
+ "contrast_min": 4.65,
+ "fonts": {
+  "display": {
+   "family": "Dot Buddy Pixel",
+   "file": "design/font/DotBuddyPixel.ttf",
+   "license": "design/LICENSE.md (CC BY-NC 4.0)",
+   "sizes_px": [
+    16,
+    32,
+    48,
+    64
+   ],
+   "use": "titles, labels, buttons, numbers, scores",
+   "note": "drawn on a 16-dot em: sharp only at 16 px and its multiples. No lowercase (lowercase types capitals), so not for body text"
+  },
+  "body": {
+   "family": "Galmuri11",
+   "source": "npm package \"galmuri\" (dist/Galmuri11.ttf, dist/galmuri.css), the same files the app bundles",
+   "license": "SIL OFL 1.1",
+   "sizes_px": [
+    12,
+    24
+   ],
+   "use": "body text, captions, table cells",
+   "note": "a pixel font with lowercase and all of Hangul, so pages stay pixel all the way through; sharp at 12 px and 24 px (the app uses its siblings Galmuri9 at 10 px and Galmuri7 at 8 px the same way)"
+  },
+  "mono": {
+   "family": "GalmuriMono11",
+   "source": "npm package \"galmuri\" (dist/GalmuriMono11.ttf)",
+   "license": "SIL OFL 1.1",
+   "sizes_px": [
+    12,
+    24
+   ],
+   "use": "code"
+  },
+  "rendering": "turn smoothing off for pixel fonts: -webkit-font-smoothing: none; font-smooth: never; images use image-rendering: pixelated"
+ },
+ "characters": [
+  {
+   "id": "pip",
+   "names": {
+    "ko": "핍",
+    "en": "Pip"
+   },
+   "official_pack": false,
+   "frame": [
+    26,
+    26
+   ],
+   "sticker": "design/sticker/pip.png",
+   "emoji": "design/emoji/pip.png",
+   "motions": {
+    "idle": {
+     "file": "chars/pip/idle.png",
+     "frames": 2,
+     "fps": 3
+    },
+    "walk": {
+     "file": "chars/pip/walk.png",
+     "frames": 4,
+     "fps": 8
+    },
+    "blink": {
+     "file": "chars/pip/blink.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "wave": {
+     "file": "chars/pip/wave.png",
+     "frames": 2,
+     "fps": 5
+    },
+    "happy": {
+     "file": "chars/pip/happy.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "cheer": {
+     "file": "chars/pip/cheer.png",
+     "frames": 2,
+     "fps": 4
+    },
+    "sit": {
+     "file": "chars/pip/sit.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "sleep": {
+     "file": "chars/pip/sleep.png",
+     "frames": 2,
+     "fps": 1
+    },
+    "talk": {
+     "file": "chars/pip/talk.png",
+     "frames": 2,
+     "fps": 6
+    }
+   }
+  },
+  {
+   "id": "mandu",
+   "names": {
+    "ko": "만두",
+    "en": "Dumpling"
+   },
+   "official_pack": false,
+   "frame": [
+    26,
+    26
+   ],
+   "sticker": "design/sticker/mandu.png",
+   "emoji": "design/emoji/mandu.png",
+   "motions": {
+    "idle": {
+     "file": "chars/mandu/idle.png",
+     "frames": 2,
+     "fps": 3
+    },
+    "walk": {
+     "file": "chars/mandu/walk.png",
+     "frames": 4,
+     "fps": 8
+    },
+    "blink": {
+     "file": "chars/mandu/blink.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "wave": {
+     "file": "chars/mandu/wave.png",
+     "frames": 2,
+     "fps": 5
+    },
+    "happy": {
+     "file": "chars/mandu/happy.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "cheer": {
+     "file": "chars/mandu/cheer.png",
+     "frames": 2,
+     "fps": 4
+    },
+    "sit": {
+     "file": "chars/mandu/sit.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "sleep": {
+     "file": "chars/mandu/sleep.png",
+     "frames": 2,
+     "fps": 1
+    },
+    "talk": {
+     "file": "chars/mandu/talk.png",
+     "frames": 2,
+     "fps": 6
+    }
+   }
+  },
+  {
+   "id": "acorn",
+   "names": {
+    "ko": "도토리",
+    "en": "Acorn"
+   },
+   "official_pack": false,
+   "frame": [
+    26,
+    26
+   ],
+   "sticker": "design/sticker/acorn.png",
+   "emoji": "design/emoji/acorn.png",
+   "motions": {
+    "idle": {
+     "file": "chars/acorn/idle.png",
+     "frames": 2,
+     "fps": 3
+    },
+    "walk": {
+     "file": "chars/acorn/walk.png",
+     "frames": 4,
+     "fps": 8
+    },
+    "blink": {
+     "file": "chars/acorn/blink.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "wave": {
+     "file": "chars/acorn/wave.png",
+     "frames": 2,
+     "fps": 5
+    },
+    "happy": {
+     "file": "chars/acorn/happy.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "cheer": {
+     "file": "chars/acorn/cheer.png",
+     "frames": 2,
+     "fps": 4
+    },
+    "sit": {
+     "file": "chars/acorn/sit.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "sleep": {
+     "file": "chars/acorn/sleep.png",
+     "frames": 2,
+     "fps": 1
+    },
+    "talk": {
+     "file": "chars/acorn/talk.png",
+     "frames": 2,
+     "fps": 6
+    }
+   }
+  },
+  {
+   "id": "cloud",
+   "names": {
+    "ko": "구름",
+    "en": "Cloud"
+   },
+   "official_pack": false,
+   "frame": [
+    26,
+    26
+   ],
+   "sticker": "design/sticker/cloud.png",
+   "emoji": "design/emoji/cloud.png",
+   "motions": {
+    "idle": {
+     "file": "chars/cloud/idle.png",
+     "frames": 2,
+     "fps": 3
+    },
+    "walk": {
+     "file": "chars/cloud/walk.png",
+     "frames": 4,
+     "fps": 8
+    },
+    "blink": {
+     "file": "chars/cloud/blink.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "wave": {
+     "file": "chars/cloud/wave.png",
+     "frames": 2,
+     "fps": 5
+    },
+    "happy": {
+     "file": "chars/cloud/happy.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "cheer": {
+     "file": "chars/cloud/cheer.png",
+     "frames": 2,
+     "fps": 4
+    },
+    "sit": {
+     "file": "chars/cloud/sit.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "sleep": {
+     "file": "chars/cloud/sleep.png",
+     "frames": 2,
+     "fps": 1
+    },
+    "talk": {
+     "file": "chars/cloud/talk.png",
+     "frames": 2,
+     "fps": 6
+    }
+   }
+  },
+  {
+   "id": "pebble",
+   "names": {
+    "ko": "이끼돌",
+    "en": "Pebble"
+   },
+   "official_pack": false,
+   "frame": [
+    26,
+    26
+   ],
+   "sticker": "design/sticker/pebble.png",
+   "emoji": "design/emoji/pebble.png",
+   "motions": {
+    "idle": {
+     "file": "chars/pebble/idle.png",
+     "frames": 2,
+     "fps": 3
+    },
+    "walk": {
+     "file": "chars/pebble/walk.png",
+     "frames": 4,
+     "fps": 8
+    },
+    "blink": {
+     "file": "chars/pebble/blink.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "wave": {
+     "file": "chars/pebble/wave.png",
+     "frames": 2,
+     "fps": 5
+    },
+    "happy": {
+     "file": "chars/pebble/happy.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "cheer": {
+     "file": "chars/pebble/cheer.png",
+     "frames": 2,
+     "fps": 4
+    },
+    "sit": {
+     "file": "chars/pebble/sit.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "sleep": {
+     "file": "chars/pebble/sleep.png",
+     "frames": 2,
+     "fps": 1
+    },
+    "talk": {
+     "file": "chars/pebble/talk.png",
+     "frames": 2,
+     "fps": 6
+    }
+   }
+  },
+  {
+   "id": "sprout",
+   "names": {
+    "ko": "새싹 화분",
+    "en": "Sprout"
+   },
+   "official_pack": false,
+   "frame": [
+    26,
+    26
+   ],
+   "sticker": "design/sticker/sprout.png",
+   "emoji": "design/emoji/sprout.png",
+   "motions": {
+    "idle": {
+     "file": "chars/sprout/idle.png",
+     "frames": 2,
+     "fps": 3
+    },
+    "walk": {
+     "file": "chars/sprout/walk.png",
+     "frames": 4,
+     "fps": 8
+    },
+    "blink": {
+     "file": "chars/sprout/blink.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "wave": {
+     "file": "chars/sprout/wave.png",
+     "frames": 2,
+     "fps": 5
+    },
+    "happy": {
+     "file": "chars/sprout/happy.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "cheer": {
+     "file": "chars/sprout/cheer.png",
+     "frames": 2,
+     "fps": 4
+    },
+    "sit": {
+     "file": "chars/sprout/sit.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "sleep": {
+     "file": "chars/sprout/sleep.png",
+     "frames": 2,
+     "fps": 1
+    },
+    "talk": {
+     "file": "chars/sprout/talk.png",
+     "frames": 2,
+     "fps": 6
+    }
+   }
+  },
+  {
+   "id": "candle",
+   "names": {
+    "ko": "촛불",
+    "en": "Candle"
+   },
+   "official_pack": false,
+   "frame": [
+    26,
+    26
+   ],
+   "sticker": "design/sticker/candle.png",
+   "emoji": "design/emoji/candle.png",
+   "motions": {
+    "idle": {
+     "file": "chars/candle/idle.png",
+     "frames": 2,
+     "fps": 3
+    },
+    "walk": {
+     "file": "chars/candle/walk.png",
+     "frames": 4,
+     "fps": 8
+    },
+    "blink": {
+     "file": "chars/candle/blink.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "wave": {
+     "file": "chars/candle/wave.png",
+     "frames": 2,
+     "fps": 5
+    },
+    "happy": {
+     "file": "chars/candle/happy.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "cheer": {
+     "file": "chars/candle/cheer.png",
+     "frames": 2,
+     "fps": 4
+    },
+    "sit": {
+     "file": "chars/candle/sit.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "sleep": {
+     "file": "chars/candle/sleep.png",
+     "frames": 2,
+     "fps": 1
+    },
+    "talk": {
+     "file": "chars/candle/talk.png",
+     "frames": 2,
+     "fps": 6
+    }
+   }
+  },
+  {
+   "id": "ghost",
+   "names": {
+    "en": "Ghost",
+    "ko": "유령"
+   },
+   "official_pack": true,
+   "frame": [
+    26,
+    26
+   ],
+   "sticker": "design/sticker/ghost.png",
+   "emoji": "design/emoji/ghost.png",
+   "motions": {
+    "idle": {
+     "file": "chars/ghost/idle.png",
+     "frames": 2,
+     "fps": 3
+    },
+    "walk": {
+     "file": "chars/ghost/walk.png",
+     "frames": 4,
+     "fps": 8
+    },
+    "blink": {
+     "file": "chars/ghost/blink.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "wave": {
+     "file": "chars/ghost/wave.png",
+     "frames": 2,
+     "fps": 5
+    },
+    "happy": {
+     "file": "chars/ghost/happy.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "cheer": {
+     "file": "chars/ghost/cheer.png",
+     "frames": 2,
+     "fps": 4
+    },
+    "sit": {
+     "file": "chars/ghost/sit.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "sleep": {
+     "file": "chars/ghost/sleep.png",
+     "frames": 2,
+     "fps": 1
+    },
+    "talk": {
+     "file": "chars/ghost/talk.png",
+     "frames": 2,
+     "fps": 6
+    }
+   }
+  },
+  {
+   "id": "onigiri",
+   "names": {
+    "en": "Rice Ball",
+    "ko": "주먹밥"
+   },
+   "official_pack": true,
+   "frame": [
+    26,
+    26
+   ],
+   "sticker": "design/sticker/onigiri.png",
+   "emoji": "design/emoji/onigiri.png",
+   "motions": {
+    "idle": {
+     "file": "chars/onigiri/idle.png",
+     "frames": 2,
+     "fps": 3
+    },
+    "walk": {
+     "file": "chars/onigiri/walk.png",
+     "frames": 4,
+     "fps": 8
+    },
+    "blink": {
+     "file": "chars/onigiri/blink.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "wave": {
+     "file": "chars/onigiri/wave.png",
+     "frames": 2,
+     "fps": 5
+    },
+    "happy": {
+     "file": "chars/onigiri/happy.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "cheer": {
+     "file": "chars/onigiri/cheer.png",
+     "frames": 2,
+     "fps": 4
+    },
+    "sit": {
+     "file": "chars/onigiri/sit.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "sleep": {
+     "file": "chars/onigiri/sleep.png",
+     "frames": 2,
+     "fps": 1
+    },
+    "talk": {
+     "file": "chars/onigiri/talk.png",
+     "frames": 2,
+     "fps": 6
+    }
+   }
+  },
+  {
+   "id": "snowman",
+   "names": {
+    "en": "Snowman",
+    "ko": "눈사람"
+   },
+   "official_pack": true,
+   "frame": [
+    26,
+    26
+   ],
+   "sticker": "design/sticker/snowman.png",
+   "emoji": "design/emoji/snowman.png",
+   "motions": {
+    "idle": {
+     "file": "chars/snowman/idle.png",
+     "frames": 2,
+     "fps": 3
+    },
+    "walk": {
+     "file": "chars/snowman/walk.png",
+     "frames": 4,
+     "fps": 8
+    },
+    "blink": {
+     "file": "chars/snowman/blink.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "wave": {
+     "file": "chars/snowman/wave.png",
+     "frames": 2,
+     "fps": 5
+    },
+    "happy": {
+     "file": "chars/snowman/happy.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "cheer": {
+     "file": "chars/snowman/cheer.png",
+     "frames": 2,
+     "fps": 4
+    },
+    "sit": {
+     "file": "chars/snowman/sit.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "sleep": {
+     "file": "chars/snowman/sleep.png",
+     "frames": 2,
+     "fps": 1
+    },
+    "talk": {
+     "file": "chars/snowman/talk.png",
+     "frames": 2,
+     "fps": 6
+    }
+   }
+  },
+  {
+   "id": "teacup",
+   "names": {
+    "en": "Teacup",
+    "ko": "찻잔"
+   },
+   "official_pack": true,
+   "frame": [
+    26,
+    26
+   ],
+   "sticker": "design/sticker/teacup.png",
+   "emoji": "design/emoji/teacup.png",
+   "motions": {
+    "idle": {
+     "file": "chars/teacup/idle.png",
+     "frames": 2,
+     "fps": 3
+    },
+    "walk": {
+     "file": "chars/teacup/walk.png",
+     "frames": 4,
+     "fps": 8
+    },
+    "blink": {
+     "file": "chars/teacup/blink.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "wave": {
+     "file": "chars/teacup/wave.png",
+     "frames": 2,
+     "fps": 5
+    },
+    "happy": {
+     "file": "chars/teacup/happy.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "cheer": {
+     "file": "chars/teacup/cheer.png",
+     "frames": 2,
+     "fps": 4
+    },
+    "sit": {
+     "file": "chars/teacup/sit.png",
+     "frames": 1,
+     "fps": 3
+    },
+    "sleep": {
+     "file": "chars/teacup/sleep.png",
+     "frames": 2,
+     "fps": 1
+    },
+    "talk": {
+     "file": "chars/teacup/talk.png",
+     "frames": 2,
+     "fps": 6
+    }
+   }
+  }
+ ],
+ "characters_note": "Frames sit side by side in each strip, every frame the same size (frame), drawn facing right: mirror for walking left. Scale by whole numbers only (3x, 4x…) with image-rendering: pixelated. The feet stand on the bottom row of the frame",
+ "bubble_emoji": [
+  "design/emoji/dot-face.gif",
+  "design/emoji/dot-anger.gif",
+  "design/emoji/dot-bulb.gif",
+  "design/emoji/dot-heart.gif",
+  "design/emoji/dot-party.gif",
+  "design/emoji/dot-pencil.gif",
+  "design/emoji/dot-search.gif",
+  "design/emoji/dot-spark.gif",
+  "design/emoji/dot-sweat.gif",
+  "design/emoji/dot-wait.gif",
+  "design/emoji/dot-zzz.gif",
+  "design/emoji/dot-face-acorn.gif",
+  "design/emoji/dot-face-candle.gif",
+  "design/emoji/dot-face-cloud.gif",
+  "design/emoji/dot-face-mandu.gif",
+  "design/emoji/dot-face-pebble.gif",
+  "design/emoji/dot-face-pip.gif",
+  "design/emoji/dot-face-sprout.gif"
+ ],
+ "backgrounds": [
+  {
+   "name": "sky",
+   "files": {
+    "light": "bg/sky-light.png",
+    "dark": "bg/sky-dark.png"
+   },
+   "tile": [
+    96,
+    48
+   ],
+   "repeat": "repeat",
+   "scale": 3,
+   "flow_x_dots_per_s": 4,
+   "use": "covers and section slides: clouds drift slowly"
+  },
+  {
+   "name": "hills",
+   "files": {
+    "light": "bg/hills-light.png",
+    "dark": "bg/hills-dark.png"
+   },
+   "tile": [
+    64,
+    24
+   ],
+   "repeat": "repeat-x",
+   "scale": 3,
+   "flow_x_dots_per_s": 2,
+   "use": "the ground strip at the bottom of a cover, the buddies walk on its top edge (transparent above)"
+  },
+  {
+   "name": "stars",
+   "files": {
+    "light": "bg/stars-light.png",
+    "dark": "bg/stars-dark.png"
+   },
+   "tile": [
+    48,
+    48
+   ],
+   "repeat": "repeat",
+   "scale": 3,
+   "flow_x_dots_per_s": 0,
+   "use": "covers and closing slides, the night look"
+  },
+  {
+   "name": "wallpaper",
+   "files": {
+    "light": "bg/wallpaper-light.png",
+    "dark": "bg/wallpaper-dark.png"
+   },
+   "tile": [
+    16,
+    16
+   ],
+   "repeat": "repeat",
+   "scale": 3,
+   "flow_x_dots_per_s": 0,
+   "use": "behind pages and slides: the room's wallpaper, quiet enough for text on top of cards"
+  },
+  {
+   "name": "grid",
+   "files": {
+    "light": "bg/grid-light.png",
+    "dark": "bg/grid-dark.png"
+   },
+   "tile": [
+    16,
+    16
+   ],
+   "repeat": "repeat",
+   "scale": 3,
+   "flow_x_dots_per_s": 0,
+   "use": "behind pages: graph paper dots (token colours, so it matches the theme exactly)"
+  },
+  {
+   "name": "checker",
+   "files": {
+    "light": "bg/checker-light.png",
+    "dark": "bg/checker-dark.png"
+   },
+   "tile": [
+    16,
+    16
+   ],
+   "repeat": "repeat",
+   "scale": 3,
+   "flow_x_dots_per_s": 0,
+   "use": "behind diagrams and the sticker block: a game-map floor"
+  }
+ ],
+ "backgrounds_note": "tile is in dots (1 dot = 1 px in the file). Show at background-size = tile × scale with image-rendering: pixelated. A flowing tile moves flow_x_dots_per_s × scale px per second and loops after tile[0] × scale px, so the seam never shows. Text never sits directly on sky, stars or hills: put it on a px-box card",
+ "pixel_css": {
+  "file": "pixel.css",
+  "dot_px": 2,
+  "classes": [
+   "px-box (is-thin, is-sunk, is-accent, is-ok, is-warn, is-danger, is-callout, is-raised)",
+   "px-dashed",
+   "px-pill (is-solid, is-ok, is-warn, is-danger)",
+   "px-btn (is-quiet)",
+   "px-bar > i, --v: 0-100% (is-solid, is-warn, is-danger, is-accent)",
+   "input.px-check",
+   "px-step (is-todo, is-done)",
+   "hr.px-rule (is-solid)",
+   "px-g px-g-<check|arrow|arrow-down|play|tri-down|heart|star> (is-x2, is-off)",
+   "px-sprite (--src, --frames, --fps, --scale; is-flip)",
+   "px-dialog > b.px-dialog-name + px-sprite + p + i.px-g.px-g-tri-down.px-dialog-next",
+   "px-bubble (--tail-x, is-x2)",
+   "px-score > span + b (<s> for leading zeros)",
+   "px-lives > i.px-g.px-g-heart (is-off)",
+   "px-meter > span + px-bar + span",
+   "px-slots > px-slot (is-active, is-empty) > px-sprite|img + b",
+   "ul.px-menu > li[aria-current] > i.px-g.px-g-play"
+  ],
+  "rules": [
+   "no border-radius anywhere; chart bars have square tops",
+   "borders sit outside the box (margin = border width), so set margin when placing boxes edge to edge",
+   "arrows between diagram boxes: px-g-arrow, not the → character",
+   "diagram lines: 1 dot (2px) wide, straight or stepped, never antialiased diagonals",
+   "sprites and item images scale by whole numbers only; motion uses steps(), never eased tweens",
+   "all game UI motion stops under prefers-reduced-motion",
+   "set --px-display to the loaded family name of Dot Buddy Pixel if it differs"
+  ]
+ }
+}
