@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the design kit (design/) from the app's own sprites: SVG masters, die-cut sticker PNGs, emoji (128px PNG/GIF),
-hat renders and kit.json (names, poses and emoji per character) for the gallery page.
+the speech-bubble emoji (dot-<name>, from the app's --emoji-sheet), hat renders and kit.json (names, poses and emoji per
+character, and the bubble emoji) for the gallery page.
 
     DOTBUDDY_SRC=<a dot-buddy checkout with a built bin/DotBuddy> <python with Pillow> design/tools/kit.py
 
@@ -72,8 +73,24 @@ def emoji(fr, size=128):
     c.alpha_composite(f, ((size - f.width) // 2, size - f.height - 2)); return c
 
 
-def gif(frs, fps, path):
-    ims = [emoji(f) for f in frs]; colors = Counter()
+def bubble(fr, size=128):
+    """A 14-dot bubble emoji, 7 px per dot, centred, with a 1-dot white edge like the stickers: unseen on a light chat,
+    and on a dark one it keeps the ink outlines (hourglass, magnifier) from sinking into the background."""
+    s = 7; w, h = fr.width + 2, fr.height + 2
+    pad = Image.new('RGBA', (w, h)); pad.paste(fr, (1, 1))
+    on = {(x, y) for y in range(h) for x in range(w) if pad.getpixel((x, y))[3] >= 128}
+    edge = Image.new('RGBA', (w, h))
+    for x, y in on:
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                if 0 <= x + dx < w and 0 <= y + dy < h: edge.putpixel((x + dx, y + dy), WHITE + (255,))
+    edge.alpha_composite(pad)
+    c = Image.new('RGBA', (size, size)); f = edge.resize((w * s, h * s), Image.NEAREST)
+    c.alpha_composite(f, ((size - f.width) // 2, (size - f.height) // 2)); return c
+
+
+def gif(frs, fps, path, scale=emoji):
+    ims = [scale(f) for f in frs]; colors = Counter()
     for im in ims: colors.update(c[:3] for c in pixels(im) if c[3] >= 128)
     cl = [c for c, _ in colors.most_common(255)]; idx = {c: i + 1 for i, c in enumerate(cl)}
     pal = [0, 0, 0] + [v for c in cl for v in c]; pal += [0] * (768 - len(pal))
@@ -119,7 +136,16 @@ def main():
             c['hats'] = pixels(got['santa']) != pixels(got['party'])   # the same picture twice = this character wears no hat
             if c['hats']:
                 for name, im in got.items(): im.resize((im.width * 8, im.height * 8), Image.NEAREST).save(f'{OUT}/hat/{c["id"]}-{name}.png')
-    json.dump({'characters': chars}, open(f'{OUT}/kit.json', 'w'), ensure_ascii=False, indent=1)
+        # bubble emoji: the pixel icons the app puts in its speech bubbles; "buddy" is the Dot Buddy face in each built-in's colours
+        bub = os.path.join(td, 'bubble'); bubbles = []
+        subprocess.run([os.path.join(APP_SRC, 'bin', 'DotBuddy'), '--emoji-sheet', bub], check=True, stdout=subprocess.DEVNULL)
+        meta = json.load(open(os.path.join(bub, 'emoji.json')))
+        for n in sorted(meta, key=lambda n: (n.startswith('buddy-'), n != 'smile', n)):
+            sh = Image.open(os.path.join(bub, n + '.png')).convert('RGBA'); k = int(meta[n]['frames']); w = sh.width // k
+            frs = [sh.crop((i * w, 0, i * w + w, sh.height)) for i in range(k)]
+            out = 'dot-' + ('face' if n == 'smile' else 'face-' + n[6:] if n.startswith('buddy-') else n)
+            bubble(frs[0]).save(f'{OUT}/emoji/{out}.png'); gif(frs, meta[n]['fps'], f'{OUT}/emoji/{out}.gif', bubble); bubbles.append(out)
+    json.dump({'characters': chars, 'bubble': bubbles}, open(f'{OUT}/kit.json', 'w'), ensure_ascii=False, indent=1)
     print(f'design kit: {len(chars)} characters → {OUT}')
 
 

@@ -10,7 +10,7 @@ Free for your own use; selling things made with it needs permission ([LICENSE.md
 | `mascot/` | Pip, the mascot, drawn large (64×64 dots) with seven faces: `pip[-<face>].svg`, `.png`, `@8x.png`, and `pip-faces.png` with all of them. Drawn by `tools/mascot.py` |
 | `svg/` | Each character as an SVG, one square per dot, so it stays sharp at any size: `<id>.svg` standing, `<id>-<pose>.svg` for happy, cheer, sleep and wave |
 | `sticker/` | Die-cut stickers (PNG) with a white margin around the drawing |
-| `emoji/` | 128×128 emoji for Slack and Discord: `<id>.png`, and animated `<id>-<move>.gif` for wave, cheer, party, shy, dizzy and sleep |
+| `emoji/` | 128×128 emoji for Slack and Discord: `<id>.png`, and animated `<id>-<move>.gif` for wave, cheer, party, shy, dizzy and sleep; `dot-<name>.gif` are the pictures the app shows in its speech bubbles (zzz, heart, spark, bulb…), and `dot-face-<id>.gif` the Dot Buddy face in each buddy's colours |
 | `hat/` | Each character in the party hat and the Santa hat the app puts on for special days |
 | `font/` | Dot Buddy Pixel, a chunky pixel font (draft, sharp at 16 px and its multiples): capital letters, digits, common marks and the 2,350 common Korean syllables (KS X 1001); lowercase letters type capitals. The Hangul is put together from its letters by rule (`tools/hangul.py`) |
 | `kit.json` | The characters' names, poses and emoji, read by the gallery page |

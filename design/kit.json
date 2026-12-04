@@ -253,5 +253,25 @@
    ],
    "hats": true
   }
+ ],
+ "bubble": [
+  "dot-face",
+  "dot-anger",
+  "dot-bulb",
+  "dot-heart",
+  "dot-party",
+  "dot-pencil",
+  "dot-search",
+  "dot-spark",
+  "dot-sweat",
+  "dot-wait",
+  "dot-zzz",
+  "dot-face-acorn",
+  "dot-face-candle",
+  "dot-face-cloud",
+  "dot-face-mandu",
+  "dot-face-pebble",
+  "dot-face-pip",
+  "dot-face-sprout"
  ]
 }

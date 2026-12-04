@@ -19,6 +19,7 @@ TEXT = {
                faces={"": "smile", "happy": "happy", "surprised": "surprised", "wink": "wink", "sleepy": "sleepy", "dizzy": "dizzy", "cheer": "cheer"},
                chars="Characters", chars_note="SVG with one square per dot, so it stays sharp at any size. Click a pose to download it.",
                emoji="Emoji", emoji_note="128×128 for Slack and Discord. Click one to download it.",
+               bubble="Bubble emoji", bubble_note="The little pictures Dot Buddy puts in its speech bubbles, 128×128. The faces come in each buddy's colours.",
                stickers="Stickers", stickers_note="Die-cut stickers with a white margin around the drawing.",
                hats="Hats", hats_note="The party hat and the Santa hat the app puts on for special days.",
                font="Dot Buddy Pixel", font_note="A chunky pixel font (draft): capital letters, digits, a few marks and the 2,350 common Korean syllables (KS X 1001). Lowercase letters type capitals.",
@@ -34,6 +35,7 @@ TEXT = {
                faces={"": "웃음", "happy": "기쁨", "surprised": "놀람", "wink": "윙크", "sleepy": "졸림", "dizzy": "어지러움", "cheer": "응원"},
                chars="캐릭터", chars_note="도트 하나가 사각형 하나인 SVG라 크게 뽑아도 선명해요. 자세 이름을 누르면 받아져요.",
                emoji="이모지", emoji_note="Slack·Discord 규격 128×128이에요. 누르면 받아져요.",
+               bubble="말풍선 이모지", bubble_note="도트 친구가 말풍선에 띄우는 작은 그림이에요. 128×128이고, 얼굴은 버디마다 제 색이에요.",
                stickers="스티커", stickers_note="그림 둘레에 흰 테두리를 두른 칼선 스티커예요.",
                hats="모자", hats_note="앱이 특별한 날에 씌워 주는 파티 모자와 산타 모자예요.",
                font="Dot Buddy Pixel", font_note="굵은 픽셀 폰트 시안이에요. 영문 대문자·숫자·기호와 자주 쓰는 한글 2,350자(KS X 1001)가 들어 있어요. 영문 소문자는 대문자로 나와요.",
@@ -128,6 +130,8 @@ def design_page(lang, kit, css, icon, app, repo, site):
                   for c in chars if first in c["emoji"])
     moves = "".join(f'<button type="button" data-m="{m}" aria-pressed="{str(m == first).lower()}">{e(t["move"][m])}</button>'
                     for m in ["wave", "cheer", "party", "shy", "dizzy", "sleep"])
+    bub = "".join(f'<a href="{a}emoji/{b}.gif" download="{b}.gif"><img class="px" src="{a}emoji/{b}.gif" alt=":{b}:" width="64" height="64" loading="lazy"><span>:{b}:</span></a>'
+                  for b in kit.get("bubble", []))
     faces = " ".join(f'<a href="{a}mascot/pip{"-" + f if f else ""}.svg" download>{e(n)}</a>' for f, n in t["faces"].items())
     stickers = "".join(f'<a href="{a}sticker/{c["id"]}.png" download><img class="px" src="{a}sticker/{c["id"]}.png" alt="{name(c)} {t["sticker"]}" loading="lazy"></a>' for c in chars)
     hats = "".join(f'<div><img class="px" src="{a}hat/{c["id"]}-party.png" alt="{name(c)} {t["party"]}" loading="lazy">'
@@ -171,6 +175,7 @@ def design_page(lang, kit, css, icon, app, repo, site):
 <section class="kit" id="emoji-set"><h2>{t["emoji"]}</h2><p class="note">{e(t["emoji_note"])}</p>
 <div class="moves" id="moves" role="group" aria-label="{t["moves"]}">{moves}</div>
 <div class="emoji" id="emoji">{emo}</div></section>
+{f'<section class="kit" id="bubble-emoji"><h2>{t["bubble"]}</h2><p class="note">{e(t["bubble_note"])}</p><div class="emoji">{bub}</div></section>' if bub else ""}
 
 <section class="kit" id="stickers"><h2>{t["stickers"]}</h2><p class="note">{e(t["stickers_note"])}</p>
 <div class="stickers">{stickers}</div></section>
