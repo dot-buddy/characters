@@ -200,36 +200,48 @@ def goods():
     return rows
 
 
+def character(ref):
+    """A character's dots: a built-in (svg/<id>.svg) or a pack folder (its first idle frame, chara.json's frame size)."""
+    if '/' not in ref: return read(f'svg/{ref}.svg')
+    d = KIT / ref; fw, fh = json.loads((d / 'chara.json').read_text(encoding='utf-8'))['frame']
+    im = Image.open(d / 'idle.png').convert('RGBA').crop((0, 0, fw, fh)); px = im.load()
+    return trim({(x, y): px[x, y][:3] for y in range(fh) for x in range(fw) if px[x, y][3] >= 128})
+
+
 def social():
-    """GitHub's social preview (brand/dot-buddy-social.png): the logo, the tagline in the body font and the built-in
-    characters, centred on paper. Gaps are the wordmark's cap height: half of it under the logo (as in the stacked logo),
-    one between the tagline and the characters and between characters."""
-    s = BRAND['social']; src = os.environ.get('DOTBUDDY_SRC')
-    font = Path(src or '.') / 'bin' / 'fonts' / f'{s["tagline_font"]}.ttf'
-    if not src or not font.exists():
-        print(f'social preview skipped: set DOTBUDDY_SRC to a dot-buddy checkout (for {font.name})'); return None
-    W, H = s['size']; paper, ink = (rgb(BRAND['colors'][s[k]]['hex']) for k in ('paper', 'ink'))
-    cap = CAP * s['logo_px']
-    logo = picture(art(s['logo'], BRAND['processes']['full']), s['logo_px'])
-    f = ImageFont.truetype(str(font), s['tagline_px']); lines = ['']
-    for w in BRAND['name']['tagline'].split():                       # wrap to the logo's width
-        t = (lines[-1] + ' ' + w).strip()
-        if f.getlength(t) <= logo.width or not lines[-1]: lines[-1] = t
-        else: lines.append(w)
-    lh = round(s['tagline_px'] * 1.5)
-    chars = [picture(read(f'svg/{c}.svg'), s['character_px']) for c in s['characters']]
-    row_w, row_h = sum(c.width for c in chars) + cap * (len(chars) - 1), max(c.height for c in chars)
-    total = logo.height + cap // 2 + lh * len(lines) + cap + row_h
-    im = Image.new('RGB', (W, H), paper); d = ImageDraw.Draw(im); d.fontmode = '1'      # no smoothing: the font is pixels too
-    y = (H - total) // 2
-    im.paste(logo, ((W - logo.width) // 2, y), logo); y += logo.height + cap // 2
-    for t in lines:
-        d.text((W // 2, y + lh // 2), t, font=f, fill=ink, anchor='mm'); y += lh
-    y += cap; x = (W - row_w) // 2
-    for c in chars:
-        im.paste(c, (x, y + row_h - c.height), c); x += c.width + cap                 # feet on one line
-    im.save(KIT / 'brand' / 'dot-buddy-social.png')
-    return im.size
+    """Link previews from brand.json's social: the logo, a line in the body font and characters, centred on paper.
+    Gaps are the wordmark's cap height: half of it under the logo (as in the stacked logo), one between the line and
+    the characters and between characters. Needs DOTBUDDY_SRC for the body font."""
+    src = os.environ.get('DOTBUDDY_SRC'); made = []
+    for key, one in BRAND['social'].items():
+        if not isinstance(one, dict) or key == 'common': continue
+        s = {**BRAND['social']['common'], **one}
+        font = Path(src or '.') / 'bin' / 'fonts' / f'{s["tagline_font"]}.ttf'
+        if not src or not font.exists():
+            print(f'social previews skipped: set DOTBUDDY_SRC to a dot-buddy checkout (for {font.name})'); return made
+        W, H = s['size']; paper, ink = (rgb(BRAND['colors'][s[k]]['hex']) for k in ('paper', 'ink'))
+        cap = CAP * s['logo_px']
+        logo = picture(art(s['logo'], BRAND['processes']['full']), s['logo_px'])
+        f = ImageFont.truetype(str(font), s['tagline_px']); lines = ['']
+        text = BRAND['name']['tagline'] if s['tagline'] == 'name' else s['tagline']
+        for w in text.split():                                       # wrap to the logo's width
+            t = (lines[-1] + ' ' + w).strip()
+            if f.getlength(t) <= logo.width or not lines[-1]: lines[-1] = t
+            else: lines.append(w)
+        lh = round(s['tagline_px'] * 1.5)
+        chars = [picture(character(c), s['character_px']) for c in s['characters']]
+        row_w, row_h = sum(c.width for c in chars) + cap * (len(chars) - 1), max(c.height for c in chars)
+        total = logo.height + cap // 2 + lh * len(lines) + cap + row_h
+        im = Image.new('RGB', (W, H), paper); d = ImageDraw.Draw(im); d.fontmode = '1'      # no smoothing: the font is pixels too
+        y = (H - total) // 2
+        im.paste(logo, ((W - logo.width) // 2, y), logo); y += logo.height + cap // 2
+        for t in lines:
+            d.text((W // 2, y + lh // 2), t, font=f, fill=ink, anchor='mm'); y += lh
+        y += cap; x = (W - row_w) // 2
+        for c in chars:
+            im.paste(c, (x, y + row_h - c.height), c); x += c.width + cap                 # feet on one line
+        im.save(KIT / s['file']); made.append((s['file'], im.size))
+    return made
 
 
 # --- styles -------------------------------------------------------------------------------------------------------
