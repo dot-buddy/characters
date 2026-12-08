@@ -141,7 +141,6 @@ To add a process, add it to `processes` in `brand.json`. To add a print file, ad
 | `brand/styles/dot-buddy-board-night` | lamps | The night sign: yellow lamps on a navy board |
 | `brand/styles/dot-buddy-board-blue` | lamps | Blue LEDs, each with Pip's light tone as a glint |
 | `brand/styles/dot-buddy-board-glow` | lamps | White lamps whose light spills one dot into the board |
-| `brand/styles/dot-buddy-board-pip` | lamps | Video and events: the app icon's Pip and the name on one yellow board |
 | `brand/styles/dot-buddy-board-pegs` | lamps | A pegboard: navy pins in small holes |
 | `brand/styles/dot-buddy-board-halftone` | lamps | Halftone: the dots grow toward the baseline |
 | `brand/styles/dot-buddy-board-marquee` | lamps | A theatre sign: a frame of bulbs, lit every other one |

@@ -373,11 +373,7 @@ def styled(st):
         d = dict(pd); d.update({(x + pw + tail + 2, y + (ph - bh) // 2 - pad): c for (x, y), c in b.items()})
         return sq(d)
     if k == 'board':
-        lit, x0 = set(cells), 0; pip = {}
-        if 'pip' in st:
-            pip = load(st['pip']); pw, ph = size(pip); x0 = pw + 3
-            lit = {(x + x0, y + (ph - CAP) // 2 + 1) for x, y in cells}
-        w = x0 + tw; h = max(CAP, size(pip)[1]); m = 3 if 'frame' in st else 2
+        lit = set(cells); w, h = tw, CAP; m = 3 if 'frame' in st else 2
         grid = {(x, y) for x in range(-m, w + m) for y in range(-m, h + m) if not (x in (-m, w + m - 1) and y in (-m, h + m - 1))}
         d = {}
         if st.get('off') is not None:
@@ -392,7 +388,6 @@ def styled(st):
             s = st.get('on_size', .8)
             if 'halftone' in st: a, b = st['halftone']; s = a + (b - a) * (y / (h - 1))
             d[(x, y)] = (on, s, gl)
-        d.update({p: (c, .8, None) for p, c in pip.items()})
         xs = [x for x, _ in d]; ys = [y for _, y in d]
         d = {(x - min(xs), y - min(ys)): v for (x, y), v in d.items()}
         return d, True, (paint(st['ground']) if 'ground' in st else None)
