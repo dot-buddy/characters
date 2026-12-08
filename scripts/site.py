@@ -17,14 +17,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "dot-buddy/characters"
-APP = "https://github.com/doldoldol21/dot-buddy"
+APP = "https://doldoldol21.github.io/dot-buddy/"                                   # the app's own page (download, brew, what it does)
+APP_KO = APP + "ko/"
 SITE = "https://dot-buddy.github.io/characters/"
 ICON = "https://raw.githubusercontent.com/doldoldol21/dot-buddy/main/docs/media/icon.png"
 
 TEXT = {
     "en": dict(title="Dot Buddy characters", lede="Characters people drew for Dot Buddy, the pixel desktop pet that tells you when your coding agent is done.",
                how="In the app: right-click the pet → Character → <b>More Characters…</b>, or download a zip here and drop it on your pet.",
-               search="Search", by="by", fan="Fan art of {}", get="Download zip", add="Add your character", app="Get Dot Buddy",
+               search="Search", by="by", fan="Fan art of {}", get="Download zip", add="Add your character", app="Get Dot Buddy", dl="Download Dot Buddy, free for macOS 13 or later",
                other="한국어", other_href="ko/", count="{} characters", empty="No match", report="Report a character",
                like="Like it on GitHub (❤️ or 👍)", official="Official: drawn by the Dot Buddy team", newest="Newest", popular="Most liked", sort="Sort",
                sponsor="Sponsor Dot Buddy and get supporter-only characters", sup="Supporter characters", sup_nav="Supporters",
@@ -32,7 +33,7 @@ TEXT = {
                sup_tag="Supporters only", sup_get="Sponsor to get", kit="Design kit", foot="Each character keeps the license its author chose. The original characters behind fan art belong to their owners."),
     "ko": dict(title="도트 친구 캐릭터", lede="코딩 에이전트가 끝나면 알려 주는 맥 바탕화면 도트 펫, 도트 친구에 쓸 수 있게 사람들이 그린 캐릭터예요.",
                how="앱에서 펫을 오른쪽 클릭 → 캐릭터 → <b>다른 캐릭터 받기…</b> 로 받거나, 여기서 zip 을 받아 펫에 끌어다 놓아도 돼요.",
-               search="검색", by="그린 사람", fan="팬아트 · 원작 {}", get="zip 받기", add="내 캐릭터 올리기", app="도트 친구 받기",
+               search="검색", by="그린 사람", fan="팬아트 · 원작 {}", get="zip 받기", add="내 캐릭터 올리기", app="도트 친구 받기", dl="도트 친구 다운로드, macOS 13 이상 무료",
                other="English", other_href="../", count="캐릭터 {}개", empty="맞는 캐릭터가 없어요", report="캐릭터 신고",
                like="GitHub에서 좋아요 누르기 (❤️ 또는 👍)", official="공식: 도트 친구 팀이 그린 캐릭터", newest="최신순", popular="인기순", sort="정렬",
                sponsor="도트 친구를 후원하면 후원자 전용 캐릭터를 드려요", sup="후원자 캐릭터", sup_nav="후원자 캐릭터",
@@ -85,6 +86,8 @@ footer { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; border-top:
 .showcase .lede { margin: 0 0 20px; }
 .showcase .grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
 .card .tag { font-size: 12px; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 1px 8px; align-self: flex-start; }
+.ctas { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin: 4px 0 24px; } .ctas .sponsor { margin: 0; }
+.dl { display: block; max-width: 382px; } .dl img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 .sponsor { display: block; max-width: 560px; margin: 4px 0 24px; } .sponsor img { display: block; width: 100%; height: auto; image-rendering: pixelated; border-radius: 8px; }
 @media (max-width: 600px) { h1 { font-size: 28px; } header nav a.long { display: none; } }
 """
@@ -177,13 +180,14 @@ def page(lang, packs, prefix, sups=()):
 <body>
 <header>
   <a class="name" href="{url}"><img src="{ICON}" alt="">{t["title"]}</a>
-  <nav><a href="design/">{t["kit"]}</a><a class="long" href="#supporters">{t["sup_nav"]}</a><a href="{t["other_href"]}">{t["other"]}</a><a class="long" href="{APP}">{t["app"]}</a><a href="https://github.com/{REPO}">GitHub</a></nav>
+  <nav><a href="design/">{t["kit"]}</a><a class="long" href="#supporters">{t["sup_nav"]}</a><a href="{t["other_href"]}">{t["other"]}</a><a class="long" href="{APP_KO if lang == "ko" else APP}">{t["app"]}</a><a href="https://github.com/{REPO}">GitHub</a></nav>
 </header>
 <main>
 <h1>{t["title"]}</h1>
 <p class="lede">{e(t["lede"])}</p>
 <p class="how">{t["how"]}</p>
-<a class="sponsor" href="https://github.com/sponsors/doldoldol21"><img src="{prefix}{"sponsor.ko.gif" if lang == "ko" else "sponsor.gif"}" width="560" height="128" alt="{e(t["sponsor"])}"></a>
+<div class="ctas"><a class="dl" href="{APP_KO if lang == "ko" else APP}"><img src="{prefix}{"download.ko.gif" if lang == "ko" else "download.gif"}" width="382" height="172" alt="{e(t["dl"])}"></a>
+<a class="sponsor" href="https://github.com/sponsors/doldoldol21"><img src="{prefix}{"sponsor.ko.gif" if lang == "ko" else "sponsor.gif"}" width="560" height="128" alt="{e(t["sponsor"])}"></a></div>
 <div class="bar">
   <input id="q" type="search" placeholder="{t["search"]}" aria-label="{t["search"]}">
   <span class="count" id="count" data-fmt="{t["count"]}">{t["count"].format(len(packs))}</span>

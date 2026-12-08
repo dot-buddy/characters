@@ -6,6 +6,8 @@
 
 [도트 친구](https://github.com/doldoldol21/dot-buddy)(Dot Buddy)에 쓸 수 있게 사람들이 그린 캐릭터예요. 도트 친구는 코딩 에이전트가 끝나면 알려 주는 맥 바탕화면 도트 펫이에요.
 
+<p align="center"><a href="https://doldoldol21.github.io/dot-buddy/ko/"><img src="site/download.ko.gif" width="382" alt="도트 친구 다운로드, macOS 13 이상 무료"></a></p>
+
 **받는 법:** 앱에서 펫을 오른쪽 클릭 → 캐릭터 → **다른 캐릭터 받기…** 에서 **받기** 를 눌러요. [갤러리](https://dot-buddy.github.io/characters/ko/)에서 zip 을 받아 펫에 끌어다 놓아도 돼요(압축은 안 풀어도 돼요).
 
 <p align="center"><a href="https://github.com/sponsors/doldoldol21"><img src="site/sponsor.ko.gif" width="560" alt="도트 친구를 후원하면 후원자 전용 캐릭터를 드려요"></a></p>

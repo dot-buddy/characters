@@ -6,6 +6,8 @@ English | [한국어](README.ko.md)
 
 Characters people drew for [Dot Buddy](https://github.com/doldoldol21/dot-buddy), the pixel desktop pet that tells you when your coding agent is done.
 
+<p align="center"><a href="https://doldoldol21.github.io/dot-buddy/"><img src="site/download.gif" width="382" alt="Download Dot Buddy, free for macOS 13 or later"></a></p>
+
 **Get one:** in the app, right-click the pet → Character → **More Characters…** and choose **Install**. Or download a zip from the [gallery](https://dot-buddy.github.io/characters/) and drop it on your pet; no need to unzip.
 
 <p align="center"><a href="https://github.com/sponsors/doldoldol21"><img src="site/sponsor.gif" width="560" alt="Sponsor Dot Buddy and get supporter-only characters"></a></p>

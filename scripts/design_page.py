@@ -14,7 +14,7 @@ PARTS = ("mascot", "svg", "sticker", "emoji", "hat", "font")
 TEXT = {
     "en": dict(title="Dot Buddy design kit", lede="Pictures and a font to make your own Dot Buddy things: emoji for your team chat, stickers, wallpapers.",
                license='Free for your own use with credit to Dot Buddy. Selling anything made with it needs permission first (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, <a href="{license}">details</a>).',
-               zip="Download everything (zip)", gallery="Characters", other="한국어",
+               zip="Download everything (zip)", gallery="Characters", other="한국어", dl="Download Dot Buddy, free for macOS 13 or later",
                mascot="Pip, the mascot", mascot_note="Pip drawn large, 64×64 dots, with seven faces. Click a face to download its SVG.",
                faces={"": "smile", "happy": "happy", "surprised": "surprised", "wink": "wink", "sleepy": "sleepy", "dizzy": "dizzy", "cheer": "cheer"},
                chars="Characters", chars_note="SVG with one square per dot, so it stays sharp at any size. Click a pose to download it.",
@@ -30,7 +30,7 @@ TEXT = {
                foot="The characters are the app's seven built-ins and the official packs. Packs by other artists are not part of the kit."),
     "ko": dict(title="도트 친구 디자인 키트", lede="도트 친구로 내 물건을 만들 때 쓰는 그림과 폰트예요. 팀 채팅 이모지, 스티커, 배경화면에 써 보세요.",
                license='출처(Dot Buddy)를 밝히면 개인 용도로 자유롭게 쓸 수 있어요. 만든 물건을 팔려면 먼저 허락을 받아 주세요 (<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ko">CC BY-NC 4.0</a>, <a href="{license}">자세히</a>).',
-               zip="전체 받기 (zip)", gallery="캐릭터", other="English",
+               zip="전체 받기 (zip)", gallery="캐릭터", other="English", dl="도트 친구 다운로드, macOS 13 이상 무료",
                mascot="마스코트 핍", mascot_note="핍을 64×64 도트로 크게 그리고 표정 일곱 가지를 담았어요. 표정 이름을 누르면 SVG가 받아져요.",
                faces={"": "웃음", "happy": "기쁨", "surprised": "놀람", "wink": "윙크", "sleepy": "졸림", "dizzy": "어지러움", "cheer": "응원"},
                chars="캐릭터", chars_note="도트 하나가 사각형 하나인 SVG라 크게 뽑아도 선명해요. 자세 이름을 누르면 받아져요.",
@@ -116,6 +116,8 @@ def design_page(lang, kit, css, icon, app, repo, site):
     a = "" if lang == "en" else "../../design/"                  # where the kit files are, from this page
     url = site + ("design/" if lang == "en" else "ko/design/")
     other = "../ko/design/" if lang == "en" else "../../design/"
+    root = "../" if lang == "en" else "../../"                    # the gallery's root (the download button lives there)
+    app = app if lang == "en" else app + "ko/"
     lic = f"https://github.com/{repo}/blob/main/design/LICENSE.md"
     chars = kit["characters"]
     name = lambda c: e(c["names"].get(lang) or c["names"]["en"])
@@ -163,6 +165,7 @@ def design_page(lang, kit, css, icon, app, repo, site):
 <h1>{t["title"]}</h1>
 <p class="lede">{e(t["lede"])}</p>
 <p class="lic">{t["license"].format(license=lic)}</p>
+<div class="ctas"><a class="dl" href="{app}"><img src="{root}{"download.ko.gif" if lang == "ko" else "download.gif"}" width="382" height="172" alt="{e(t["dl"])}"></a></div>
 <div class="kit-top"><a class="get" href="{a}dot-buddy-design-kit.zip" download>{t["zip"]}</a></div>
 
 <section class="kit" id="mascot"><h2>{t["mascot"]}</h2><p class="note">{e(t["mascot_note"])}</p>
