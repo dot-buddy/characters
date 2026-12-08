@@ -9,14 +9,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 KIT = ROOT / "design"
 ZIP = "dot-buddy-design-kit.zip"
-PARTS = ("mascot", "svg", "sticker", "emoji", "hat", "font")
+PARTS = ("brand", "mascot", "svg", "sticker", "emoji", "hat", "font", "goods")
+FILES = ("README.md", "LICENSE.md", "BRAND.md", "brand.json")
 
 TEXT = {
     "en": dict(title="Dot Buddy design kit", lede="Pictures and a font to make your own Dot Buddy things: emoji for your team chat, stickers, wallpapers.",
                license='Free for your own use with credit to Dot Buddy. Selling anything made with it needs permission first (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, <a href="{license}">details</a>).',
                zip="Download everything (zip)", gallery="Characters", other="한국어", dl="Download Dot Buddy, free for macOS 13 or later",
-               mascot="Pip, the mascot", mascot_note="Pip drawn large, 64×64 dots, with seven faces. Click a face to download its SVG.",
-               faces={"": "smile", "happy": "happy", "surprised": "surprised", "wink": "wink", "sleepy": "sleepy", "dizzy": "dizzy", "cheer": "cheer"},
+               mascot="Pip, the mascot", mascot_note="Pip drawn large, 64×64 dots, with eight faces. Click a face to download its SVG.",
+               faces={"": "smile", "happy": "happy", "surprised": "surprised", "wink": "wink", "sleepy": "sleepy", "dizzy": "dizzy", "cheer": "cheer", "party": "party"},
+               brand="Brand", brand_note="The logo, colours and type, and how Pip goes onto printed things. Use the logo files as they are; the guide has the rules.",
+               logos="Logo files (SVG)", styles="Styles", styles_note="Dressed-up wordmarks for titles, banners, video and events.", guide="Brand guide", goods="Print files for goods",
+               lockups={"stacked": "stacked", "horizontal": "horizontal", "symbol": "symbol", "wordmark": "wordmark"},
+               versions={"full": "colour", "navy": "one colour", "white": "on dark"},
                chars="Characters", chars_note="SVG with one square per dot, so it stays sharp at any size. Click a pose to download it.",
                emoji="Emoji", emoji_note="128×128 for Slack and Discord. Click one to download it.",
                bubble="Bubble emoji", bubble_note="The little pictures Dot Buddy puts in its speech bubbles, 128×128. The faces come in each buddy's colours.",
@@ -31,8 +36,12 @@ TEXT = {
     "ko": dict(title="도트 친구 디자인 키트", lede="도트 친구로 내 물건을 만들 때 쓰는 그림과 폰트예요. 팀 채팅 이모지, 스티커, 배경화면에 써 보세요.",
                license='출처(Dot Buddy)를 밝히면 개인 용도로 자유롭게 쓸 수 있어요. 만든 물건을 팔려면 먼저 허락을 받아 주세요 (<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ko">CC BY-NC 4.0</a>, <a href="{license}">자세히</a>).',
                zip="전체 받기 (zip)", gallery="캐릭터", other="English", dl="도트 친구 다운로드, macOS 13 이상 무료",
-               mascot="마스코트 핍", mascot_note="핍을 64×64 도트로 크게 그리고 표정 일곱 가지를 담았어요. 표정 이름을 누르면 SVG가 받아져요.",
-               faces={"": "웃음", "happy": "기쁨", "surprised": "놀람", "wink": "윙크", "sleepy": "졸림", "dizzy": "어지러움", "cheer": "응원"},
+               mascot="마스코트 핍", mascot_note="핍을 64×64 도트로 크게 그리고 표정 여덟 가지를 담았어요. 표정 이름을 누르면 SVG가 받아져요.",
+               faces={"": "웃음", "happy": "기쁨", "surprised": "놀람", "wink": "윙크", "sleepy": "졸림", "dizzy": "어지러움", "cheer": "응원", "party": "파티"},
+               brand="브랜드", brand_note="로고·색·글꼴과 굿즈에 핍을 넣는 방법이에요. 로고는 파일 그대로 쓰고, 규칙은 가이드에 있어요.",
+               logos="로고 파일 (SVG)", styles="스타일", styles_note="제목·배너·영상·행사용으로 꾸민 워드마크예요.", guide="브랜드 가이드", goods="굿즈 인쇄용 파일",
+               lockups={"stacked": "세로형", "horizontal": "가로형", "symbol": "심볼", "wordmark": "워드마크"},
+               versions={"full": "컬러", "navy": "단색", "white": "어두운 바탕"},
                chars="캐릭터", chars_note="도트 하나가 사각형 하나인 SVG라 크게 뽑아도 선명해요. 자세 이름을 누르면 받아져요.",
                emoji="이모지", emoji_note="Slack·Discord 규격 128×128이에요. 누르면 받아져요.",
                bubble="말풍선 이모지", bubble_note="도트 친구가 말풍선에 띄우는 작은 그림이에요. 128×128이고, 얼굴은 버디마다 제 색이에요.",
@@ -76,6 +85,19 @@ html:lang(ko) body { word-break: keep-all; }
 .hats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
 .hats div { display: flex; gap: 6px; justify-content: center; align-items: flex-end; padding: 12px 6px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
 .hats img { flex: 1 1 0; min-width: 0; height: 96px; object-fit: contain; object-position: bottom; }
+.logos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 0 0 12px; }
+.logos figure { margin: 0; display: grid; place-items: center; min-height: 150px; padding: 20px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
+.logos figure.dark { background: var(--navy); border-color: var(--navy); }
+.logos img { max-width: 100%; height: auto; max-height: 150px; }
+.styles { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.styles a { display: grid; place-items: center; padding: 16px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
+.styles img { max-width: 100%; height: auto; max-height: 110px; image-rendering: pixelated; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin: 0 0 12px; }
+.swatches div { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); font-size: 13px; }
+.swatches i { display: block; height: 48px; }
+.swatches b, .swatches code { display: block; padding: 0 10px; } .swatches b { padding-top: 6px; } .swatches code { color: var(--muted); padding-bottom: 8px; }
+.brand-links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
+.brand-links .ver { color: var(--muted); }
 .font { display: grid; gap: 12px; }
 .font label { font-size: 14px; color: var(--muted); }
 .font input { font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); max-width: 420px; width: 100%; }
@@ -105,8 +127,9 @@ def write_kit(out):
     dst = out / "design"
     for part in PARTS:
         shutil.copytree(KIT / part, dst / part)
+    shutil.copy(KIT / "brand.json", dst / "brand.json")                   # the page reads the colours from it
     with zipfile.ZipFile(dst / ZIP, "w", zipfile.ZIP_DEFLATED) as z:
-        for f in ["README.md", "LICENSE.md"] + sorted(str(p.relative_to(KIT)) for part in PARTS for p in (KIT / part).rglob("*") if p.is_file()):
+        for f in list(FILES) + sorted(str(p.relative_to(KIT)) for part in PARTS for p in (KIT / part).rglob("*") if p.is_file()):
             z.write(KIT / f, f"dot-buddy-design-kit/{f}")
     return json.load(open(KIT / "kit.json", encoding="utf-8"))
 
@@ -136,6 +159,16 @@ def design_page(lang, kit, css, icon, app, repo, site):
                   for b in kit.get("bubble", []))
     faces = " ".join(f'<a href="{a}mascot/pip{"-" + f if f else ""}.svg" download>{e(n)}</a>' for f, n in t["faces"].items())
     stickers = "".join(f'<a href="{a}sticker/{c["id"]}.png" download><img class="px" src="{a}sticker/{c["id"]}.png" alt="{name(c)} {t["sticker"]}" loading="lazy"></a>' for c in chars)
+    brand = json.load(open(KIT / "brand.json", encoding="utf-8"))
+    col = brand["colors"]
+    shown = [("stacked", "full", ""), ("horizontal", "full", ""), ("stacked", "white", " dark")]
+    logos = "".join(f'<figure class="{c.strip()}"><img class="px" src="{a}brand/dot-buddy-{k}-{v}.svg" alt="{e(t["lockups"][k])} · {e(t["versions"][v])}" loading="lazy"></figure>'
+                    for k, v, c in shown)
+    swatches = "".join(f'<div><i style="background:{c["hex"]}"></i><b>{e(n)}</b><code>{c["hex"]}</code></div>' for n, c in col.items())
+    files = " ".join(f'<a href="{a}brand/dot-buddy-{k}-{v}.svg" download>{e(t["lockups"][k])} <span class="ver">{e(t["versions"][v])}</span></a>'
+                     for k in brand["logo"]["lockups"] for v in brand["logo"]["variants"])
+    styles = "".join(f'<a href="{a}brand/styles/dot-buddy-{k}.svg" download><img src="{a}brand/styles/dot-buddy-{k}.svg" alt="{e(k)}" loading="lazy"></a>'
+                     for k, v in brand["styles"].items() if isinstance(v, dict))
     hats = "".join(f'<div><img class="px" src="{a}hat/{c["id"]}-party.png" alt="{name(c)} {t["party"]}" loading="lazy">'
                    f'<img class="px" src="{a}hat/{c["id"]}-santa.png" alt="{name(c)} {t["santa"]}" loading="lazy"></div>' for c in chars if c.get("hats"))
     return f"""<!doctype html>
@@ -154,7 +187,7 @@ def design_page(lang, kit, css, icon, app, repo, site):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{site}social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<style>{css}{KIT_CSS.replace("{font}", a + "font/DotBuddyPixel.ttf")}</style>
+<style>{css}{KIT_CSS.replace("{font}", a + "font/DotBuddyPixel.ttf")}:root {{ --paper: {col["paper"]["hex"]}; --navy: {col["navy"]["hex"]}; }}</style>
 </head>
 <body>
 <header>
@@ -168,8 +201,16 @@ def design_page(lang, kit, css, icon, app, repo, site):
 <div class="ctas"><a class="dl" href="{app}"><img src="{root}{"download.ko.gif" if lang == "ko" else "download.gif"}" width="382" height="172" alt="{e(t["dl"])}"></a></div>
 <div class="kit-top"><a class="get" href="{a}dot-buddy-design-kit.zip" download>{t["zip"]}</a></div>
 
+<section class="kit" id="brand"><h2>{t["brand"]}</h2><p class="note">{e(t["brand_note"])}</p>
+<div class="logos">{logos}</div>
+<div class="swatches">{swatches}</div>
+<p class="brand-links"><a href="https://github.com/{repo}/blob/main/design/BRAND.md">{t["guide"]}</a><a href="https://github.com/{repo}/tree/main/design/goods">{t["goods"]}</a></p>
+<p class="brand-links"><b>{t["logos"]}</b> {files}</p>
+<h3>{t["styles"]}</h3><p class="note">{e(t["styles_note"])}</p>
+<div class="styles">{styles}</div></section>
+
 <section class="kit" id="mascot"><h2>{t["mascot"]}</h2><p class="note">{e(t["mascot_note"])}</p>
-<img class="px mascot" src="{a}mascot/pip-faces.png" alt="{e(t["mascot"])}" width="592" height="304" loading="lazy">
+<img class="px mascot" src="{a}mascot/pip-faces.png" alt="{e(t["mascot"])}" width="592" height="368" loading="lazy">
 <div class="poses">{faces}</div></section>
 
 <section class="kit" id="characters"><h2>{t["chars"]}</h2><p class="note">{e(t["chars_note"])}</p>

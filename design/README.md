@@ -1,19 +1,22 @@
 # Dot Buddy design kit
 
-Pictures and a font to make your own Dot Buddy things: emoji for your team chat, stickers, wallpapers, a sign for your desk.
+Pictures, a font and the brand guide to make your own Dot Buddy things: emoji for your team chat, stickers, wallpapers, a sign for your desk.
 Browse it on the [design kit page](https://dot-buddy.github.io/characters/design/) or download everything there as one zip.
 
 Free for your own use; selling things made with it needs permission ([LICENSE.md](LICENSE.md), CC BY-NC 4.0).
 
 | Folder | What's in it |
 |---|---|
-| `mascot/` | Pip, the mascot, drawn large (64×64 dots) with seven faces: `pip[-<face>].svg`, `.png`, `@8x.png`, and `pip-faces.png` with all of them. Drawn by `tools/mascot.py` |
+| `mascot/` | Pip, the mascot, drawn large (64×64 dots) with eight faces (`party` wears the party hat with a popper): `pip[-<face>].svg`, `.png`, `@8x.png`, and `pip-faces.png` with all of them. Drawn by `tools/mascot.py` |
 | `svg/` | Each character as an SVG, one square per dot, so it stays sharp at any size: `<id>.svg` standing, `<id>-<pose>.svg` for happy, cheer, sleep and wave |
 | `sticker/` | Die-cut stickers (PNG) with a white margin around the drawing |
 | `emoji/` | 128×128 emoji for Slack and Discord: `<id>.png`, and animated `<id>-<move>.gif` for wave, cheer, party, shy, dizzy and sleep; `dot-<name>.gif` are the pictures the app shows in its speech bubbles (zzz, heart, spark, bulb…), and `dot-face-<id>.gif` the Dot Buddy face in each buddy's colours |
 | `hat/` | Each character in the party hat and the Santa hat the app puts on for special days |
 | `font/` | Dot Buddy Pixel, a chunky pixel font (draft, sharp at 16 px and its multiples): capital letters, digits, common marks and the 2,350 common Korean syllables (KS X 1001); lowercase letters type capitals. The Hangul is put together from its letters by rule (`tools/hangul.py`) |
 | `platform/` | A theme for pixel game UI documents and decks: `manifest.json` (light and dark colours, fonts, each character's motion strips with frame counts and speeds, background tiles), `pixel.css` (notched boxes, buttons, HP bars, dialogue box, speech bubble, score board, item slots, game menu), `chars/<id>/<motion>.png`, and seamless tiles in `bg/` |
+| `brand/` | The logo: `dot-buddy-<lockup>-<version>.png` (8 px a dot) and `.svg` — stacked, horizontal, symbol (Pip) and wordmark, each in full colour, navy (one colour) and white (for dark grounds); `brand/styles/` has dressed-up wordmarks for titles and events. How to use them: [BRAND.md](BRAND.md) |
+| `goods/` | Pip ready for print shops (16 px a dot, `-preview.png` beside each): laser engraving, two-colour screen print, a solid silhouette, a colour cut-out for acrylic charms, and the party pose for engraving |
+| `brand.json` | The brand in one file: name, colours, type, Pip's colour parts, the logo's rules and print processes. [BRAND.md](BRAND.md) explains it |
 | `kit.json` | The characters' names, poses and emoji, read by the gallery page |
 
 The characters are the app's seven built-ins and the official packs in this repository. Packs by other artists are not
@@ -29,4 +32,5 @@ DOTBUDDY_SRC=~/dot-buddy /tmp/kit/bin/python design/tools/kit.py    # needs a bu
 /tmp/kit/bin/python design/tools/font.py
 /tmp/kit/bin/python design/tools/mascot.py                          # Pip at 64 dots (no app checkout needed)
 DOTBUDDY_SRC=~/dot-buddy /tmp/kit/bin/python design/tools/platform.py  # design/platform/, after kit.py
+/tmp/kit/bin/python design/tools/brand.py                          # design/brand/ and design/goods/ from brand.json, and BRAND.md's tables
 ```

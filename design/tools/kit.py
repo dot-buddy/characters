@@ -3,7 +3,7 @@
 the speech-bubble emoji (dot-<name>, from the app's --emoji-sheet), hat renders and kit.json (names, poses and emoji per
 character, and the bubble emoji) for the gallery page.
 
-    DOTBUDDY_SRC=<a dot-buddy checkout with a built bin/DotBuddy> <python with Pillow> design/tools/kit.py
+    DOTBUDDY_SRC=<a dot-buddy checkout with a built bin/DotBuddy> <python with Pillow> design/tools/kit.py [icon]
 
 Characters: the app's six built-ins (drawn by charas/chars.py in the app) and the official packs here
 (packs/index.json "official"). Packs by other artists are not part of the kit. The hats come from the app's
@@ -47,6 +47,29 @@ def svg(im, path):
             runs.setdefault(hexof(c), []).append((x0, y, x - x0))
     body = ''.join(f'<path fill="{c}" d="{"".join(f"M{x} {y}h{n}v1h-{n}z" for x, y, n in rs)}"/>' for c, rs in runs.items())
     open(path, 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" shape-rendering="crispEdges">{body}</svg>\n')
+
+
+def icon_pip(td):
+    """Pip as the app icon shows him, written to svg/pip-icon.svg for the logo (brand.json lockups): the app's own
+    --make-icon picture read back at one pixel a dot. The 1024 px icon puts the 32x40 canvas at cell = S*0.74/22,
+    x = S/2 - 16 cells, bottom = S*0.2 - 1 cell (Sources/Main.swift, --make-icon). Every dot's cell must be one colour,
+    so if the icon's layout changes this stops instead of writing a wrong Pip."""
+    d = os.path.join(td, 'icon')
+    subprocess.run([os.path.join(APP_SRC, 'bin', 'DotBuddy'), '--make-icon', d], check=True, stdout=subprocess.DEVNULL)
+    im = Image.open(os.path.join(d, 'icon_512x512@2x.png')).convert('RGBA'); S = im.width; c = S * 0.74 / 22
+    x0, y0 = S / 2 - 16 * c, S - (S * 0.2 - c) - 40 * c
+    ground = im.getpixel((S // 2, int(S * 0.12)))                     # the rounded square, just inside its top edge
+    out = Image.new('RGBA', (32, 40), (0, 0, 0, 0))
+    for j in range(40):
+        for i in range(32):
+            pts = {(int(x0 + (i + f) * c), int(y0 + (j + g) * c)) for f in (.2, .5, .8) for g in (.2, .5, .8)}
+            pts = {p for p in pts if 0 <= p[0] < S and 0 <= p[1] < S}
+            if not pts: continue
+            cols = {ground if px[3] < 255 else px for px in map(im.getpixel, pts)}     # outside the square counts as ground
+            if len(cols) > 1: sys.exit(f'icon_pip: dot {i},{j} is not one colour; --make-icon changed its layout')
+            col = cols.pop()
+            if col != ground: out.putpixel((i, j), col)
+    svg(out.crop(out.getbbox()), f'{OUT}/svg/pip-icon.svg')
 
 
 def solid_box(im): return im.getchannel('A').point(lambda a: 255 if a >= 128 else 0).getbbox()
@@ -145,9 +168,12 @@ def main():
             frs = [sh.crop((i * w, 0, i * w + w, sh.height)) for i in range(k)]
             out = 'dot-' + ('face' if n == 'smile' else 'face-' + n[6:] if n.startswith('buddy-') else n)
             bubble(frs[0]).save(f'{OUT}/emoji/{out}.png'); gif(frs, meta[n]['fps'], f'{OUT}/emoji/{out}.gif', bubble); bubbles.append(out)
+        icon_pip(td)
     json.dump({'characters': chars, 'bubble': bubbles}, open(f'{OUT}/kit.json', 'w'), ensure_ascii=False, indent=1)
     print(f'design kit: {len(chars)} characters → {OUT}')
 
 
 if __name__ == '__main__':
-    main()
+    if sys.argv[1:] == ['icon']:                          # only svg/pip-icon.svg
+        with tempfile.TemporaryDirectory() as td: icon_pip(td)
+    else: main()
