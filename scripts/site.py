@@ -52,6 +52,7 @@ header { position: sticky; top: 0; z-index: 1; display: flex; align-items: cente
 header .name { font-weight: 700; color: var(--fg); text-decoration: none; display: flex; align-items: center; gap: 8px; }
 header .name img { width: 24px; height: 24px; image-rendering: pixelated; }
 header nav { margin-left: auto; display: flex; gap: 16px; font-size: 14px; }
+header nav a, header .name { white-space: nowrap; }
 main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
 h1 { font-size: 36px; line-height: 1.2; margin: 8px 0 8px; }
 .lede { color: var(--muted); margin: 0 0 4px; max-width: 680px; }
@@ -84,11 +85,11 @@ footer { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; border-top:
 .showcase > h2 { font-size: 26px; margin: 0 0 4px; }
 .showcase .lede { margin: 0 0 20px; }
 .showcase .grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
-.card .tag { font-size: 12px; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 1px 8px; align-self: flex-start; }
+.card .tag { font-size: 12px; color: var(--ink); border: 1px solid var(--accent); border-radius: 999px; padding: 1px 8px; align-self: flex-start; }
 .ctas { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin: 4px 0 24px; } .ctas .sponsor { margin: 0; }
 .dl { display: block; max-width: 382px; } .dl img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 .sponsor { display: block; max-width: 560px; margin: 4px 0 24px; } .sponsor img { display: block; width: 100%; height: auto; image-rendering: pixelated; border-radius: 8px; }
-@media (max-width: 600px) { h1 { font-size: 28px; } header nav a.long { display: none; } }
+@media (max-width: 600px) { h1 { font-size: 28px; } header { gap: 12px; } header nav { gap: 12px; } header nav a.long { display: none; } }
 """
 
 # Brand colours come from the design kit's brand.json (design/BRAND.md says where each goes); the rest are the page's own
@@ -185,7 +186,7 @@ def page(lang, packs, prefix, sups=()):
 <body>
 <header>
   <a class="name" href="{url}"><img src="{ICON}" alt="">{t["title"]}</a>
-  <nav><a href="design/">{t["kit"]}</a><a class="long" href="#supporters">{t["sup_nav"]}</a><a href="{t["other_href"]}">{t["other"]}</a><a class="long" href="{APP_KO if lang == "ko" else APP}">{t["app"]}</a><a href="https://github.com/{REPO}">GitHub</a></nav>
+  <nav><a href="design/">{t["kit"]}</a><a class="long" href="#supporters">{t["sup_nav"]}</a><a href="{t["other_href"]}">{t["other"]}</a><a class="long" href="{APP_KO if lang == "ko" else APP}">{t["app"]}</a><a class="long" href="https://github.com/{REPO}">GitHub</a></nav>
 </header>
 <main>
 <h1>{t["title"]}</h1>

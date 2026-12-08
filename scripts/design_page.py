@@ -19,7 +19,7 @@ TEXT = {
                mascot="Pip, the mascot", mascot_note="Pip drawn large, 64×64 dots, with eight faces. Click a face to download its SVG.",
                faces={"": "smile", "happy": "happy", "surprised": "surprised", "wink": "wink", "sleepy": "sleepy", "dizzy": "dizzy", "cheer": "cheer", "party": "party"},
                brand="Brand", brand_note="The logo, colours and type, and how Pip goes onto printed things. Use the logo files as they are; the guide has the rules.",
-               logos="Logo files (SVG)", styles="Styles", styles_note="Dressed-up wordmarks for titles, banners, video and events.", guide="Brand guide", goods="Print files for goods",
+               logos="Logo files (SVG)", styles="Styles", styles_note="Dressed-up wordmarks for titles, banners, video and events.", guide="Brand guide", goods="Print files for goods", sheet="The brand on one page (PNG)",
                lockups={"stacked": "stacked", "horizontal": "horizontal", "symbol": "symbol", "wordmark": "wordmark"},
                versions={"full": "colour", "navy": "one colour", "white": "on dark"},
                chars="Characters", chars_note="SVG with one square per dot, so it stays sharp at any size. Click a pose to download it.",
@@ -39,7 +39,7 @@ TEXT = {
                mascot="마스코트 핍", mascot_note="핍을 64×64 도트로 크게 그리고 표정 여덟 가지를 담았어요. 표정 이름을 누르면 SVG가 받아져요.",
                faces={"": "웃음", "happy": "기쁨", "surprised": "놀람", "wink": "윙크", "sleepy": "졸림", "dizzy": "어지러움", "cheer": "응원", "party": "파티"},
                brand="브랜드", brand_note="로고·색·글꼴과 굿즈에 핍을 넣는 방법이에요. 로고는 파일 그대로 쓰고, 규칙은 가이드에 있어요.",
-               logos="로고 파일 (SVG)", styles="스타일", styles_note="제목·배너·영상·행사용으로 꾸민 워드마크예요.", guide="브랜드 가이드", goods="굿즈 인쇄용 파일",
+               logos="로고 파일 (SVG)", styles="스타일", styles_note="제목·배너·영상·행사용으로 꾸민 워드마크예요.", guide="브랜드 가이드", goods="굿즈 인쇄용 파일", sheet="브랜드 한 장 요약 (PNG)",
                lockups={"stacked": "세로형", "horizontal": "가로형", "symbol": "심볼", "wordmark": "워드마크"},
                versions={"full": "컬러", "navy": "단색", "white": "어두운 바탕"},
                chars="캐릭터", chars_note="도트 하나가 사각형 하나인 SVG라 크게 뽑아도 선명해요. 자세 이름을 누르면 받아져요.",
@@ -72,7 +72,7 @@ html:lang(ko) body { word-break: keep-all; }
 .chars .poses { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; }
 .moves { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
 .moves button { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer; }
-.moves button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.moves button[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); font-weight: 600; }
 .moves button:focus-visible, .font input:focus-visible, .kit a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .emoji { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 12px; }
 .emoji a { display: grid; justify-items: center; gap: 2px; text-decoration: none; color: var(--muted); font: 12px ui-monospace, Menlo, monospace; padding: 8px 4px; border-radius: 8px; }
@@ -88,12 +88,13 @@ html:lang(ko) body { word-break: keep-all; }
 .logos figure { margin: 0; display: grid; place-items: center; min-height: 150px; padding: 20px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
 .logos figure.dark { background: var(--navy); border-color: var(--navy); }
 .logos img { max-width: 100%; height: auto; max-height: 150px; }
-.styles { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.styles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+@media (max-width: 900px) { .styles { grid-template-columns: repeat(2, 1fr); } }
 .styles a { display: grid; place-items: center; padding: 16px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
 .styles img { max-width: 100%; height: auto; max-height: 110px; image-rendering: pixelated; }
 .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin: 0 0 12px; }
 .swatches div { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); font-size: 13px; }
-.swatches i { display: block; height: 48px; }
+.swatches i { display: block; height: 48px; box-shadow: inset 0 -1px 0 var(--line); }
 .swatches b, .swatches code { display: block; padding: 0 10px; } .swatches b { padding-top: 6px; } .swatches code { color: var(--muted); padding-bottom: 8px; }
 .brand-links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
 .brand-links .ver { color: var(--muted); }
@@ -191,7 +192,7 @@ def design_page(lang, kit, css, icon, app, repo, site):
 <body>
 <header>
   <a class="name" href="../"><img src="{icon}" alt="">{t["title"]}</a>
-  <nav><a href="../">{t["gallery"]}</a><a href="{other}">{t["other"]}</a><a class="long" href="{app}">Dot Buddy</a><a href="https://github.com/{repo}/tree/main/design">GitHub</a></nav>
+  <nav><a href="../">{t["gallery"]}</a><a href="{other}">{t["other"]}</a><a class="long" href="{app}">Dot Buddy</a><a class="long" href="https://github.com/{repo}/tree/main/design">GitHub</a></nav>
 </header>
 <main>
 <h1>{t["title"]}</h1>
@@ -203,7 +204,7 @@ def design_page(lang, kit, css, icon, app, repo, site):
 <section class="kit" id="brand"><h2>{t["brand"]}</h2><p class="note">{e(t["brand_note"])}</p>
 <div class="logos">{logos}</div>
 <div class="swatches">{swatches}</div>
-<p class="brand-links"><a href="https://github.com/{repo}/blob/main/design/BRAND.md">{t["guide"]}</a><a href="https://github.com/{repo}/tree/main/design/goods">{t["goods"]}</a></p>
+<p class="brand-links"><a href="https://github.com/{repo}/blob/main/design/BRAND.md">{t["guide"]}</a><a href="https://github.com/{repo}/tree/main/design/goods">{t["goods"]}</a><a href="{a}brand/dot-buddy-brand-sheet.png">{t["sheet"]}</a></p>
 <p class="brand-links"><b>{t["logos"]}</b> {files}</p>
 <h3>{t["styles"]}</h3><p class="note">{e(t["styles_note"])}</p>
 <div class="styles">{styles}</div></section>
