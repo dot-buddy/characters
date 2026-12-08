@@ -3,6 +3,8 @@
 How to show Dot Buddy: its name, colours, type, logo, and how Pip goes onto printed things.
 Everything here comes from one file, [`brand.json`](brand.json). `tools/mascot.py` draws Pip in its colours.
 `tools/brand.py` draws the logos (`brand/`) and print files (`goods/`), and writes the tables at the end of this page.
+[`brand/dot-buddy-brand-sheet.png`](brand/dot-buddy-brand-sheet.png) shows it all on one page, for slides or to hand to
+a designer or a print shop.
 To change the brand, change `brand.json` and run both tools.
 
 ## Name
@@ -58,8 +60,10 @@ in the table at the end and defined in `styles` in `brand.json`. Styles use bran
 
 ## Colours
 
-Pip's navy, blue and the icon's yellow are the brand. The accent is only for links and buttons. Text on light grounds
-is navy or near-black, never the accent. The table below lists them with their hex values.
+Pip's navy, blue and the icon's yellow are the brand. The accent is only for small marks on the web pages: focus
+rings, tags, the selected state. It is too light to be text on paper (2.9:1, where text needs 4.5:1), so links stay
+blue and buttons are navy. Text on light grounds is navy or near-black. The table below lists them with their hex values.
+The web pages (the app's project page, the gallery, the design kit) read paper, navy and the accent from `brand.json`.
 
 ## Type
 
@@ -98,7 +102,7 @@ To add a process, add it to `processes` in `brand.json`. To add a print file, ad
 | pip-blue | `#8fd0ff` | Pip's body; the brand's main colour |
 | yellow | `#ffe9a6` | The app icon's background, Pip's opposite |
 | paper | `#fbfaf7` | Page and print background |
-| accent | `#e8743b` (dark: `#f08a50`) | Links and buttons only, never on Pip |
+| accent | `#e8743b` (dark: `#f08a50`) | Small marks on the web pages (focus rings, tags, the selected state); never text, never on Pip |
 
 ### Pip's parts
 

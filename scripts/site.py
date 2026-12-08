@@ -42,8 +42,8 @@ TEXT = {
 }
 
 CSS = """
-:root { --bg: #fbfaf7; --fg: #1f2328; --muted: #59636e; --line: #d8dee4; --card: #ffffff; --chip: #f2f0eb; --link: #0b62d6; --accent: #e8743b; }
-@media (prefers-color-scheme: dark) { :root { --bg: #111316; --fg: #e6e8eb; --muted: #9aa4ae; --line: #30363d; --card: #171a1e; --chip: #1f242a; --link: #6cb0ff; --accent: #f08a50; } }
+:root { --bg: {paper}; --fg: #1f2328; --ink: {navy}; --muted: #59636e; --line: #d8dee4; --card: #ffffff; --chip: #f2f0eb; --link: #0b62d6; --accent: {accent}; }
+@media (prefers-color-scheme: dark) { :root { --bg: #111316; --fg: #e6e8eb; --ink: #e6e8eb; --muted: #9aa4ae; --line: #30363d; --card: #171a1e; --chip: #1f242a; --link: #6cb0ff; --accent: {accent-dark}; } }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", "Noto Sans KR", sans-serif; }
@@ -76,8 +76,7 @@ h1 { font-size: 36px; line-height: 1.2; margin: 8px 0 8px; }
 .card .like:hover { color: var(--accent); }
 .card .like:focus-visible, .bar select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .bar select { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); }
-.card .get { align-self: flex-start; font-size: 14px; font-weight: 600; text-decoration: none; color: #fff; background: #1f2328; padding: 6px 12px; border-radius: 8px; }
-@media (prefers-color-scheme: dark) { .card .get { background: #e6e8eb; color: #111316; } }
+.card .get { align-self: flex-start; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--bg); background: var(--ink); padding: 6px 12px; border-radius: 8px; }
 .card .get:focus-visible, .bar input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .empty { color: var(--muted); }
 footer { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
@@ -91,6 +90,12 @@ footer { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; border-top:
 .sponsor { display: block; max-width: 560px; margin: 4px 0 24px; } .sponsor img { display: block; width: 100%; height: auto; image-rendering: pixelated; border-radius: 8px; }
 @media (max-width: 600px) { h1 { font-size: 28px; } header nav a.long { display: none; } }
 """
+
+# Brand colours come from the design kit's brand.json (design/BRAND.md says where each goes); the rest are the page's own
+BRAND = json.loads((ROOT / "design" / "brand.json").read_text(encoding="utf-8"))["colors"]
+for key, value in {"{paper}": BRAND["paper"]["hex"], "{navy}": BRAND["navy"]["hex"], "{accent-dark}": BRAND["accent"]["dark"], "{accent}": BRAND["accent"]["hex"]}.items():
+    CSS = CSS.replace(key, value)
+
 
 JS = """
 const grid = document.getElementById('packs'), q = document.getElementById('q'), cards = [...grid.querySelectorAll('.card')], count = document.getElementById('count'), empty = document.getElementById('empty');

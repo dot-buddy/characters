@@ -258,6 +258,70 @@ def social():
     return made
 
 
+def sheet():
+    """brand.json's sheet: the brand on one page. Left, the stacked logo, the tagline and Pip's faces; right, labelled
+    rows of colours, type, logos and styles. Labels are the wordmark's glyphs at 2 px a dot; gaps are the cap height."""
+    s = BRAND['sheet']; src = os.environ.get('DOTBUDDY_SRC')
+    font = Path(src or '.') / 'bin' / 'fonts' / f'{s["text_font"]}.ttf'
+    if not src or not font.exists():
+        print(f'brand sheet skipped: set DOTBUDDY_SRC to a dot-buddy checkout (for {font.name})'); return None
+    (W, H), M, P = s['size'], s['margin'], s['px']
+    navy, soft = paint('navy'), paint(['navy', 'paper', .35])
+    im = Image.new('RGB', (W, H), paint('paper')); d = ImageDraw.Draw(im); d.fontmode = '1'
+    f = ImageFont.truetype(str(font), s['text_px']); lh = round(s['text_px'] * 1.5); cap = CAP * P; gap = cap // 2
+    full, white = BRAND['processes']['full'], BRAND['processes']['white']
+
+    def paste(p, x, y): im.paste(p, (x, y), p)
+
+    def label(t, x, y, px=2):
+        cells, _ = word(t); p = picture({q: navy for q in cells}, px); paste(p, x, y); return y + p.height + cap // 3
+
+    def row(pics, x, y, g):
+        h = max(p.height for p in pics)
+        for p in pics: paste(p, x, y + (h - p.height) // 2); x += p.width + g
+        return y + h
+
+    # left: the stacked logo, the tagline under it, Pip's faces
+    LW = (W - 3 * M) // 3
+    logo = picture(art('stacked', full), P); paste(logo, M + (LW - logo.width) // 2, M); y = M + logo.height + cap
+    lines = ['']
+    for w in BRAND['name']['tagline'].split():
+        t = (lines[-1] + ' ' + w).strip()
+        if f.getlength(t) <= LW or not lines[-1]: lines[-1] = t
+        else: lines.append(w)
+    for t in lines: d.text((M + LW // 2, y + lh // 2), t, font=f, fill=navy, anchor='mm'); y += lh
+    faces = [picture(read(p), 2) for p in s['faces']]
+    fw = sum(p.width for p in faces) + gap * (len(faces) - 1); fh = max(p.height for p in faces); x = M + LW // 2 - fw // 2
+    for p in faces: paste(p, x, y + gap + fh - p.height); x += p.width + gap       # feet on one line
+
+    # right: colours, type, logos, styles
+    X = M + LW + M; RW = W - M - X; y = label('COLOURS', X, M)
+    names = list(BRAND['colors']); sw = (RW - gap * (len(names) - 1)) // len(names); sh = cap * 2
+    for i, n in enumerate(names):
+        x = X + i * (sw + gap)
+        d.rectangle((x, y, x + sw - 1, y + sh - 1), fill=paint(n), outline=navy if n == s.get('edge', 'paper') else None, width=2)
+        d.text((x, y + sh + gap // 2), n, font=f, fill=navy); d.text((x, y + sh + gap // 2 + lh), BRAND['colors'][n]['hex'].upper(), font=f, fill=soft)
+    y += sh + gap // 2 + 2 * lh + cap
+    y = label('TYPE', X, y)
+    cells, _ = word(BRAND['type']['display']['family'].upper()); p = picture({q: navy for q in cells}, P); paste(p, X, y)
+    y += p.height + gap // 2; d.text((X, y), f'{BRAND["type"]["body"]["family"]}  Body text 본문 글꼴 0123', font=f, fill=navy)
+    y += lh + cap
+    y = label('LOGO', X, y)
+    h1, h2, sy = picture(art('horizontal', full), 2), picture(art('horizontal', white), 2), picture(art('symbol', full), P)
+    bh = max(h1.height, sy.height); box = Image.new('RGBA', (h2.width + 2 * gap, bh), navy + (255,)); box.paste(h2, (gap, (bh - h2.height) // 2), h2)
+    y = row([h1, box, sy], X, y, cap) + cap
+    y = label('STYLES', X, y)
+    for line in s['styles']:
+        pics = []
+        for name, px in line:
+            dots, rnd, ground = styled(BRAND['styles'][name])
+            pics.append(lamps(dots, ground, px, 8) if rnd else picture({q: c for q, (c, _, _) in dots.items()}, px))
+        if sum(p.width for p in pics) + gap * (len(pics) - 1) > RW: sys.exit(f'sheet: styles {line} are wider than the column')
+        y = row(pics, X, y, gap) + gap
+    if y > H - M + gap: sys.exit('sheet: the right column runs past the margin')
+    im.save(KIT / s['file']); return s['file'], im.size
+
+
 # --- styles -------------------------------------------------------------------------------------------------------
 
 TONE = {t: h for q in BRAND['parts'].values() for t, h in q['tones'].items()}
@@ -413,7 +477,7 @@ def tables(logo_rows, goods_rows, style_rows):
 
 
 if __name__ == '__main__':
-    lr, gr, sr = logos(), goods(), styles(); social()
+    lr, gr, sr = logos(), goods(), styles(); social(); sheet()
     doc = KIT / 'BRAND.md'
     if doc.exists():
         s = doc.read_text(encoding='utf-8'); a, b = '<!-- brand.py: start -->', '<!-- brand.py: end -->'

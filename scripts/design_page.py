@@ -61,8 +61,7 @@ KIT_CSS = """
 .mascot { display: block; width: 100%; max-width: 592px; height: auto; border-radius: 12px; margin-bottom: 10px; }
 html:lang(ko) body { word-break: keep-all; }
 .kit-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 0 0 8px; }
-.kit-top .get { font-size: 15px; font-weight: 600; text-decoration: none; color: #fff; background: #1f2328; padding: 8px 14px; border-radius: 8px; }
-@media (prefers-color-scheme: dark) { .kit-top .get, .font .get { background: #e6e8eb; color: #111316; } }
+.kit-top .get { font-size: 15px; font-weight: 600; text-decoration: none; color: var(--bg); background: var(--ink); padding: 8px 14px; border-radius: 8px; }
 .lic { max-width: 680px; margin: 0 0 8px; font-size: 14px; color: var(--muted); }
 .kit { margin: 48px 0 0; scroll-margin-top: 64px; }
 .kit > h2 { font-size: 24px; margin: 0 0 2px; }
@@ -102,9 +101,9 @@ html:lang(ko) body { word-break: keep-all; }
 .font label { font-size: 14px; color: var(--muted); }
 .font input { font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); max-width: 420px; width: 100%; }
 .type { font-family: "Dot Buddy Pixel", ui-monospace, monospace; line-height: 1.2; overflow-wrap: anywhere; }
-.type.s1 { font-size: 16px; } .type.s2 { font-size: 32px; } .type.s3 { font-size: clamp(36px, 8vw, 64px); color: var(--accent); }
+.type.s1 { font-size: 16px; } .type.s2 { font-size: 32px; } .type.s3 { font-size: clamp(36px, 8vw, 64px); color: var(--ink); }
 .type.set { font-size: 22px; color: var(--muted); }
-.font .get { justify-self: start; font-size: 14px; font-weight: 600; text-decoration: none; color: #fff; background: #1f2328; padding: 6px 12px; border-radius: 8px; }
+.font .get { justify-self: start; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--bg); background: var(--ink); padding: 6px 12px; border-radius: 8px; }
 """
 
 KIT_JS = """

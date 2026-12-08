@@ -19,7 +19,7 @@
     "pip-blue":    {"hex": "#8fd0ff", "use": "Pip's body; the brand's main colour"},
     "yellow":      {"hex": "#ffe9a6", "use": "The app icon's background, Pip's opposite"},
     "paper":       {"hex": "#fbfaf7", "use": "Page and print background"},
-    "accent":      {"hex": "#e8743b", "use": "Links and buttons only, never on Pip", "dark": "#f08a50"}
+    "accent":      {"hex": "#e8743b", "use": "Small marks on the web pages (focus rings, tags, the selected state); never text, never on Pip", "dark": "#f08a50"}
   },
   "type": {
     "display": {"family": "Dot Buddy Pixel", "file": "font/DotBuddyPixel.ttf", "use": "The wordmark, titles, labels, numbers", "sizes": "16 px and its multiples"},
@@ -65,6 +65,12 @@
     "board-pegs":  {"kind": "board", "off": ["yellow", "navy", 0.25], "off_size": 0.3, "on": "navy", "on_size": 0.9, "gloss": ["navy", "paper", 0.35], "use": "A pegboard: navy pins in small holes"},
     "board-halftone": {"kind": "board", "on": "navy", "halftone": [0.45, 0.95], "off": null, "use": "Halftone: the dots grow toward the baseline"},
     "board-marquee":  {"kind": "board", "ground": "navy", "off": ["navy", "paper", 0.12], "on": "paper", "frame": ["yellow", ["yellow", "navy", 0.55]], "use": "A theatre sign: a frame of bulbs, lit every other one"}
+  },
+  "sheet": {
+    "about": "The brand on one page, for slides and handing to a designer or a print shop: the stacked logo, the tagline and Pip's faces on the left; colours, type, logos and styles on the right. Pictures sit at whole-number pixels a dot; labels are the wordmark's font, text is the body font. Needs DOTBUDDY_SRC for the body font, like the social previews.",
+    "file": "brand/dot-buddy-brand-sheet.png", "size": [1920, 1080], "margin": 96, "px": 4, "text_font": "Galmuri11", "text_px": 24,
+    "faces": ["mascot/pip-cheer.png", "mascot/pip-sleepy.png", "mascot/pip-wink.png", "mascot/pip-surprised.png"],
+    "styles": [[["board-pip", 4], ["board-night", 4]], [["bubble", 3], ["shadow", 3], ["pip-letters", 2]]]
   },
   "social": {
     "about": "Link previews (og:image, GitHub's social preview), 1280 x 640: the horizontal logo, a line in the body font and characters, centred. A subtitle sits small under the wordmark's right end, in its font, gap_caps of the logo's cap height below it. A character is a built-in (svg/<id>.svg) or a pack (../packs/<id>, its first idle frame). file is relative to design/.",
