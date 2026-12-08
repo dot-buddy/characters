@@ -208,6 +208,19 @@ def character(ref):
     return trim({(x, y): px[x, y][:3] for y in range(fh) for x in range(fw) if px[x, y][3] >= 128})
 
 
+def subtitled(logo, lockup, px, sub):
+    """The logo with a small line under the wordmark's right end (the gallery's CHARACTERS), in the wordmark's font."""
+    lk = BRAND['logo']['lockups'][lockup]; pip = load(lk['pip'])
+    k = max(1, round(stem() / outline(pip))); pw, ph = size(inked(pip, BRAND['processes']['full'], k))
+    _, tw = word(BRAND['logo']['text']); gap = round(CAP * lk.get('gap_caps', BRAND['logo']['gap_caps']))
+    right, bottom = (pw + gap + tw) * px, ((ph - CAP) // 2 + CAP) * px            # the wordmark's box, as art() places it
+    cells, _ = word(sub['text']); im = picture({p: paint(sub['colour']) for p in cells}, sub['px'])
+    top = bottom + round(CAP * px * sub['gap_caps'])
+    out = Image.new('RGBA', (logo.width, max(logo.height, top + im.height)), (0, 0, 0, 0))
+    out.paste(logo, (0, 0), logo); out.paste(im, (right - im.width, top), im)
+    return out
+
+
 def social():
     """Link previews from brand.json's social: the logo, a line in the body font and characters, centred on paper.
     Gaps are the wordmark's cap height: half of it under the logo (as in the stacked logo), one between the line and
@@ -222,6 +235,7 @@ def social():
         W, H = s['size']; paper, ink = (rgb(BRAND['colors'][s[k]]['hex']) for k in ('paper', 'ink'))
         cap = CAP * s['logo_px']
         logo = picture(art(s['logo'], BRAND['processes']['full']), s['logo_px'])
+        if 'subtitle' in s: logo = subtitled(logo, s['logo'], s['logo_px'], s['subtitle'])
         f = ImageFont.truetype(str(font), s['tagline_px']); lines = ['']
         text = BRAND['name']['tagline'] if s['tagline'] == 'name' else s['tagline']
         for w in text.split():                                       # wrap to the logo's width

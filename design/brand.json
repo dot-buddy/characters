@@ -67,11 +67,12 @@
     "board-marquee":  {"kind": "board", "ground": "navy", "off": ["navy", "paper", 0.12], "on": "paper", "frame": ["yellow", ["yellow", "navy", 0.55]], "use": "A theatre sign: a frame of bulbs, lit every other one"}
   },
   "social": {
-    "about": "Link previews (og:image, GitHub's social preview), 1280 x 640: the horizontal logo, a line in the body font and characters, centred. A character is a built-in (svg/<id>.svg) or a pack (../packs/<id>, its first idle frame). file is relative to design/.",
+    "about": "Link previews (og:image, GitHub's social preview), 1280 x 640: the horizontal logo, a line in the body font and characters, centred. A subtitle sits small under the wordmark's right end, in its font, gap_caps of the logo's cap height below it. A character is a built-in (svg/<id>.svg) or a pack (../packs/<id>, its first idle frame). file is relative to design/.",
     "common": {"size": [1280, 640], "paper": "paper", "ink": "navy", "logo": "horizontal", "logo_px": 6, "tagline_font": "Galmuri11", "tagline_px": 24, "character_px": 5},
     "app":     {"file": "brand/dot-buddy-social.png", "tagline": "name",
                 "characters": ["pip", "mandu", "acorn", "sprout", "cloud", "candle", "pebble"]},
-    "gallery": {"file": "../site/social-preview.png", "tagline": "The Dot Buddy character gallery: pixel pets people drew. Browse, install in one click, or add your own.",
+    "gallery": {"file": "../site/social-preview.png", "tagline": "Pixel pets people drew for Dot Buddy. Browse, install in one click, or add your own.",
+                "subtitle": {"text": "CHARACTERS", "px": 2, "gap_caps": 0.25, "colour": "navy"},
                 "characters": ["../packs/ghost", "../packs/onigiri", "../packs/teacup", "../packs/snowman", "../packs/onion"]}
   },
   "processes": {
