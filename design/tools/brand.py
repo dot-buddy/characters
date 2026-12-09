@@ -16,7 +16,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 KIT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KIT / 'tools'))
-from glyphs import G, CAP, GAP, SPACE
+from glyphs import G, CAP, GAP, SPACE, DESC
 import mascot
 
 BRAND = json.loads((KIT / 'brand.json').read_text(encoding='utf-8'))
@@ -104,6 +104,11 @@ def word(text):
         cells |= {(x + i, y) for y, r in enumerate(rows) for i, c in enumerate(r) if c == '#'}
         x += len(rows[0]) + GAP
     return cells, x - GAP
+
+
+def depth(cells):
+    """How tall a word stands: the cap height, plus the descenders when a letter hangs below the baseline (the y of Buddy)."""
+    return CAP + (DESC if any(y >= CAP for _, y in cells) else 0)
 
 
 def inked(dots, proc, k=1):
@@ -212,8 +217,8 @@ def subtitled(logo, lockup, px, sub):
     """The logo with a small line under the wordmark's right end (the gallery's CHARACTERS), in the wordmark's font."""
     lk = BRAND['logo']['lockups'][lockup]; pip = load(lk['pip'])
     k = max(1, round(stem() / outline(pip))); pw, ph = size(inked(pip, BRAND['processes']['full'], k))
-    _, tw = word(BRAND['logo']['text']); gap = round(CAP * lk.get('gap_caps', BRAND['logo']['gap_caps']))
-    right, bottom = (pw + gap + tw) * px, ((ph - CAP) // 2 + CAP) * px            # the wordmark's box, as art() places it
+    wc, tw = word(BRAND['logo']['text']); gap = round(CAP * lk.get('gap_caps', BRAND['logo']['gap_caps']))
+    right, bottom = (pw + gap + tw) * px, ((ph - CAP) // 2 + depth(wc)) * px      # the wordmark's box with its descenders, as art() places it
     cells, _ = word(sub['text']); im = picture({p: paint(sub['colour']) for p in cells}, sub['px'])
     top = bottom + round(CAP * px * sub['gap_caps'])
     out = Image.new('RGBA', (logo.width, max(logo.height, top + im.height)), (0, 0, 0, 0))
@@ -303,7 +308,7 @@ def sheet():
         d.text((x, y + sh + gap // 2), n, font=f, fill=navy); d.text((x, y + sh + gap // 2 + lh), BRAND['colors'][n]['hex'].upper(), font=f, fill=soft)
     y += sh + gap // 2 + 2 * lh + cap
     y = label('TYPE', X, y)
-    cells, _ = word(BRAND['type']['display']['family'].upper()); p = picture({q: navy for q in cells}, P); paste(p, X, y)
+    cells, _ = word(BRAND['type']['display']['family']); p = picture({q: navy for q in cells}, P); paste(p, X, y)
     y += p.height + gap // 2; d.text((X, y), f'{BRAND["type"]["body"]["family"]}  Body text 본문 글꼴 0123', font=f, fill=navy)
     y += lh + cap
     y = label('LOGO', X, y)
@@ -355,7 +360,7 @@ def styled(st):
             d[(x, y)] = paint(st['light'] if (x, y - 1) in line else st['shade'] if (x, y + 1) in line else st['fill'])
         return sq(d)
     if k == 'bubble':
-        L, I = paint(st['line']), paint(st['inside']); pad = CAP // 3; bw, bh = tw + 2 * pad, CAP + 2 * pad
+        L, I = paint(st['line']), paint(st['inside']); pad = CAP // 3; bw, bh = tw + 2 * pad, depth(cells) + 2 * pad
         b = {}
         for x in range(bw):
             for y in range(bh):
@@ -373,7 +378,7 @@ def styled(st):
         d = dict(pd); d.update({(x + pw + tail + 2, y + (ph - bh) // 2 - pad): c for (x, y), c in b.items()})
         return sq(d)
     if k == 'board':
-        lit = set(cells); w, h = tw, CAP; m = 3 if 'frame' in st else 2
+        lit = set(cells); w, h = tw, depth(cells); m = 3 if 'frame' in st else 2
         grid = {(x, y) for x in range(-m, w + m) for y in range(-m, h + m) if not (x in (-m, w + m - 1) and y in (-m, h + m - 1))}
         d = {}
         if st.get('off') is not None:

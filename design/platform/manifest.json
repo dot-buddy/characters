@@ -55,7 +55,7 @@
     64
    ],
    "use": "titles, labels, buttons, numbers, scores",
-   "note": "drawn on a 16-dot em: sharp only at 16 px and its multiples. No lowercase (lowercase types capitals), so not for body text"
+   "note": "drawn on a 16-dot em: sharp only at 16 px and its multiples. Capitals and lowercase; for titles, labels and short lines rather than body text"
   },
   "body": {
    "family": "Galmuri11",

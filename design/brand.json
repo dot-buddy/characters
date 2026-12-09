@@ -3,14 +3,14 @@
   "name": {
     "text": "Dot Buddy",
     "ko": "도트 친구",
-    "wordmark": "DOT BUDDY",
+    "wordmark": "Dot Buddy",
     "code": "DotBuddy",
     "slug": "dot-buddy",
     "tagline": "A pixel desktop pet for macOS that tells you when your coding agents are working, done, or waiting on you.",
     "rules": [
       "Write Dot Buddy in English text: two words, capital D and B",
       "In Korean it is 도트 친구; the first mention on a page or in a title reads 도트 친구 (Dot Buddy)",
-      "DOT BUDDY in capitals is only the wordmark, set in Dot Buddy Pixel",
+      "The wordmark is Dot Buddy set in Dot Buddy Pixel, capital D and B as in text",
       "DotBuddy and dot-buddy are only for code, files and addresses"
     ]
   },
@@ -23,6 +23,7 @@
   },
   "type": {
     "display": {"family": "Dot Buddy Pixel", "file": "font/DotBuddyPixel.ttf", "use": "The wordmark, titles, labels, numbers", "sizes": "16 px and its multiples"},
+    "dots":    {"family": "Dot Buddy Dots", "file": "font/DotBuddyDots.ttf", "use": "The display letters as separate dots, for titles and banners", "sizes": "64 px or more", "axes": {"ROND": "0 square to 100 round (default 100)", "wght": "100 small dots to 900 dots that fill their cell (default 900)"}},
     "body":    {"family": "Galmuri11", "use": "Body text in pixel documents and decks", "sizes": "12 px and 24 px"},
     "web":     {"family": "system-ui", "use": "Running text on the web pages and in READMEs"}
   },
@@ -39,7 +40,7 @@
     "confetti": {"tones": {"lilac": "#b3b8e0", "violet": "#8d82e0", "green": "#6ab47d"}, "parent": "mark"}
   },
   "logo": {
-    "text": "DOT BUDDY",
+    "text": "Dot Buddy",
     "weight": "Pip is scaled by whole numbers so its outline is as thick as the wordmark's stems",
     "gap_caps": 0.5,
     "clear_caps": 1,

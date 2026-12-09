@@ -1,16 +1,23 @@
 #!/usr/bin/env python3
 # Dot Buddy Pixel (draft): 16 dots to the em, so it is sharp at 16 px and its multiples. 12-dot caps that share the Hangul strokes (2-dot stems, 1-dot bars), rounded outer corners like the characters' outlines.
-# <python with fontTools> design/tools/font.py  → design/font/DotBuddyPixel.ttf (caps, digits, a few marks and Hangul: the 2,350 KS X 1001 syllables from design/tools/hangul.py; lowercase types caps)
+# Dot Buddy Dots (draft): the same letters with every dot drawn on its own, as a variable font with two axes: ROND (0 square to 100 round) and wght (100 small dots to 900 dots that fill their cell).
+#   Every letter is made of references to one glyph, "dot", so the axes only move that glyph and the 2,350 syllables stay small.
+# <python with fontTools (and brotli for the .woff2)> design/tools/font.py  → design/font/DotBuddyPixel.ttf, DotBuddyDots.ttf, DotBuddyDots.woff2
+#   (capitals and lowercase, digits, a few marks and Hangul: the 2,350 KS X 1001 syllables from design/tools/hangul.py)
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import hangul
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.ttLib.tables.TupleVariation import TupleVariation
 
-from glyphs import G, CAP, GAP, SPACE
+from glyphs import G, CAP, GAP, SPACE, XH, DESC
 
 U = 80                                      # one dot = 80 units, so caps are 960 units tall
 EM = 16 * U                                 # 16 dots to the em: at 16 px (or 32, 48…) every dot lands on whole pixels
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "font")
+LICENSE = {'copyright': 'Copyright 2026 doldoldol21', 'licenseDescription': 'Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Selling this font or things made with it needs permission.',
+           'licenseInfoURL': 'https://creativecommons.org/licenses/by-nc/4.0/'}
 
 def rects(rows):
     # horizontal runs, merged downward when the same run continues on the next row
@@ -29,7 +36,7 @@ def rects(rows):
         else: out.append(r)
     return out
 
-def glyph(rows, top_dots=CAP):
+def pixel(rows, top_dots):
     # row 0 sits top_dots above the baseline: caps 12, Hangul 13 (its 14 rows reach one dot below), so both are centred on the same row
     pen = TTGlyphPen(None)
     for x, y, w, h in rects(rows):
@@ -37,25 +44,71 @@ def glyph(rows, top_dots=CAP):
         pen.moveTo((x0, bot)); pen.lineTo((x0, top)); pen.lineTo((x1, top)); pen.lineTo((x1, bot)); pen.closePath()   # clockwise
     return pen.glyph()
 
-names, cmap, glyphs, metrics = ['.notdef', 'space'], {32: 'space'}, {}, {}
-glyphs['.notdef'] = TTGlyphPen(None).glyph(); metrics['.notdef'] = (6 * U, 0)
-glyphs['space'] = TTGlyphPen(None).glyph(); metrics['space'] = (SPACE * U, 0)
-for ch, s in G.items():
-    rows = s.split('|'); n = f'u{ord(ch):04X}'; names.append(n)
-    glyphs[n] = glyph(rows); metrics[n] = ((len(rows[0]) + GAP) * U, 0)
-    cmap[ord(ch)] = n
-    if ch.isalpha() and ch.isascii(): cmap[ord(ch.lower())] = n     # lowercase types the same caps in this draft
-for ch in hangul.ksx1001() + [chr(c) for c in range(0x3131, 0x3164)]:   # Hangul: the 2,350 common syllables and the letters on their own
-    n = f'u{ord(ch):04X}'; names.append(n)
-    glyphs[n] = glyph(hangul.glyph(ch), 13); metrics[n] = ((hangul.N + GAP) * U, 0); cmap[ord(ch)] = n
+def dots(rows, top_dots):
+    pen = TTGlyphPen({'dot': None})
+    for y, r in enumerate(rows):
+        for x, c in enumerate(r):
+            if c == '#': pen.addComponent('dot', (1, 0, 0, 1, x * U, (top_dots - y - 1) * U))
+    return pen.glyph()
 
-fb = FontBuilder(EM, isTTF=True)
-fb.setupGlyphOrder(names); fb.setupCharacterMap(cmap); fb.setupGlyf(glyphs); fb.setupHorizontalMetrics(metrics)
-fb.setupHorizontalHeader(ascent=14 * U, descent=-2 * U)            # Hangul reaches 13 dots up and 1 down; 14 + 2 = the 16-dot em
-fb.setupNameTable({'familyName': 'Dot Buddy Pixel', 'styleName': 'Regular', 'version': 'Version 0.4 draft', 'uniqueFontIdentifier': 'DotBuddyPixel-Regular-0.4', 'psName': 'DotBuddyPixel-Regular',
-                  'copyright': 'Copyright 2026 doldoldol21', 'licenseDescription': 'Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Selling this font or things made with it needs permission.',
-                  'licenseInfoURL': 'https://creativecommons.org/licenses/by-nc/4.0/'})
-fb.setupOS2(sTypoAscender=14 * U, sTypoDescender=-2 * U, sTypoLineGap=0, usWinAscent=14 * U, usWinDescent=2 * U, ulCodePageRange1=(1 << 0) | (1 << 19), sCapHeight=CAP * U, sxHeight=CAP * U)
-fb.setupPost(); fb.setupHead(unitsPerEm=EM)
-out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "font", "DotBuddyPixel.ttf"); os.makedirs(os.path.dirname(out), exist_ok=True); fb.save(out)
-print(out, len(names) - 2, 'glyphs')
+# The dot: a square with its corners cut by quadratic curves, centred in its cell. h is half its width, r how far the curves reach in from each corner
+# (0 square, h round). Twelve points in every master so the axes can move between them.
+BIG, SMALL = U / 2, U / 5                   # half width at wght 900 (fills the cell, neighbours touch) and at wght 100
+def dot_points(h, r):
+    c = U / 2; x0, y0, x1, y1 = c - h, c - h, c + h, c + h
+    return [(x0, y0 + r), (x0, y1 - r), (x0, y1), (x0 + r, y1), (x1 - r, y1), (x1, y1), (x1, y1 - r), (x1, y0 + r), (x1, y0), (x1 - r, y0), (x0 + r, y0), (x0, y0)]
+
+def dot_glyph(h, r):
+    p = [(round(x), round(y)) for x, y in dot_points(h, r)]
+    pen = TTGlyphPen(None); pen.moveTo(p[0])
+    for i in range(1, 12, 3): pen.lineTo(p[i]); pen.qCurveTo(p[i + 1], p[(i + 2) % 12])   # edge, then the corner curve
+    pen.closePath(); return pen.glyph()
+
+def dot_variations():
+    # The default is round and full (ROND 100, wght 900). ROND toward 0 squares the corners, wght toward 100 shrinks the dot;
+    # a third delta at both ends at once keeps the small square exact, since corner reach depends on size.
+    def delta(h, r): return [(round(x - X), round(y - Y)) for (x, y), (X, Y) in zip(dot_points(h, r), dot_points(BIG, BIG))] + [(0, 0)] * 4
+    sq, small = delta(BIG, 0), delta(SMALL, SMALL)
+    both = [(a - b - c, d - e - f) for (a, d), (b, e), (c, f) in zip(delta(SMALL, 0), sq, small)]
+    return [TupleVariation({'ROND': (-1, -1, 0)}, sq), TupleVariation({'wght': (-1, -1, 0)}, small),
+            TupleVariation({'ROND': (-1, -1, 0), 'wght': (-1, -1, 0)}, both)]
+
+def build(family, ps, version, draw, extra=None):
+    names, cmap, glyphs, metrics = ['.notdef', 'space'], {32: 'space'}, {}, {}
+    glyphs['.notdef'] = TTGlyphPen(None).glyph(); metrics['.notdef'] = (6 * U, 0)
+    glyphs['space'] = TTGlyphPen(None).glyph(); metrics['space'] = (SPACE * U, 0)
+    for n, (g, adv) in (extra or {}).items(): names.append(n); glyphs[n] = g; metrics[n] = (adv, 0)
+    for ch, s in G.items():
+        rows = s.split('|'); n = f'u{ord(ch):04X}'; names.append(n)
+        glyphs[n] = draw(rows, CAP); metrics[n] = ((len(rows[0]) + GAP) * U, 0)
+        cmap[ord(ch)] = n
+    for ch in hangul.ksx1001() + [chr(c) for c in range(0x3131, 0x3164)]:   # Hangul: the 2,350 common syllables and the letters on their own
+        n = f'u{ord(ch):04X}'; names.append(n)
+        glyphs[n] = draw(hangul.glyph(ch), 13); metrics[n] = ((hangul.N + GAP) * U, 0); cmap[ord(ch)] = n
+    fb = FontBuilder(EM, isTTF=True)
+    fb.setupGlyphOrder(names); fb.setupCharacterMap(cmap); fb.setupGlyf(glyphs); fb.setupHorizontalMetrics(metrics)
+    fb.setupHorizontalHeader(ascent=(16 - DESC) * U, descent=-DESC * U)  # Hangul reaches 13 dots up, descenders 3 down: 13 + 3 = the 16-dot em
+    fb.setupNameTable({'familyName': family, 'styleName': 'Regular', 'version': f'Version {version} draft', 'uniqueFontIdentifier': f'{ps}-Regular-{version}', 'psName': f'{ps}-Regular', **LICENSE})
+    fb.setupOS2(sTypoAscender=(16 - DESC) * U, sTypoDescender=-DESC * U, sTypoLineGap=0, usWinAscent=(16 - DESC) * U, usWinDescent=DESC * U, ulCodePageRange1=(1 << 0) | (1 << 19), sCapHeight=CAP * U, sxHeight=XH * U)
+    fb.setupPost(); fb.setupHead(unitsPerEm=EM)
+    return fb, len(names) - 2 - len(extra or {})
+
+def save(fb, file, n):
+    out = os.path.join(OUT, file); os.makedirs(OUT, exist_ok=True); fb.save(out); print(out, n, 'glyphs')
+    return out
+
+fb, n = build('Dot Buddy Pixel', 'DotBuddyPixel', '0.5', pixel)
+save(fb, 'DotBuddyPixel.ttf', n)
+
+fb, n = build('Dot Buddy Dots', 'DotBuddyDots', '0.1', dots, {'dot': (dot_glyph(BIG, BIG), U)})
+fb.setupFvar([('ROND', 0, 100, 100, 'Roundness'), ('wght', 100, 900, 900, 'Weight')],
+             [{'stylename': 'Regular', 'location': {'ROND': 100, 'wght': 900}}, {'stylename': 'Light', 'location': {'ROND': 100, 'wght': 400}},
+              {'stylename': 'Square', 'location': {'ROND': 0, 'wght': 900}}, {'stylename': 'Square Light', 'location': {'ROND': 0, 'wght': 400}}])
+fb.setupGvar({'dot': dot_variations()})
+fb.setupStat([{'tag': 'ROND', 'name': 'Roundness', 'values': [{'value': 100, 'name': 'Round', 'flags': 0x2}, {'value': 0, 'name': 'Square'}]},
+              {'tag': 'wght', 'name': 'Weight', 'values': [{'value': 900, 'name': 'Regular', 'flags': 0x2}, {'value': 400, 'name': 'Light'}]}])
+out = save(fb, 'DotBuddyDots.ttf', n)
+try:
+    from fontTools.ttLib import TTFont
+    f = TTFont(out); f.flavor = 'woff2'; f.save(out[:-4] + '.woff2'); print(out[:-4] + '.woff2')
+except ImportError: print('no brotli: skipped the .woff2')

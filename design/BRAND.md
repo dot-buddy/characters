@@ -11,7 +11,7 @@ To change the brand, change `brand.json` and run both tools.
 
 - In English text it is **Dot Buddy**: two words, capital D and B.
 - In Korean it is **도트 친구**. The first mention on a page or in a title reads 도트 친구 (Dot Buddy).
-- **DOT BUDDY** in capitals is only the wordmark, set in Dot Buddy Pixel.
+- The wordmark is **Dot Buddy** set in Dot Buddy Pixel, with the capitals as in text. Don't set it in all capitals.
 - `DotBuddy` and `dot-buddy` are only for code, file names and addresses.
 
 ## Logo
@@ -69,7 +69,8 @@ The web pages (the app's project page, the gallery, the design kit) read paper, 
 
 | Role | Font | Use |
 |---|---|---|
-| Display | Dot Buddy Pixel (`font/`) | The wordmark, titles, labels, numbers. Sharp at 16 px and its multiples. Capitals only |
+| Display | Dot Buddy Pixel (`font/`) | The wordmark, titles, labels, numbers. Sharp at 16 px and its multiples |
+| Display, dotted | Dot Buddy Dots (`font/`) | The same letters as separate dots, for titles and banners at 64 px or more. A variable font: `ROND` sets how round the dots are, `wght` how big |
 | Body | Galmuri11 | Body text in pixel documents and decks (`platform/`). Sharp at 12 px and 24 px |
 | Web | System UI font | Running text on the web pages and in READMEs |
 
@@ -149,9 +150,9 @@ To add a process, add it to `processes` in `brand.json`. To add a print file, ad
 
 | File | Art | Process | Dots |
 |---|---|---|---|
-| `goods/pip-laser.png` | stacked | laser | 108 × 118 |
-| `goods/pip-two-spot.png` | stacked | two-spot | 108 × 118 |
-| `goods/pip-silhouette.png` | stacked | silhouette | 108 × 118 |
+| `goods/pip-laser.png` | stacked | laser | 108 × 121 |
+| `goods/pip-two-spot.png` | stacked | two-spot | 108 × 121 |
+| `goods/pip-silhouette.png` | stacked | silhouette | 108 × 121 |
 | `goods/pip-cut.png` | mascot/pip-happy.png | full | 54 × 50 |
 | `goods/pip-party-laser.png` | mascot/pip-party.png | laser | 57 × 76 |
 <!-- brand.py: end -->

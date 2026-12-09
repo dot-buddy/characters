@@ -33,7 +33,7 @@ COLORS = {
 FONTS = {
     'display': {'family': 'Dot Buddy Pixel', 'file': 'design/font/DotBuddyPixel.ttf', 'license': 'design/LICENSE.md (CC BY-NC 4.0)',
                 'sizes_px': [16, 32, 48, 64], 'use': 'titles, labels, buttons, numbers, scores',
-                'note': 'drawn on a 16-dot em: sharp only at 16 px and its multiples. No lowercase (lowercase types capitals), so not for body text'},
+                'note': 'drawn on a 16-dot em: sharp only at 16 px and its multiples. Capitals and lowercase; for titles, labels and short lines rather than body text'},
     'body': {'family': 'Galmuri11', 'source': 'npm package "galmuri" (dist/Galmuri11.ttf, dist/galmuri.css), the same files the app bundles',
              'license': 'SIL OFL 1.1', 'sizes_px': [12, 24], 'use': 'body text, captions, table cells',
              'note': 'a pixel font with lowercase and all of Hangul, so pages stay pixel all the way through; sharp at 12 px and 24 px (the app uses its siblings Galmuri9 at 10 px and Galmuri7 at 8 px the same way)'},
