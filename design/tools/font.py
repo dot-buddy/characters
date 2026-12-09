@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # Dot Buddy Pixel (draft): 16 dots to the em, so it is sharp at 16 px and its multiples. 12-dot caps that share the Hangul strokes (2-dot stems, 1-dot bars), rounded outer corners like the characters' outlines.
+# Dot Buddy Pixel Light (draft): the same letters with 1-dot stems, made from the Regular by tools (thin), for lines longer than a title.
 # Dot Buddy Dots (draft): the same letters with every dot drawn on its own, as a variable font with two axes: ROND (0 square to 100 round) and wght (100 small dots to 900 dots that fill their cell).
 #   Every letter is made of references to one glyph, "dot", so the axes only move that glyph and the 2,350 syllables stay small.
-# <python with fontTools (and brotli for the .woff2)> design/tools/font.py  → design/font/DotBuddyPixel.ttf, DotBuddyDots.ttf, DotBuddyDots.woff2
+# <python with fontTools (and brotli for the .woff2)> design/tools/font.py  → design/font/DotBuddyPixel.ttf, DotBuddyPixel-Light.ttf, DotBuddyDots.ttf, DotBuddyDots.woff2
 #   (capitals and lowercase, digits, a few marks and Hangul: the 2,350 KS X 1001 syllables from design/tools/hangul.py)
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
@@ -11,7 +12,7 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
 
-from glyphs import G, CAP, GAP, SPACE, XH, DESC
+from glyphs import G, LIGHT, CAP, GAP, SPACE, XH, DESC
 
 U = 80                                      # one dot = 80 units, so caps are 960 units tall
 EM = 16 * U                                 # 16 dots to the em: at 16 px (or 32, 48…) every dot lands on whole pixels
@@ -35,6 +36,54 @@ def rects(rows):
         if m: m[3] += 1
         else: out.append(r)
     return out
+
+def thin(rows, keep_dots=False):
+    # Light: every 2-dot stem becomes 1 dot, bars stay. A run of exactly 2 dots in a row is a slice of a stem; keep the dot that
+    # lines up with the row above (straight on, a bar's end or middle, a diagonal), otherwise the outer one (the left one in the middle).
+    # keep_dots (marks, digits): a dot block of 4 or fewer dots, like a full stop, stays as it is rather than turning into a tick.
+    w, out, small = len(rows[0]), [], set()
+    if keep_dots:
+        seen = set()
+        for y0, r in enumerate(rows):
+            for x0, c in enumerate(r):
+                if c != '#' or (x0, y0) in seen: continue
+                part, todo = [], [(x0, y0)]; seen.add((x0, y0))
+                while todo:
+                    x, y = todo.pop(); part.append((x, y))
+                    for nx, ny in ((x+1, y), (x-1, y), (x, y+1), (x, y-1)):
+                        if 0 <= ny < len(rows) and 0 <= nx < w and rows[ny][nx] == '#' and (nx, ny) not in seen: seen.add((nx, ny)); todo.append((nx, ny))
+                if len(part) <= 4: small.update(part)
+    for y, r in enumerate(rows):
+        new, x = list(r), 0
+        while x < w:
+            if r[x] != '#': x += 1; continue
+            x0 = x
+            while x < w and r[x] == '#': x += 1
+            if x - x0 != 2 or (x0, y) in small: continue
+            above = out[-1] if out else '.' * w
+            outer = x0 + 1 if (x0 + 1) > w / 2 else x0
+            a0, a1 = above[x0] == '#', above[x0 + 1] == '#'
+            if a0 or a1:
+                s0 = e0 = x0 if a0 else x0 + 1
+                while s0 > 0 and above[s0 - 1] == '#': s0 -= 1
+                while e0 < w - 1 and above[e0 + 1] == '#': e0 += 1
+                c = (s0 + e0) / 2
+                if e0 - s0 < 2: keep = x0 if a0 and not a1 else x0 + 1 if a1 and not a0 else outer   # a stem going on straight down
+                elif e0 == x0 + 1 and s0 < x0: keep = x0 + 1     # hanging from a bar's right end (ㄱ's corner)
+                elif s0 == x0 and e0 > x0 + 1: keep = x0         # from its left end
+                elif e0 == x0: keep = x0 + 1                     # the bar stops a dot short: a round corner (O), keep the outside
+                elif s0 == x0 + 1: keep = x0
+                elif abs(x0 - c) != abs(x0 + 1 - c): keep = x0 if abs(x0 - c) < abs(x0 + 1 - c) else x0 + 1   # from its middle (ㅈ, T)
+                else: keep = outer
+            else:                                                  # nothing above: follow a diagonal (a foot), else the outer side
+                dl, dr = x0 > 0 and above[x0 - 1] == '#', x0 + 2 < w and above[x0 + 2] == '#'
+                keep = (x0 if dl else x0 + 1) if dl != dr else outer
+            new[x0 + 1 if keep == x0 else x0] = '.'
+        out.append(''.join(new))
+    return out
+
+def light(ch, rows):
+    return LIGHT[ch].split('|') if ch in LIGHT else thin(rows, keep_dots=not ch.isalpha())   # digits keep their dots too: 0's centre dot tells it from O and ㅇ
 
 def pixel(rows, top_dots):
     # row 0 sits top_dots above the baseline: caps 12, Hangul 13 (its 14 rows reach one dot below), so both are centred on the same row
@@ -73,23 +122,28 @@ def dot_variations():
     return [TupleVariation({'ROND': (-1, -1, 0)}, sq), TupleVariation({'wght': (-1, -1, 0)}, small),
             TupleVariation({'ROND': (-1, -1, 0), 'wght': (-1, -1, 0)}, both)]
 
-def build(family, ps, version, draw, extra=None):
+def build(family, ps, version, draw, extra=None, style='Regular', weight=400, shape=lambda ch, rows: rows):
     names, cmap, glyphs, metrics = ['.notdef', 'space'], {32: 'space'}, {}, {}
     glyphs['.notdef'] = TTGlyphPen(None).glyph(); metrics['.notdef'] = (6 * U, 0)
     glyphs['space'] = TTGlyphPen(None).glyph(); metrics['space'] = (SPACE * U, 0)
     for n, (g, adv) in (extra or {}).items(): names.append(n); glyphs[n] = g; metrics[n] = (adv, 0)
     for ch, s in G.items():
         rows = s.split('|'); n = f'u{ord(ch):04X}'; names.append(n)
-        glyphs[n] = draw(rows, CAP); metrics[n] = ((len(rows[0]) + GAP) * U, 0)
+        glyphs[n] = draw(shape(ch, rows), CAP); metrics[n] = ((len(rows[0]) + GAP) * U, 0)
         cmap[ord(ch)] = n
     for ch in hangul.ksx1001() + [chr(c) for c in range(0x3131, 0x3164)]:   # Hangul: the 2,350 common syllables and the letters on their own
-        n = f'u{ord(ch):04X}'; names.append(n)
-        glyphs[n] = draw(hangul.glyph(ch), 13); metrics[n] = ((hangul.N + GAP) * U, 0); cmap[ord(ch)] = n
+        # Each syllable is as wide as its ink, with the same 2-dot gap as the Latin letters: a 14-dot cell left 3 to 4 empty dots between syllables
+        n = f'u{ord(ch):04X}'; names.append(n); rows = hangul.glyph(ch)
+        ink = [x for x in range(hangul.N) if any(r[x] == '#' for r in rows)]
+        rows = [r[ink[0]:ink[-1] + 1] for r in rows]
+        glyphs[n] = draw(shape(ch, rows), 13); metrics[n] = ((len(rows[0]) + GAP) * U, 0); cmap[ord(ch)] = n
     fb = FontBuilder(EM, isTTF=True)
     fb.setupGlyphOrder(names); fb.setupCharacterMap(cmap); fb.setupGlyf(glyphs); fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=(16 - DESC) * U, descent=-DESC * U)  # Hangul reaches 13 dots up, descenders 3 down: 13 + 3 = the 16-dot em
-    fb.setupNameTable({'familyName': family, 'styleName': 'Regular', 'version': f'Version {version} draft', 'uniqueFontIdentifier': f'{ps}-Regular-{version}', 'psName': f'{ps}-Regular', **LICENSE})
-    fb.setupOS2(sTypoAscender=(16 - DESC) * U, sTypoDescender=-DESC * U, sTypoLineGap=0, usWinAscent=(16 - DESC) * U, usWinDescent=DESC * U, ulCodePageRange1=(1 << 0) | (1 << 19), sCapHeight=CAP * U, sxHeight=XH * U)
+    names_ = {'familyName': family, 'styleName': 'Regular'} if style == 'Regular' else \
+             {'familyName': f'{family} {style}', 'styleName': 'Regular', 'typographicFamily': family, 'typographicSubfamily': style}   # Light joins the family in CSS and apps, stays its own in old menus
+    fb.setupNameTable({**names_, 'fullName': f'{family} {style}', 'version': f'Version {version} draft', 'uniqueFontIdentifier': f'{ps}-{style}-{version}', 'psName': f'{ps}-{style}', **LICENSE})
+    fb.setupOS2(sTypoAscender=(16 - DESC) * U, sTypoDescender=-DESC * U, sTypoLineGap=0, usWinAscent=(16 - DESC) * U, usWinDescent=DESC * U, usWeightClass=weight, ulCodePageRange1=(1 << 0) | (1 << 19), sCapHeight=CAP * U, sxHeight=XH * U)
     fb.setupPost(); fb.setupHead(unitsPerEm=EM)
     return fb, len(names) - 2 - len(extra or {})
 
@@ -97,10 +151,12 @@ def save(fb, file, n):
     out = os.path.join(OUT, file); os.makedirs(OUT, exist_ok=True); fb.save(out); print(out, n, 'glyphs')
     return out
 
-fb, n = build('Dot Buddy Pixel', 'DotBuddyPixel', '0.5', pixel)
+fb, n = build('Dot Buddy Pixel', 'DotBuddyPixel', '0.6', pixel)
 save(fb, 'DotBuddyPixel.ttf', n)
+fb, n = build('Dot Buddy Pixel', 'DotBuddyPixel', '0.6', pixel, style='Light', weight=300, shape=light)   # 1-dot stems, for longer lines
+save(fb, 'DotBuddyPixel-Light.ttf', n)
 
-fb, n = build('Dot Buddy Dots', 'DotBuddyDots', '0.1', dots, {'dot': (dot_glyph(BIG, BIG), U)})
+fb, n = build('Dot Buddy Dots', 'DotBuddyDots', '0.2', dots, {'dot': (dot_glyph(BIG, BIG), U)})
 fb.setupFvar([('ROND', 0, 100, 100, 'Roundness'), ('wght', 100, 900, 900, 'Weight')],
              [{'stylename': 'Regular', 'location': {'ROND': 100, 'wght': 900}}, {'stylename': 'Light', 'location': {'ROND': 100, 'wght': 400}},
               {'stylename': 'Square', 'location': {'ROND': 0, 'wght': 900}}, {'stylename': 'Square Light', 'location': {'ROND': 0, 'wght': 400}}])

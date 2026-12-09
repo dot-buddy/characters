@@ -2,7 +2,7 @@
 
 Copyright 2026 doldoldol21
 
-The files in this folder (character SVGs, stickers, emoji, hat renders and the Dot Buddy Pixel and Dot Buddy Dots fonts) are licensed under
+The files in this folder (character SVGs, stickers, emoji, hat renders and the Dot Buddy Pixel (Regular and Light) and Dot Buddy Dots fonts) are licensed under
 [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/).
 
 - **You can** use them for yourself and share them: emoji in your team's Slack or Discord, stickers for your laptop,
