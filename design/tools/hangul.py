@@ -134,6 +134,8 @@ def syllable(ch):
         x, y, w, h = L["cho"]; L["cho"] = (x, y, w, 4); x, y, w, h = L["h"]; L["h"] = (x, 5, w, 3)
     if shape == "V0" and cho == "ㅇ":                      # 이 아 에: a 7-wide ring is either tall like the digit 0 or small like a Latin o,
         L["cho"] = (0, 2, 9, 10); x, y, w, h = L["v"]; L["v"] = (x + 2, y, w, h)   # so here it gets 9 dots: a round ㅇ
+    if shape in ("V0", "V1") and cho in "ㅆㅉ":           # 써 짜 쌀: in 7 dots the two ㅅ share a foot and read as Ш; 10 dots give each its own
+        x, y, w, h = L["cho"]; L["cho"] = (x, y, 10, h); x, y, w, h = L["v"]; L["v"] = (x + 3, y, w, h)
     consonant(g, cho, L["cho"])
     if shape[0] == "V": vertical(g, jung, L["v"])
     elif shape[0] == "H": horizontal(g, jung, L["h"])

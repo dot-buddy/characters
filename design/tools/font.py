@@ -123,9 +123,13 @@ def dot_variations():
             TupleVariation({'ROND': (-1, -1, 0), 'wght': (-1, -1, 0)}, both)]
 
 def build(family, ps, version, draw, extra=None, style='Regular', weight=400, shape=lambda ch, rows: rows):
-    names, cmap, glyphs, metrics = ['.notdef', 'space'], {32: 'space'}, {}, {}
+    # the no-break space is a space; zero-width spaces and joiners (pages use U+200B to allow line breaks) draw nothing,
+    # so the browser doesn't fetch them from another font
+    names, cmap, glyphs, metrics = ['.notdef', 'space', 'zerowidth'], {32: 'space', 0xA0: 'space'}, {}, {}
+    cmap.update({c: 'zerowidth' for c in (0x200B, 0x200C, 0x200D, 0x2060, 0xFEFF)})
     glyphs['.notdef'] = TTGlyphPen(None).glyph(); metrics['.notdef'] = (6 * U, 0)
     glyphs['space'] = TTGlyphPen(None).glyph(); metrics['space'] = (SPACE * U, 0)
+    glyphs['zerowidth'] = TTGlyphPen(None).glyph(); metrics['zerowidth'] = (0, 0)
     for n, (g, adv) in (extra or {}).items(): names.append(n); glyphs[n] = g; metrics[n] = (adv, 0)
     for ch, s in G.items():
         rows = s.split('|'); n = f'u{ord(ch):04X}'; names.append(n)
@@ -145,7 +149,7 @@ def build(family, ps, version, draw, extra=None, style='Regular', weight=400, sh
     fb.setupNameTable({**names_, 'fullName': f'{family} {style}', 'version': f'Version {version} draft', 'uniqueFontIdentifier': f'{ps}-{style}-{version}', 'psName': f'{ps}-{style}', **LICENSE})
     fb.setupOS2(sTypoAscender=(16 - DESC) * U, sTypoDescender=-DESC * U, sTypoLineGap=0, usWinAscent=(16 - DESC) * U, usWinDescent=DESC * U, usWeightClass=weight, ulCodePageRange1=(1 << 0) | (1 << 19), sCapHeight=CAP * U, sxHeight=XH * U)
     fb.setupPost(); fb.setupHead(unitsPerEm=EM)
-    return fb, len(names) - 2 - len(extra or {})
+    return fb, len(names) - 3 - len(extra or {})
 
 def save(fb, file, n):
     # each font also as .woff2 for the web (about a tenth of the size), when brotli is there
