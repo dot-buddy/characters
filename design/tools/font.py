@@ -5,11 +5,13 @@
 #   Every letter is made of references to one glyph, "dot", so the axes only move that glyph and the 11,172 syllables stay small.
 # <python with fontTools (and brotli for the .woff2)> design/tools/font.py  → design/font/DotBuddyPixel.ttf, DotBuddyPixel-Light.ttf, DotBuddyDots.ttf (each with a .woff2), DotBuddyDots.woff2
 #   (capitals and lowercase, digits, marks and Hangul: all 11,172 syllables, put together by design/tools/hangul.py)
-import os, sys
+import calendar, os, sys
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import hangul
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.ttLib import newTable
+from fontTools.ttLib.tables import ttProgram
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
 
 from glyphs import G, LIGHT, CAP, GAP, SPACE, XH, DESC
@@ -17,6 +19,8 @@ from glyphs import G, LIGHT, CAP, GAP, SPACE, XH, DESC
 U = 80                                      # one dot = 80 units, so caps are 960 units tall
 EM = 16 * U                                 # 16 dots to the em: at 16 px (or 32, 48…) every dot lands on whole pixels
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "font")
+# the date in the files: fixed, so a build that changes no letter makes the same files (set it when the version changes)
+DATE = calendar.timegm((2026, 12, 10, 0, 0, 0)) + 2082844800   # seconds since 1904, as the head table counts
 LICENSE = {'copyright': 'Copyright 2026 doldoldol21', 'licenseDescription': 'Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Selling this font or things made with it needs permission.',
            'licenseInfoURL': 'https://creativecommons.org/licenses/by-nc/4.0/'}
 
@@ -127,7 +131,8 @@ def build(family, ps, version, draw, extra=None, style='Regular', weight=400, sh
     # so the browser doesn't fetch them from another font
     names, cmap, glyphs, metrics = ['.notdef', 'space', 'zerowidth'], {32: 'space', 0xA0: 'space'}, {}, {}
     cmap.update({c: 'zerowidth' for c in (0x200B, 0x200C, 0x200D, 0x2060, 0xFEFF)})
-    glyphs['.notdef'] = TTGlyphPen(None).glyph(); metrics['.notdef'] = (6 * U, 0)
+    box = ['######'] + ['#....#'] * 10 + ['######']   # .notdef: an empty box, where a font has no letter
+    glyphs['.notdef'] = draw(box, CAP); metrics['.notdef'] = ((len(box[0]) + GAP) * U, 0)
     glyphs['space'] = TTGlyphPen(None).glyph(); metrics['space'] = (SPACE * U, 0)
     glyphs['zerowidth'] = TTGlyphPen(None).glyph(); metrics['zerowidth'] = (0, 0)
     for n, (g, adv) in (extra or {}).items(): names.append(n); glyphs[n] = g; metrics[n] = (adv, 0)
@@ -146,9 +151,13 @@ def build(family, ps, version, draw, extra=None, style='Regular', weight=400, sh
     fb.setupHorizontalHeader(ascent=(16 - DESC) * U, descent=-DESC * U)  # Hangul reaches 13 dots up, descenders 3 down: 13 + 3 = the 16-dot em
     names_ = {'familyName': family, 'styleName': 'Regular'} if style == 'Regular' else \
              {'familyName': f'{family} {style}', 'styleName': 'Regular', 'typographicFamily': family, 'typographicSubfamily': style}   # Light joins the family in CSS and apps, stays its own in old menus
-    fb.setupNameTable({**names_, 'fullName': f'{family} {style}', 'version': f'Version {version} draft', 'uniqueFontIdentifier': f'{ps}-{style}-{version}', 'psName': f'{ps}-{style}', **LICENSE})
-    fb.setupOS2(sTypoAscender=(16 - DESC) * U, sTypoDescender=-DESC * U, sTypoLineGap=0, usWinAscent=(16 - DESC) * U, usWinDescent=DESC * U, usWeightClass=weight, ulCodePageRange1=(1 << 0) | (1 << 19), sCapHeight=CAP * U, sxHeight=XH * U)
-    fb.setupPost(); fb.setupHead(unitsPerEm=EM)
+    fb.setupNameTable({**names_, 'fullName': f'{family} {style}', 'version': f'Version {version} draft', 'uniqueFontIdentifier': f'{ps}-{style}-{version}', 'psName': f'{ps}-{style}', **LICENSE}, mac=False)
+    fb.setupOS2(sTypoAscender=(16 - DESC) * U, sTypoDescender=-DESC * U, sTypoLineGap=0, usWinAscent=(16 - DESC) * U, usWinDescent=DESC * U, usWeightClass=weight, fsSelection=0x40, ulCodePageRange1=(1 << 0) | (1 << 19), sCapHeight=CAP * U, sxHeight=XH * U)
+    fb.setupPost(); fb.setupHead(unitsPerEm=EM, fontRevision=float(version), created=DATE, modified=DATE)
+    # dropout control: at sizes off the 16-px grid a 1-dot stroke can fall between pixels; this keeps it drawn (Windows)
+    prep = newTable('prep'); prep.program = ttProgram.Program()
+    prep.program.fromAssembly(['PUSHW[ ]', '511', 'SCANCTRL[ ]', 'PUSHB[ ]', '4', 'SCANTYPE[ ]']); fb.font['prep'] = prep
+    fb.font['maxp'].maxStackElements = max(fb.font['maxp'].maxStackElements, 2)
     return fb, len(names) - 3 - len(extra or {})
 
 def save(fb, file, n):
@@ -160,12 +169,12 @@ def save(fb, file, n):
     except ImportError: print('no brotli: skipped the .woff2')
     return out
 
-fb, n = build('Dot Buddy Pixel', 'DotBuddyPixel', '0.6', pixel)
+fb, n = build('Dot Buddy Pixel', 'DotBuddyPixel', '0.7', pixel)
 save(fb, 'DotBuddyPixel.ttf', n)
-fb, n = build('Dot Buddy Pixel', 'DotBuddyPixel', '0.6', pixel, style='Light', weight=300, shape=light)   # 1-dot stems, for longer lines
+fb, n = build('Dot Buddy Pixel', 'DotBuddyPixel', '0.7', pixel, style='Light', weight=300, shape=light)   # 1-dot stems, for longer lines
 save(fb, 'DotBuddyPixel-Light.ttf', n)
 
-fb, n = build('Dot Buddy Dots', 'DotBuddyDots', '0.2', dots, {'dot': (dot_glyph(BIG, BIG), U)})
+fb, n = build('Dot Buddy Dots', 'DotBuddyDots', '0.3', dots, {'dot': (dot_glyph(BIG, BIG), U)})
 fb.setupFvar([('ROND', 0, 100, 100, 'Roundness'), ('wght', 100, 900, 900, 'Weight')],
              [{'stylename': 'Regular', 'location': {'ROND': 100, 'wght': 900}}, {'stylename': 'Light', 'location': {'ROND': 100, 'wght': 400}},
               {'stylename': 'Square', 'location': {'ROND': 0, 'wght': 900}}, {'stylename': 'Square Light', 'location': {'ROND': 0, 'wght': 400}}])
