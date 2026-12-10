@@ -27,8 +27,9 @@ TEXT = {
                bubble="Bubble emoji", bubble_note="The little pictures Dot Buddy puts in its speech bubbles, 128×128. The faces come in each buddy's colours.",
                stickers="Stickers", stickers_note="Die-cut stickers with a white margin around the drawing.",
                hats="Hats", hats_note="The party hat and the Santa hat the app puts on for special days.",
-               font="Dot Buddy Pixel", font_note="A chunky pixel font (draft): capital and lowercase letters, digits, a few marks and the 2,350 common Korean syllables (KS X 1001).",
+               font="Dot Buddy Pixel", font_note="A chunky pixel font (draft): capital and lowercase letters, digits, marks and all 11,172 Korean syllables.",
                try_="Type to try", sample="Hello, buddy! 오늘도 수고했어요", get_font="Download the font (TTF)",
+               light="Dot Buddy Pixel Light", light_note="The same letters with 1-dot stems (weight 300), for lines longer than a title. Sharp at 16 px.", light_sample="Dot Buddy shows how your coding agents are doing: working, done, or waiting on you. 도트 친구가 코딩 에이전트의 상태를 알려 줘요. 2026-12-09 12:30", get_light="Download Light (TTF)",
                dots="Dot Buddy Dots", dots_note="The same letters with every dot on its own, as a variable font: choose how round and how big the dots are. Made for titles and banners at 64 px or more.",
                rond="Roundness", wght="Dot size", get_dots="Download Dot Buddy Dots (TTF)", moves="Move",
                poses={"": "standing", "happy": "happy", "cheer": "cheer", "sleep": "sleep", "wave": "wave"},
@@ -49,8 +50,9 @@ TEXT = {
                bubble="말풍선 이모지", bubble_note="도트 친구가 말풍선에 띄우는 작은 그림이에요. 128×128이고, 얼굴은 버디마다 제 색이에요.",
                stickers="스티커", stickers_note="그림 둘레에 흰 테두리를 두른 칼선 스티커예요.",
                hats="모자", hats_note="앱이 특별한 날에 씌워 주는 파티 모자와 산타 모자예요.",
-               font="Dot Buddy Pixel", font_note="굵은 픽셀 폰트 시안이에요. 영문 대소문자·숫자·기호와 자주 쓰는 한글 2,350자(KS X 1001)가 들어 있어요.",
+               font="Dot Buddy Pixel", font_note="굵은 픽셀 폰트 시안이에요. 영문 대소문자·숫자·기호와 한글 11,172자가 모두 들어 있어요.",
                try_="입력해 보기", sample="안녕, 버디! 오늘도 수고했어요 12:30", get_font="폰트 받기 (TTF)",
+               light="Dot Buddy Pixel Light", light_note="같은 글자를 세로획 1점으로 줄인 굵기(300)예요. 제목보다 긴 줄에 써요. 16px에서 선명해요.", light_sample="도트 친구가 코딩 에이전트의 상태를 알려 줘요. 작업 중, 끝남, 기다리는 중. Dot Buddy shows how your agents are doing. 2026-12-09 12:30", get_light="Light 받기 (TTF)",
                dots="Dot Buddy Dots", dots_note="같은 글자를 점 하나하나로 찍은 가변 폰트예요. 점이 얼마나 둥글고 큰지 고를 수 있어요. 64px 이상 제목·배너용이에요.",
                rond="둥글기", wght="점 크기", get_dots="Dot Buddy Dots 받기 (TTF)", moves="동작",
                poses={"": "서 있기", "happy": "기뻐함", "cheer": "응원", "sleep": "잠", "wave": "손 흔들기"},
@@ -60,7 +62,8 @@ TEXT = {
 }
 
 KIT_CSS = """
-@font-face { font-family: "Dot Buddy Pixel"; src: url("{font}") format("truetype"); font-display: swap; }
+@font-face { font-family: "Dot Buddy Pixel"; src: url("{font}.woff2") format("woff2"), url("{font}.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Dot Buddy Pixel"; src: url("{font}-Light.woff2") format("woff2"), url("{font}-Light.ttf") format("truetype"); font-weight: 300; font-display: swap; }
 @font-face { font-family: "Dot Buddy Dots"; src: url("{dots}.woff2") format("woff2"), url("{dots}.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
 .px { image-rendering: pixelated; }
 .mascot { display: block; width: 100%; max-width: 592px; height: auto; border-radius: 12px; margin-bottom: 10px; }
@@ -109,6 +112,7 @@ html:lang(ko) body { word-break: keep-all; }
 .type { font-family: "Dot Buddy Pixel", ui-monospace, monospace; line-height: 1.2; overflow-wrap: anywhere; }
 .type.s1 { font-size: 16px; } .type.s2 { font-size: 32px; } .type.s3 { font-size: clamp(36px, 8vw, 64px); color: var(--ink); }
 .type.set { font-size: 22px; color: var(--muted); }
+.type.light { font-size: 16px; font-weight: 300; line-height: 2; max-width: 40em; color: var(--ink); }
 .type.dots { font-family: "Dot Buddy Dots", ui-monospace, monospace; font-size: clamp(40px, 10vw, 96px); color: var(--ink); font-variation-settings: "ROND" 100, "wght" 900; }
 .font h3 { margin: 16px 0 0; }
 .axes { display: flex; flex-wrap: wrap; gap: 8px 24px; }
@@ -126,7 +130,7 @@ const show = m => {
   for (const b of moves.children) b.setAttribute('aria-pressed', b.dataset.m === m);
 };
 moves.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.m); });
-const t = document.getElementById('try'), outs = document.querySelectorAll('.type:not(.set)');
+const t = document.getElementById('try'), outs = document.querySelectorAll('.type:not(.set):not(.light)');
 const sync = () => outs.forEach(o => o.textContent = t.value || 'Dot Buddy');
 t.addEventListener('input', sync); sync();
 const rond = document.getElementById('rond'), wght = document.getElementById('wght'), css = document.getElementById('dots-css');
@@ -203,7 +207,7 @@ def design_page(lang, kit, css, icon, app, repo, site):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{site}social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<style>{css}{KIT_CSS.replace("{font}", a + "font/DotBuddyPixel.ttf").replace("{dots}", a + "font/DotBuddyDots")}:root {{ --paper: {col["paper"]["hex"]}; --navy: {col["navy"]["hex"]}; }}</style>
+<style>{css}{KIT_CSS.replace("{font}", a + "font/DotBuddyPixel").replace("{dots}", a + "font/DotBuddyDots")}:root {{ --paper: {col["paper"]["hex"]}; --navy: {col["navy"]["hex"]}; }}</style>
 </head>
 <body>
 <header>
@@ -246,8 +250,11 @@ def design_page(lang, kit, css, icon, app, repo, site):
 <section class="kit font" id="font"><h2>{t["font"]}</h2><p class="note">{e(t["font_note"])}</p>
 <label for="try">{t["try_"]}</label><input id="try" value="{e(t["sample"])}" maxlength="60" autocomplete="off">
 <div class="type s1" aria-live="polite"></div><div class="type s2"></div><div class="type s3"></div>
-<div class="type set">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789 !?.,:-+&amp;'·()/~ ♥<br>가나다라마바사아자차카타파하 ㅋㅋㅋ ㅠㅠ 도트 친구</div>
+<div class="type set">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789 !?.,:;-–—+×=&amp;@#$%*'"“”‘’·•…°()[]&#123;&#125;&lt;&gt;/&#92;|^_~ ←↑→↓✓ ₩€ ©™ ♥<br>가나다라마바사아자차카타파하 ㅋㅋㅋ ㅠㅠ 도트 친구</div>
 <a class="get" href="{a}font/DotBuddyPixel.ttf" download>{t["get_font"]}</a>
+<h3>{t["light"]}</h3><p class="note">{e(t["light_note"])}</p>
+<p class="type light">{e(t["light_sample"])}</p>
+<a class="get" href="{a}font/DotBuddyPixel-Light.ttf" download>{t["get_light"]}</a>
 <h3>{t["dots"]}</h3><p class="note">{e(t["dots_note"])}</p>
 <div class="axes"><label>{t["rond"]} <input type="range" id="rond" min="0" max="100" value="100"> <output for="rond">100</output></label><label>{t["wght"]} <input type="range" id="wght" min="100" max="900" step="50" value="900"> <output for="wght">900</output></label></div>
 <div class="type dots"></div>

@@ -2,9 +2,9 @@
 # Dot Buddy Pixel (draft): 16 dots to the em, so it is sharp at 16 px and its multiples. 12-dot caps that share the Hangul strokes (2-dot stems, 1-dot bars), rounded outer corners like the characters' outlines.
 # Dot Buddy Pixel Light (draft): the same letters with 1-dot stems, made from the Regular by tools (thin), for lines longer than a title.
 # Dot Buddy Dots (draft): the same letters with every dot drawn on its own, as a variable font with two axes: ROND (0 square to 100 round) and wght (100 small dots to 900 dots that fill their cell).
-#   Every letter is made of references to one glyph, "dot", so the axes only move that glyph and the 2,350 syllables stay small.
-# <python with fontTools (and brotli for the .woff2)> design/tools/font.py  → design/font/DotBuddyPixel.ttf, DotBuddyPixel-Light.ttf, DotBuddyDots.ttf, DotBuddyDots.woff2
-#   (capitals and lowercase, digits, a few marks and Hangul: the 2,350 KS X 1001 syllables from design/tools/hangul.py)
+#   Every letter is made of references to one glyph, "dot", so the axes only move that glyph and the 11,172 syllables stay small.
+# <python with fontTools (and brotli for the .woff2)> design/tools/font.py  → design/font/DotBuddyPixel.ttf, DotBuddyPixel-Light.ttf, DotBuddyDots.ttf (each with a .woff2), DotBuddyDots.woff2
+#   (capitals and lowercase, digits, marks and Hangul: all 11,172 syllables, put together by design/tools/hangul.py)
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import hangul
@@ -131,10 +131,10 @@ def build(family, ps, version, draw, extra=None, style='Regular', weight=400, sh
         rows = s.split('|'); n = f'u{ord(ch):04X}'; names.append(n)
         glyphs[n] = draw(shape(ch, rows), CAP); metrics[n] = ((len(rows[0]) + GAP) * U, 0)
         cmap[ord(ch)] = n
-    for ch in hangul.ksx1001() + [chr(c) for c in range(0x3131, 0x3164)]:   # Hangul: the 2,350 common syllables and the letters on their own
+    for ch in [chr(c) for c in range(0xAC00, 0xD7A4)] + [chr(c) for c in range(0x3131, 0x3164)]:   # Hangul: all 11,172 syllables and the letters on their own
         # Each syllable is as wide as its ink, with the same 2-dot gap as the Latin letters: a 14-dot cell left 3 to 4 empty dots between syllables
         n = f'u{ord(ch):04X}'; names.append(n); rows = hangul.glyph(ch)
-        ink = [x for x in range(hangul.N) if any(r[x] == '#' for r in rows)]
+        ink = [x for x in range(len(rows[0])) if any(r[x] == '#' for r in rows)]
         rows = [r[ink[0]:ink[-1] + 1] for r in rows]
         glyphs[n] = draw(shape(ch, rows), 13); metrics[n] = ((len(rows[0]) + GAP) * U, 0); cmap[ord(ch)] = n
     fb = FontBuilder(EM, isTTF=True)
@@ -148,7 +148,12 @@ def build(family, ps, version, draw, extra=None, style='Regular', weight=400, sh
     return fb, len(names) - 2 - len(extra or {})
 
 def save(fb, file, n):
+    # each font also as .woff2 for the web (about a tenth of the size), when brotli is there
     out = os.path.join(OUT, file); os.makedirs(OUT, exist_ok=True); fb.save(out); print(out, n, 'glyphs')
+    try:
+        from fontTools.ttLib import TTFont
+        f = TTFont(out); f.flavor = 'woff2'; f.save(out[:-4] + '.woff2')
+    except ImportError: print('no brotli: skipped the .woff2')
     return out
 
 fb, n = build('Dot Buddy Pixel', 'DotBuddyPixel', '0.6', pixel)
@@ -163,8 +168,4 @@ fb.setupFvar([('ROND', 0, 100, 100, 'Roundness'), ('wght', 100, 900, 900, 'Weigh
 fb.setupGvar({'dot': dot_variations()})
 fb.setupStat([{'tag': 'ROND', 'name': 'Roundness', 'values': [{'value': 100, 'name': 'Round', 'flags': 0x2}, {'value': 0, 'name': 'Square'}]},
               {'tag': 'wght', 'name': 'Weight', 'values': [{'value': 900, 'name': 'Regular', 'flags': 0x2}, {'value': 400, 'name': 'Light'}]}])
-out = save(fb, 'DotBuddyDots.ttf', n)
-try:
-    from fontTools.ttLib import TTFont
-    f = TTFont(out); f.flavor = 'woff2'; f.save(out[:-4] + '.woff2'); print(out[:-4] + '.woff2')
-except ImportError: print('no brotli: skipped the .woff2')
+save(fb, 'DotBuddyDots.ttf', n)

@@ -92,6 +92,7 @@ def hat(g, x, y, w, h, sw):                              # ㅅ: a stem down the 
 
 def ring(g, x, y, w, h, sw):                             # ㅇ: an octagon, so it never reads as ㅁ
     if h < 3: g.h(x, x + w - 1, y); return
+    if h > w + 2: y += (h - w - 2 + 1) // 2; h = w + 2        # in a tall box (이) a full-height ring reads as the digit 0: keep it near round
     if w < 6: sw = 1                                     # a small ring keeps a hole: 1-dot sides
     c = 2 if w >= 7 and h >= 4 else 0 if w <= 3 else 1   # how far the top and bottom are cut in at the corners (a 3-wide ring stays a box)
     sh = c == 2 and h >= 5                               # a shoulder row between the cut and the sides
@@ -131,12 +132,14 @@ def syllable(ch):
     L = dict(LAYOUT[shape]); g = Grid()
     if shape in ("H1", "M1") and cho not in TALL:         # a 4-row first consonant leaves the vowel 3 rows: a 2-dot stem on ㅗ ㅜ
         x, y, w, h = L["cho"]; L["cho"] = (x, y, w, 4); x, y, w, h = L["h"]; L["h"] = (x, 5, w, 3)
+    if shape == "V0" and cho == "ㅇ":                      # 이 아 에: a 7-wide ring is either tall like the digit 0 or small like a Latin o,
+        L["cho"] = (0, 2, 9, 10); x, y, w, h = L["v"]; L["v"] = (x + 2, y, w, h)   # so here it gets 9 dots: a round ㅇ
     consonant(g, cho, L["cho"])
     if shape[0] == "V": vertical(g, jung, L["v"])
     elif shape[0] == "H": horizontal(g, jung, L["h"])
     else: a, b = MIX[jung]; horizontal(g, a, L["h"]); vertical(g, b, L["v"])
     if jong != " ": consonant(g, jong, L["jong"])
-    return g.rows()
+    return g.rows(max(N, 1 + max(x for x, _ in g.on)))
 
 
 def jamo(ch):                                            # ㄱ … ㅣ typed on their own (ㅋㅋ, ㅠㅠ)
