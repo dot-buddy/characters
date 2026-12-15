@@ -1,0 +1,30 @@
+{
+ "product": {
+  "character": {
+   "$type": "string",
+   "$value": "Pip"
+  },
+  "color": {
+   "$type": "color",
+   "$value": "{color.pink.400}"
+  }
+ },
+ "$extensions": {
+  "dot-buddy.modes": {
+   "light": {
+    "color": {
+     "accent": "{color.pink.700}",
+     "accent-soft": "{color.pink.50}",
+     "on-accent": "{color.paper.0}"
+    }
+   },
+   "dark": {
+    "color": {
+     "accent": "{color.pink.400}",
+     "accent-soft": "{color.pink.950}",
+     "on-accent": "{color.navy.900}"
+    }
+   }
+  }
+ }
+}

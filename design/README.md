@@ -16,6 +16,7 @@ Free for your own use; selling things made with it needs permission ([LICENSE.md
 | `platform/` | A theme for pixel game UI documents and decks: `manifest.json` (light and dark colours, fonts, each character's motion strips with frame counts and speeds, background tiles), `pixel.css` (notched boxes, buttons, HP bars, dialogue box, speech bubble, score board, item slots, game menu), `chars/<id>/<motion>.png`, and seamless tiles in `bg/` |
 | `brand/` | The logo: `dot-buddy-<lockup>-<version>.png` (8 px a dot) and `.svg` — stacked, horizontal, symbol (Pip) and wordmark, each in full colour, navy (one colour) and white (for dark grounds); `brand/styles/` has dressed-up wordmarks for titles and events, and `dot-buddy-brand-sheet.png` shows the brand on one page. How to use them: [BRAND.md](BRAND.md) |
 | `goods/` | Pip ready for print shops (16 px a dot, `-preview.png` beside each): laser engraving, two-colour screen print, a solid silhouette, a colour cut-out for acrylic charms, and the party pose for engraving |
+| `tokens/` | Design tokens for every Dot Buddy product (DTCG format): raw colours, day and night meanings, and each product's own values. `tokens/dist/` has them built as CSS, Swift and JSON. How they fit: [UNIVERSE.md](UNIVERSE.md) |
 | `brand.json` | The brand in one file: name, colours, type, Pip's colour parts, the logo's rules and print processes. [BRAND.md](BRAND.md) explains it |
 | `kit.json` | The characters' names, poses and emoji, read by the gallery page |
 
@@ -33,4 +34,5 @@ DOTBUDDY_SRC=~/dot-buddy /tmp/kit/bin/python design/tools/kit.py    # needs a bu
 /tmp/kit/bin/python design/tools/mascot.py                          # Pip at 64 dots (no app checkout needed)
 DOTBUDDY_SRC=~/dot-buddy /tmp/kit/bin/python design/tools/platform.py  # design/platform/, after kit.py
 /tmp/kit/bin/python design/tools/brand.py                          # design/brand/ and design/goods/ from brand.json, and BRAND.md's tables
+python3 -I design/tools/tokens.py                                   # design/tokens/dist/, after checking contrast (no packages needed)
 ```

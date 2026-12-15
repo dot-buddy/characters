@@ -1,0 +1,256 @@
+{
+ "color": {
+  "navy": {
+   "50": {
+    "$type": "color",
+    "$value": "#eef1f6"
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#a9b4c4"
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#8696ad"
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#5e7392"
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#4d5d72"
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#1f3554",
+    "$description": "Pip's outline and the wordmark"
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#1b2636"
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#131c29"
+   },
+   "950": {
+    "$type": "color",
+    "$value": "#0f1621"
+   }
+  },
+  "paper": {
+   "0": {
+    "$type": "color",
+    "$value": "#ffffff"
+   },
+   "50": {
+    "$type": "color",
+    "$value": "#fbfaf7"
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#f1eee6"
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#e3dfd4"
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#8f8871"
+   }
+  },
+  "cream": {
+   "100": {
+    "$type": "color",
+    "$value": "#fdf6e0"
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#fbf0d2"
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#ffe9a6",
+    "$description": "The app icon's background"
+   }
+  },
+  "blue": {
+   "100": {
+    "$type": "color",
+    "$value": "#d4efff"
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#8fd0ff",
+    "$description": "Pip's body"
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#5fa8e0"
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#4a86c0"
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#2a6f97"
+   }
+  },
+  "wood": {
+   "300": {
+    "$type": "color",
+    "$value": "#e8b583"
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#c98a4b",
+    "$description": "Nuttle's body"
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#8f5a2e"
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#5a3a1e"
+   }
+  },
+  "orange": {
+   "300": {
+    "$type": "color",
+    "$value": "#ff9f5a"
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#f08a50"
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#df5b1a"
+   }
+  },
+  "pink": {
+   "50": {
+    "$type": "color",
+    "$value": "#fbe8ef"
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#ff7ba0"
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#ff5c8a"
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#c32e62"
+   },
+   "950": {
+    "$type": "color",
+    "$value": "#3a1a33"
+   }
+  },
+  "mint": {
+   "50": {
+    "$type": "color",
+    "$value": "#e3f4f0"
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#6fe8cc"
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#4de1c1"
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#0c8a71"
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#0c7862"
+   },
+   "950": {
+    "$type": "color",
+    "$value": "#15332f"
+   }
+  },
+  "yellow": {
+   "50": {
+    "$type": "color",
+    "$value": "#f7f0dc"
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#ffd24d"
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#c99a00"
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#9a6a00"
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#866400"
+   },
+   "950": {
+    "$type": "color",
+    "$value": "#34301a"
+   }
+  },
+  "red": {
+   "50": {
+    "$type": "color",
+    "$value": "#f8e4e7"
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#ff6b6b"
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#c0263b"
+   },
+   "950": {
+    "$type": "color",
+    "$value": "#3a1b22"
+   }
+  },
+  "violet": {
+   "300": {
+    "$type": "color",
+    "$value": "#a9b2ff"
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#8e9bff"
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#4f5bd5"
+   }
+  },
+  "face": {
+   "eye": {
+    "$type": "color",
+    "$value": "#2b2222"
+   },
+   "cheek": {
+    "$type": "color",
+    "$value": "#f08f9a"
+   },
+   "mouth": {
+    "$type": "color",
+    "$value": "#c2475a"
+   }
+  }
+ }
+}

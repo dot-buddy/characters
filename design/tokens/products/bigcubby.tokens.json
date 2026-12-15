@@ -1,0 +1,12 @@
+{
+ "product": {
+  "character": {
+   "$type": "string",
+   "$value": "Nuttle"
+  },
+  "color": {
+   "$type": "color",
+   "$value": "{color.wood.500}"
+  }
+ }
+}

@@ -1,0 +1,186 @@
+{
+ "product": "dp",
+ "base": {
+  "font.display": "\"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", system-ui, sans-serif",
+  "font.sans": "\"Pretendard Variable\", Pretendard, \"Apple SD Gothic Neo\", system-ui, sans-serif",
+  "font.mono": "\"IBM Plex Mono\", ui-monospace, \"SF Mono\", Menlo, monospace",
+  "font.pixel": "\"Dot Buddy Pixel\", ui-monospace, monospace",
+  "space.1": {
+   "value": 4,
+   "unit": "px"
+  },
+  "space.2": {
+   "value": 8,
+   "unit": "px"
+  },
+  "space.3": {
+   "value": 12,
+   "unit": "px"
+  },
+  "space.4": {
+   "value": 16,
+   "unit": "px"
+  },
+  "space.5": {
+   "value": 24,
+   "unit": "px"
+  },
+  "space.6": {
+   "value": 48,
+   "unit": "px"
+  },
+  "space.7": {
+   "value": 80,
+   "unit": "px"
+  },
+  "radius.sm": {
+   "value": 2,
+   "unit": "px"
+  },
+  "radius.md": {
+   "value": 2,
+   "unit": "px"
+  },
+  "radius.lg": {
+   "value": 3,
+   "unit": "px"
+  },
+  "radius.xl": {
+   "value": 4,
+   "unit": "px"
+  },
+  "radius.pill": {
+   "value": 3,
+   "unit": "px"
+  },
+  "text.xs": {
+   "value": 12,
+   "unit": "px"
+  },
+  "text.sm": {
+   "value": 14,
+   "unit": "px"
+  },
+  "text.md": {
+   "value": 16,
+   "unit": "px"
+  },
+  "text.lg": {
+   "value": 18,
+   "unit": "px"
+  },
+  "text.xl": {
+   "value": 20,
+   "unit": "px"
+  },
+  "text.2xl": {
+   "value": 24,
+   "unit": "px"
+  },
+  "text.3xl": {
+   "value": 30,
+   "unit": "px"
+  },
+  "text.4xl": {
+   "value": 36,
+   "unit": "px"
+  },
+  "text.5xl": {
+   "value": 48,
+   "unit": "px"
+  },
+  "weight.medium": 500,
+  "weight.strong": 600,
+  "weight.display": 700,
+  "measure": {
+   "value": 70,
+   "unit": "ch"
+  },
+  "page-max": {
+   "value": 1180,
+   "unit": "px"
+  },
+  "duration.fast": {
+   "value": 180,
+   "unit": "ms"
+  },
+  "duration.base": {
+   "value": 250,
+   "unit": "ms"
+  },
+  "duration.slow": {
+   "value": 600,
+   "unit": "ms"
+  }
+ },
+ "modes": {
+  "light": {
+   "color.bg": "#fbfaf7",
+   "color.surface": "#ffffff",
+   "color.surface-sunk": "#f1eee6",
+   "color.ink": "#1f3554",
+   "color.ink-muted": "#4d5d72",
+   "color.line": "#e3dfd4",
+   "color.line-strong": "#8f8871",
+   "color.accent": "#c32e62",
+   "color.accent-soft": "#fbe8ef",
+   "color.accent-2": "#0c8a71",
+   "color.on-accent": "#ffffff",
+   "color.ok": "#0c7862",
+   "color.ok-soft": "#e3f4f0",
+   "color.warn": "#866400",
+   "color.warn-soft": "#f7f0dc",
+   "color.danger": "#c0263b",
+   "color.danger-soft": "#f8e4e7",
+   "color.code-bg": "#ffffff",
+   "color.code-ink": "#1f3554",
+   "color.code-dim": "#4d5d72",
+   "color.series-1": "#c32e62",
+   "color.series-2": "#0c8a71",
+   "color.series-3": "#9a6a00",
+   "color.series-4": "#4f5bd5",
+   "color.series-5": "#df5b1a",
+   "color.syn-key": "#c32e62",
+   "color.syn-str": "#0c7862",
+   "color.syn-num": "#9a6a00",
+   "color.syn-fn": "#4f5bd5",
+   "color.warn-mark": "#9a6a00",
+   "product.character": "Pip",
+   "product.color": "#ff5c8a"
+  },
+  "dark": {
+   "color.bg": "#131c29",
+   "color.surface": "#1b2636",
+   "color.surface-sunk": "#0f1621",
+   "color.ink": "#eef1f6",
+   "color.ink-muted": "#a9b4c4",
+   "color.line": "#1f3554",
+   "color.line-strong": "#5e7392",
+   "color.accent": "#ff5c8a",
+   "color.accent-soft": "#3a1a33",
+   "color.accent-2": "#4de1c1",
+   "color.on-accent": "#131c29",
+   "color.ok": "#4de1c1",
+   "color.ok-soft": "#15332f",
+   "color.warn": "#ffd24d",
+   "color.warn-soft": "#34301a",
+   "color.danger": "#ff6b6b",
+   "color.danger-soft": "#3a1b22",
+   "color.code-bg": "#0f1621",
+   "color.code-ink": "#eef1f6",
+   "color.code-dim": "#8696ad",
+   "color.series-1": "#ff5c8a",
+   "color.series-2": "#4de1c1",
+   "color.series-3": "#ffd24d",
+   "color.series-4": "#8e9bff",
+   "color.series-5": "#ff9f5a",
+   "color.syn-key": "#ff7ba0",
+   "color.syn-str": "#6fe8cc",
+   "color.syn-num": "#ffd24d",
+   "color.syn-fn": "#a9b2ff",
+   "color.warn-mark": "#ffd24d",
+   "product.character": "Pip",
+   "product.color": "#ff5c8a"
+  }
+ }
+}

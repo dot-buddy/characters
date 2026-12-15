@@ -1,0 +1,124 @@
+{
+ "color": {
+  "bg": {
+   "$type": "color",
+   "$value": "{color.navy.900}"
+  },
+  "surface": {
+   "$type": "color",
+   "$value": "{color.navy.800}"
+  },
+  "surface-sunk": {
+   "$type": "color",
+   "$value": "{color.navy.950}"
+  },
+  "ink": {
+   "$type": "color",
+   "$value": "{color.navy.50}"
+  },
+  "ink-muted": {
+   "$type": "color",
+   "$value": "{color.navy.200}"
+  },
+  "line": {
+   "$type": "color",
+   "$value": "{color.navy.700}"
+  },
+  "line-strong": {
+   "$type": "color",
+   "$value": "{color.navy.400}"
+  },
+  "accent": {
+   "$type": "color",
+   "$value": "{color.orange.400}"
+  },
+  "accent-soft": {
+   "$type": "color",
+   "$value": "{color.pink.950}"
+  },
+  "accent-2": {
+   "$type": "color",
+   "$value": "{color.mint.400}"
+  },
+  "on-accent": {
+   "$type": "color",
+   "$value": "{color.navy.900}"
+  },
+  "ok": {
+   "$type": "color",
+   "$value": "{color.mint.400}"
+  },
+  "ok-soft": {
+   "$type": "color",
+   "$value": "{color.mint.950}"
+  },
+  "warn": {
+   "$type": "color",
+   "$value": "{color.yellow.400}"
+  },
+  "warn-soft": {
+   "$type": "color",
+   "$value": "{color.yellow.950}"
+  },
+  "danger": {
+   "$type": "color",
+   "$value": "{color.red.400}"
+  },
+  "danger-soft": {
+   "$type": "color",
+   "$value": "{color.red.950}"
+  },
+  "code-bg": {
+   "$type": "color",
+   "$value": "{color.navy.950}"
+  },
+  "code-ink": {
+   "$type": "color",
+   "$value": "{color.navy.50}"
+  },
+  "code-dim": {
+   "$type": "color",
+   "$value": "{color.navy.300}"
+  },
+  "series-1": {
+   "$type": "color",
+   "$value": "{color.pink.400}"
+  },
+  "series-2": {
+   "$type": "color",
+   "$value": "{color.mint.400}"
+  },
+  "series-3": {
+   "$type": "color",
+   "$value": "{color.yellow.400}"
+  },
+  "series-4": {
+   "$type": "color",
+   "$value": "{color.violet.400}"
+  },
+  "series-5": {
+   "$type": "color",
+   "$value": "{color.orange.300}"
+  },
+  "syn-key": {
+   "$type": "color",
+   "$value": "{color.pink.300}"
+  },
+  "syn-str": {
+   "$type": "color",
+   "$value": "{color.mint.300}"
+  },
+  "syn-num": {
+   "$type": "color",
+   "$value": "{color.yellow.400}"
+  },
+  "syn-fn": {
+   "$type": "color",
+   "$value": "{color.violet.300}"
+  },
+  "warn-mark": {
+   "$type": "color",
+   "$value": "{color.yellow.400}"
+  }
+ }
+}
