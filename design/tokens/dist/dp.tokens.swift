@@ -37,7 +37,7 @@ public enum Tokens {
         bg: .init(r: 251, g: 250, b: 247),
         surface: .init(r: 255, g: 255, b: 255),
         surfaceSunk: .init(r: 241, g: 238, b: 230),
-        ink: .init(r: 31, g: 53, b: 84),
+        ink: .init(r: 27, g: 38, b: 54),
         inkMuted: .init(r: 77, g: 93, b: 114),
         line: .init(r: 227, g: 223, b: 212),
         lineStrong: .init(r: 143, g: 136, b: 113),

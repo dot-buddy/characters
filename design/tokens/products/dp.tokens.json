@@ -15,7 +15,8 @@
     "color": {
      "accent": "{color.pink.700}",
      "accent-soft": "{color.pink.50}",
-     "on-accent": "{color.paper.0}"
+     "on-accent": "{color.paper.0}",
+     "ink": "{color.navy.800}"
     }
    },
    "dark": {
@@ -24,7 +25,8 @@
      "accent-soft": "{color.pink.950}",
      "on-accent": "{color.navy.900}"
     }
-   }
+   },
+   "$description": "dp's own accent is pink. Its day ink is navy.800, one step darker than the brand navy, because dp paints inverse panels from ink and the cards on them need the darker base for 4.5:1."
   }
  }
 }
