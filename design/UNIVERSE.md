@@ -30,7 +30,7 @@ Everything lives in this repository. Products take built files from it and never
 | Characters, the pixel font, the logo | `design/`, `packs/` | SVG, PNG, `.woff2`, and grid JSON |
 
 A change goes: sketch → owner's OK → source → `python3 -I design/tools/tokens.py` → one pull request per product.
-The tool checks contrast before it writes anything. Each release is tagged (`tokens-v1.0.0`).
+The tool checks contrast before it writes anything, and CI runs it again on every change to the tokens. Each release is tagged (`tokens-v1.0.0`).
 Products pin a tag and read the change list when they move up.
 
 ## Tokens

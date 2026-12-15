@@ -1,0 +1,33 @@
+name: Tokens
+
+# Design tokens (design/tokens/): check every product's contrast by day and night, then build dist/ again from nothing
+# and fail if it differs from what is committed, so a source change without its built files can't land.
+on:
+  pull_request:
+    paths: ["design/tokens/**", "design/tools/tokens.py", ".github/workflows/tokens.yml"]
+  push:
+    branches: [main]
+    paths: ["design/tokens/**", "design/tools/tokens.py", ".github/workflows/tokens.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tokens:
+    name: Check tokens
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Contrast
+        run: python3 -I design/tools/tokens.py --check
+      - name: Built files are up to date
+        run: |
+          rm -rf design/tokens/dist
+          python3 -I design/tools/tokens.py
+          if [ -n "$(git status --porcelain design/tokens/dist)" ]; then
+            git status --short design/tokens/dist
+            git diff design/tokens/dist
+            echo "::error::design/tokens/dist is out of date. Run python3 -I design/tools/tokens.py and commit it."
+            exit 1
+          fi
