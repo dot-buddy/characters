@@ -40,7 +40,7 @@ public enum Tokens {
         ink: .init(r: 27, g: 38, b: 54),
         inkMuted: .init(r: 77, g: 93, b: 114),
         line: .init(r: 227, g: 223, b: 212),
-        lineStrong: .init(r: 143, g: 136, b: 113),
+        lineStrong: .init(r: 118, g: 138, b: 163),
         accent: .init(r: 195, g: 46, b: 98),
         accentSoft: .init(r: 251, g: 232, b: 239),
         accent2: .init(r: 12, g: 138, b: 113),

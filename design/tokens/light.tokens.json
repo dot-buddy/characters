@@ -26,7 +26,7 @@
   },
   "line-strong": {
    "$type": "color",
-   "$value": "{color.paper.600}"
+   "$value": "{color.navy.350}"
   },
   "accent": {
    "$type": "color",

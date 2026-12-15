@@ -13,6 +13,10 @@
     "$type": "color",
     "$value": "#8696ad"
    },
+   "350": {
+    "$type": "color",
+    "$value": "#768aa3"
+   },
    "400": {
     "$type": "color",
     "$value": "#5e7392"
@@ -55,10 +59,6 @@
    "200": {
     "$type": "color",
     "$value": "#e3dfd4"
-   },
-   "600": {
-    "$type": "color",
-    "$value": "#8f8871"
    }
   },
   "cream": {
