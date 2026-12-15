@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Hand-drawn small pictures on the 15 grid, written as SVG and as grid JSON.
+
+    python3 -I design/tools/grid.py      # writes design/svg/<id>.svg and design/grids/<id>.json
+
+Icons under 26 dots are drawn by hand, not shrunk (UNIVERSE.md). Each picture is rows of letters, one letter a dot,
+'.' for clear, and a palette that maps letters to colours. Grid JSON is for products that draw in code:
+{"size", "palette", "frames": [[row, ...], ...], "fps"}. A still picture has one frame.
+"""
+import json, os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+PICTURES = {
+    # Nuttle as bigcubby's icon: big tail up behind him, holding an acorn. Outline navy like Pip.
+    'nuttle-icon': dict(
+        palette=dict(k='#1f3554', l='#e8b583', b='#c98a4b', s='#8f5a2e', c='#ffe9a6', e='#2b2222', p='#f08f9a',
+                     a='#5a3a1e', n='#8f5a2e'),
+        frames=[[
+            '..........kkk..',
+            '.........klbbk.',
+            '..k..k..kbbbbsk',
+            '.kbkkbk.kbkkbsk',
+            '.klbbbbk.kbbbsk',
+            'kbbbbbbbkbbbbsk',
+            'kbebbbebkbbbbsk',
+            'kpbbbbbpkbbbbsk',
+            'kbbbcbbbkbbbsk.',
+            '.kbbccbbkbbbsk.',
+            '..kccaacbbbsk..',
+            '..kccnncbbsk...',
+            '..kcccccbbk....',
+            '..kbkkkbbk.....',
+            '.kkk..kkkk.....',
+        ]],
+        fps=0),
+}
+
+
+def svg(rows, palette):
+    size = len(rows)
+    paths = []
+    for letter, colour in palette.items():
+        d = ''
+        for y, row in enumerate(rows):
+            x = 0
+            while x < size:
+                if row[x] == letter:
+                    w = 1
+                    while x + w < size and row[x + w] == letter:
+                        w += 1
+                    d += f'M{x} {y}h{w}v1h-{w}z'
+                    x += w
+                else:
+                    x += 1
+        if d:
+            paths.append(f'<path fill="{colour}" d="{d}"/>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" shape-rendering="crispEdges">'
+            + ''.join(paths) + '</svg>\n')
+
+
+def main():
+    os.makedirs(os.path.join(ROOT, 'grids'), exist_ok=True)
+    for pid, p in PICTURES.items():
+        for f in p['frames']:
+            assert len(f) == 15 and all(len(r) == 15 for r in f), pid
+            assert set(''.join(f)) <= set(p['palette']) | {'.'}, pid
+        with open(os.path.join(ROOT, 'svg', f'{pid}.svg'), 'w') as fh:
+            fh.write(svg(p['frames'][0], p['palette']))
+        with open(os.path.join(ROOT, 'grids', f'{pid}.json'), 'w') as fh:
+            json.dump(dict(size=15, palette=p['palette'], frames=p['frames'], fps=p['fps']), fh, indent=1)
+            fh.write('\n')
+        print('ok', pid)
+
+
+if __name__ == '__main__':
+    main()

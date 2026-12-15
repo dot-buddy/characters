@@ -1,0 +1,34 @@
+{
+ "size": 15,
+ "palette": {
+  "k": "#1f3554",
+  "l": "#e8b583",
+  "b": "#c98a4b",
+  "s": "#8f5a2e",
+  "c": "#ffe9a6",
+  "e": "#2b2222",
+  "p": "#f08f9a",
+  "a": "#5a3a1e",
+  "n": "#8f5a2e"
+ },
+ "frames": [
+  [
+   "..........kkk..",
+   ".........klbbk.",
+   "..k..k..kbbbbsk",
+   ".kbkkbk.kbkkbsk",
+   ".klbbbbk.kbbbsk",
+   "kbbbbbbbkbbbbsk",
+   "kbebbbebkbbbbsk",
+   "kpbbbbbpkbbbbsk",
+   "kbbbcbbbkbbbsk.",
+   ".kbbccbbkbbbsk.",
+   "..kccaacbbbsk..",
+   "..kccnncbbsk...",
+   "..kcccccbbk....",
+   "..kbkkkbbk.....",
+   ".kkk..kkkk....."
+  ]
+ ],
+ "fps": 0
+}
