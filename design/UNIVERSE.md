@@ -13,7 +13,7 @@ introduces itself. Dot Buddy's logo never stands in for another product's.
 |---|---|---|
 | Dot Buddy (menu-bar pet) | Pip | `#8fd0ff` pip-blue |
 | bigcubby (package repository) | Nuttle | `#c98a4b` wood |
-| myterm (terminal) | Pip | `#4de1c1` mint |
+| pipden (terminal) | Pip | `#4de1c1` mint |
 | dp (decks and documents) | Pip | `#ff5c8a` pink |
 
 - A product's colour is its character's body colour.
@@ -87,7 +87,7 @@ Pip's rules are the universe's rules. A new character is drawn by them.
 
 ### Grid JSON
 
-For products that draw characters in code (myterm), a drawing is one JSON file:
+For products that draw characters in code (pipden), a drawing is one JSON file:
 
 ```json
 { "size": 15,
