@@ -3,7 +3,7 @@
 Pictures, a font and the brand guide to make your own Dot Buddy things: emoji for your team chat, stickers, wallpapers, a sign for your desk.
 Browse it on the [design kit page](https://dot-buddy.github.io/characters/design/) or download everything there as one zip.
 
-Free for your own use; selling things made with it needs permission ([LICENSE.md](LICENSE.md), CC BY-NC 4.0).
+Free for your own use; selling things made with it needs permission ([LICENSE.md](LICENSE.md), CC BY-NC 4.0). The color tokens in `tokens/` are MIT.
 
 | Folder | What's in it |
 |---|---|

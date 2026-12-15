@@ -105,4 +105,4 @@ The app downloads `packs/index.json` from this repo only when you open **More Ch
 
 ## License
 
-Each pack keeps the license its author chose (the `license` key in its `chara.json`). The design kit in [design/](design/) is CC BY-NC 4.0 ([design/LICENSE.md](design/LICENSE.md)). The scripts and site are MIT ([LICENSE](LICENSE)).
+Each pack keeps the license its author chose (the `license` key in its `chara.json`). The design kit in [design/](design/) is CC BY-NC 4.0 ([design/LICENSE.md](design/LICENSE.md)), except its color tokens ([design/tokens/](design/tokens/)). The tokens, scripts and site are MIT ([LICENSE](LICENSE)).

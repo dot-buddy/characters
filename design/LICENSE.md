@@ -10,7 +10,7 @@ The files in this folder (character SVGs, stickers, emoji, hat renders and the D
 - **Ask first** before selling anything made with them (stickers, shirts, keycaps, prints) or selling the font.
   Open an issue in this repository: https://github.com/dot-buddy/characters/issues
 
-The scripts in `tools/` are under the repository's MIT license ([LICENSE](../LICENSE)). The characters as they appear
+The color tokens in `tokens/` (the source files and everything in `tokens/dist/`) and the scripts in `tools/` are under the repository's MIT license ([LICENSE](../LICENSE)). The characters as they appear
 in the app keep their own licenses: the six built-in characters with the app (MIT), and each pack here with the license
 in its `chara.json`.
 

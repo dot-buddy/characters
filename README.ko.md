@@ -92,4 +92,4 @@ python3 scripts/packs.py check --app <DotBuddy 실행 파일>     # 앱으로 �
 
 ## 라이선스
 
-꾸러미마다 그린 사람이 고른 라이선스(`chara.json` 의 `license`)를 따라요. [design/](design/) 의 디자인 키트는 CC BY-NC 4.0 이에요([design/LICENSE.md](design/LICENSE.md)). 스크립트와 사이트는 MIT 예요([LICENSE](LICENSE)).
+꾸러미마다 그린 사람이 고른 라이선스(`chara.json` 의 `license`)를 따라요. [design/](design/) 의 디자인 키트는 CC BY-NC 4.0 이에요([design/LICENSE.md](design/LICENSE.md)). 그중 색 토큰([design/tokens/](design/tokens/))과 스크립트, 사이트는 MIT 예요([LICENSE](LICENSE)).
