@@ -193,6 +193,197 @@
    "discussion": "https://github.com/dot-buddy/characters/discussions/5"
   },
   {
+   "id": "nuttle",
+   "name": "Nuttle",
+   "author": "doldoldol21",
+   "license": "CC-BY-4.0",
+   "description": "bigcubby's squirrel. Curls up his big tail and fetches what your builds need.",
+   "files": [
+    {
+     "name": "ask.png",
+     "sha256": "be85823b47c4f3f03f6f050e590047cce80535704e8ac4349aa6e7ed8bc6c5cb",
+     "size": 413
+    },
+    {
+     "name": "blink.png",
+     "sha256": "c59edd3a718f25b7ffc76fa26254995de5170aca56e56dedaf9ffbb020639694",
+     "size": 292
+    },
+    {
+     "name": "chara.json",
+     "sha256": "332840c87bccb03f874d09ad1d74bbf13ffbd305e0566af52c0d55113b36aa59",
+     "size": 726
+    },
+    {
+     "name": "cheer.png",
+     "sha256": "af0df10930ff57adb359395614d8503e6a28e7b67a1aa9ea12098a831947e47b",
+     "size": 395
+    },
+    {
+     "name": "climb.png",
+     "sha256": "e52052a111f748cd727d6dc5c954e36c15eddbdd1586d2a105582cc5d20fbba2",
+     "size": 395
+    },
+    {
+     "name": "crouch.png",
+     "sha256": "28c8bb0574c49f3865955147a107b1c454a3c72218828a27f62f4383db8f8f69",
+     "size": 286
+    },
+    {
+     "name": "dive.png",
+     "sha256": "6271ae271a911ebe555f87cab41f0534e4016f6b6e19fd8f5041dfa9758aaca6",
+     "size": 283
+    },
+    {
+     "name": "dizzy.png",
+     "sha256": "53a84851dab9b773036728f347282db4dc4fc08475af0a56f990d0ba7bb53eb9",
+     "size": 414
+    },
+    {
+     "name": "drag.png",
+     "sha256": "cb13bf11833caec983171d05ecbb2bd2cbe496912c7035f9b078e797607b776e",
+     "size": 411
+    },
+    {
+     "name": "fall.png",
+     "sha256": "194cda7fe7521a1d7981a771077a9e5c1109509a46c2ce55235158d3af9aaf0f",
+     "size": 286
+    },
+    {
+     "name": "hang.png",
+     "sha256": "3fb3bfed8a42f027f2755a7ec066eeaa209b0049e824fa01858a13a861b10693",
+     "size": 388
+    },
+    {
+     "name": "happy.png",
+     "sha256": "eb4893be40300d1a006343b78a15b92d7f66c9312fc20e82b9ea122ed4957e03",
+     "size": 310
+    },
+    {
+     "name": "hum.png",
+     "sha256": "cfba5b5b7943c538260cbffa4a4150de28570273191cc606d80c47516dd07395",
+     "size": 421
+    },
+    {
+     "name": "idle.png",
+     "sha256": "dadc1e623846be476d28d0c1f6710f81a3c3989dc96f5c120905c18c51189d26",
+     "size": 412
+    },
+    {
+     "name": "jump.png",
+     "sha256": "2d041765c551cab293fc0227900f30bd8c8bffff650c7bc3f50e013069a4be10",
+     "size": 296
+    },
+    {
+     "name": "party.png",
+     "sha256": "e55a3d79f7af25abdc4d553faaa20f6434c9e30c04506401bfab8c2dc5903581",
+     "size": 509
+    },
+    {
+     "name": "peek.png",
+     "sha256": "3990da4828d084d7e93d5d484b4fa69be51b8c123ce2511b6d04b91c5f76c606",
+     "size": 299
+    },
+    {
+     "name": "petted.png",
+     "sha256": "e141fa2b01ed81eae250716a1865301faecf77fcd3aab884ffa7528e81d4fdef",
+     "size": 292
+    },
+    {
+     "name": "pout.png",
+     "sha256": "d31f43ca4bdebacc04f3404d77908aa14f14753f37be444c6ee7fbac88465457",
+     "size": 288
+    },
+    {
+     "name": "roll.png",
+     "sha256": "3fb68d68b3c4c9bb2884469ebc586b2440d55b885fb87edaabb3e3dac2ba65ee",
+     "size": 1292
+    },
+    {
+     "name": "shy.png",
+     "sha256": "9b18ae4e33ea9b7ac7fbd8c77f4dd4d8ceb8dc7e0d9cf410655021f1487d1fda",
+     "size": 295
+    },
+    {
+     "name": "sit.png",
+     "sha256": "3f94399cc00eb984858ecac063da42879c28ca299c0b6e55ef2674f45a9b7868",
+     "size": 284
+    },
+    {
+     "name": "sleep.png",
+     "sha256": "e28a8ea4438e2e294a78c0ed39c9b9486b15a1e7d749d60b5b0a0c023831e536",
+     "size": 369
+    },
+    {
+     "name": "sneak.png",
+     "sha256": "ad9725b7a9f81e7133850b8325cc555afd135d796c8a25dfaeebef3eb56ea718",
+     "size": 469
+    },
+    {
+     "name": "spin.png",
+     "sha256": "226618c17ce47bdbe7ba8dde0d7c09ebdbf11272cafbbc5a657404254ae578c4",
+     "size": 675
+    },
+    {
+     "name": "squish.png",
+     "sha256": "d1190575580154dbcecdd66076fb21394573d7af17093ebc179603d577d7bb8c",
+     "size": 280
+    },
+    {
+     "name": "stalk.png",
+     "sha256": "0c6921e3a6e4866db5f1f1f697f0606fc432b228f2f1e66d89f2466ec0cd18ff",
+     "size": 428
+    },
+    {
+     "name": "startle.png",
+     "sha256": "8fa0352c55eb74fda61e8371b474f7a483285c934e2413d54dac66698fe73ada",
+     "size": 306
+    },
+    {
+     "name": "stretch.png",
+     "sha256": "039efe051cd2c14e7c0266ed12fc021209b962709c6f3c03575afb77829aff94",
+     "size": 424
+    },
+    {
+     "name": "talk.png",
+     "sha256": "b1081122c42f29e49e97e941e9b2119d1e2d7249010ca890f0b9d0adeddd6d0f",
+     "size": 415
+    },
+    {
+     "name": "walk.png",
+     "sha256": "2dd4b388eb5287ce836c8698e9895ffd329ca5245350e3a6e830237f45fdd735",
+     "size": 500
+    },
+    {
+     "name": "wave.png",
+     "sha256": "97fd7243845a01c06bd85c29cfb79c35a91b88e363b5eec0c2a5e57b89305515",
+     "size": 411
+    },
+    {
+     "name": "work.png",
+     "sha256": "3960fda6e9962575d269943cab30e006924473f8c992139e3ba3b558fae36585",
+     "size": 387
+    },
+    {
+     "name": "yawn.png",
+     "sha256": "6b39f7e18d0dd6722b61df0875ff1feb30dc64acbd4a3cc1747d134f1a7cc996",
+     "size": 531
+    }
+   ],
+   "official": true,
+   "names": {
+    "en": "Nuttle",
+    "ko": "너틀"
+   },
+   "descriptions": {
+    "ko": "bigcubby 의 다람쥐. 큰 꼬리를 말아 올리고 빌드에 필요한 걸 물어 와요"
+   },
+   "preview": "preview.gif",
+   "added": "2026-12-15",
+   "discussion": "https://github.com/dot-buddy/characters/discussions/11",
+   "likes": 0
+  },
+  {
    "id": "onigiri",
    "name": "Rice Ball",
    "author": "doldoldol21",
