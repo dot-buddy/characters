@@ -19,7 +19,7 @@
     "pip-blue":    {"hex": "#8fd0ff", "use": "Pip's body; the brand's main colour"},
     "yellow":      {"hex": "#ffe9a6", "use": "The app icon's background, Pip's opposite"},
     "paper":       {"hex": "#fbfaf7", "use": "Page and print background"},
-    "accent":      {"hex": "#e8743b", "use": "Small marks on the web pages (focus rings, tags, the selected state); never text, never on Pip", "dark": "#f08a50"}
+    "accent":      {"hex": "#df5b1a", "use": "Small marks on the web pages (focus rings, tags, the selected state); never text, never on Pip", "dark": "#f08a50"}
   },
   "type": {
     "display": {"family": "Dot Buddy Pixel", "file": "font/DotBuddyPixel.ttf", "use": "The wordmark, titles, labels, numbers", "sizes": "16 px and its multiples"},

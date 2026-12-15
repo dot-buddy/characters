@@ -61,7 +61,7 @@ in the table at the end and defined in `styles` in `brand.json`. Styles use bran
 ## Colours
 
 Pip's navy, blue and the icon's yellow are the brand. The accent is only for small marks on the web pages: focus
-rings, tags, the selected state. It is too light to be text on paper (2.9:1, where text needs 4.5:1), so links stay
+rings, tags, the selected state. It is too light to be text on paper (3.6:1, where text needs 4.5:1), so links stay
 blue and buttons are navy. Text on light grounds is navy or near-black. The table below lists them with their hex values.
 The web pages (the app's project page, the gallery, the design kit) read paper, navy and the accent from `brand.json`.
 
@@ -103,7 +103,7 @@ To add a process, add it to `processes` in `brand.json`. To add a print file, ad
 | pip-blue | `#8fd0ff` | Pip's body; the brand's main colour |
 | yellow | `#ffe9a6` | The app icon's background, Pip's opposite |
 | paper | `#fbfaf7` | Page and print background |
-| accent | `#e8743b` (dark: `#f08a50`) | Small marks on the web pages (focus rings, tags, the selected state); never text, never on Pip |
+| accent | `#df5b1a` (dark: `#f08a50`) | Small marks on the web pages (focus rings, tags, the selected state); never text, never on Pip |
 
 ### Pip's parts
 
