@@ -104,6 +104,8 @@ Each row is a string, one letter a dot, `.` for clear. A still picture has one f
 ## Type
 
 The universe uses Dot Buddy Pixel for titles, labels and numbers, and the system UI font for running text.
+In an app's interface, the pixel font is for short English words and numbers. Names people type, and long Korean, use the
+system font: at 16 px a line of pixel Hangul is hard to read.
 A product that ships the font carries its own copy of the licence (see [FONT.md](FONT.md)).
 
 ## Outside the universe
