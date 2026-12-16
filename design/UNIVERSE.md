@@ -84,6 +84,9 @@ Pip's rules are the universe's rules. A new character is drawn by them.
 - A character made outside the app (`tools/nuttle.py`) imports that generator rather than copying it.
 - Characters ship as packs (`packs/<id>/`). `scripts/packs.py check` must pass.
 - Icons smaller than 26 dots are drawn by hand on the 15 grid, not shrunk.
+- An app icon holds one idea. It is seen at about 50 points in the Dock, so a dot is at least 4 px there.
+- An app icon's ground may be shaded (gradient, sheen, edge light) so it sits with the icons around it. The marks on it stay
+  square dots. Nothing else in the universe is shaded this way.
 
 ### Grid JSON
 

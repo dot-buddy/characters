@@ -17,7 +17,7 @@ Free for your own use; selling things made with it needs permission ([LICENSE.md
 | `brand/` | The logo: `dot-buddy-<lockup>-<version>.png` (8 px a dot) and `.svg` — stacked, horizontal, symbol (Pip) and wordmark, each in full colour, navy (one colour) and white (for dark grounds); `brand/styles/` has dressed-up wordmarks for titles and events, and `dot-buddy-brand-sheet.png` shows the brand on one page. How to use them: [BRAND.md](BRAND.md) |
 | `goods/` | Pip ready for print shops (16 px a dot, `-preview.png` beside each): laser engraving, two-colour screen print, a solid silhouette, a colour cut-out for acrylic charms, and the party pose for engraving |
 | `grids/` | Small hand-drawn pictures on the 15-dot grid as JSON (rows of letters and a palette), for apps that draw them in code. The same pictures are in `svg/`. Drawn by `tools/grid.py` |
-| `apps/` | App icons for other Dot Buddy products, drawn on the dot grid: `apps/pipden/icon-1024.png` for pipden, the terminal. Drawn by `tools/grid.py` |
+| `apps/` | App icons for other Dot Buddy products: `apps/pipden/icon-1024.png` for pipden, the terminal, whose prompt `>_` is Pip's winking eyes. Drawn by `tools/pipden_icon.py` |
 | `tokens/` | Design tokens for every Dot Buddy product (DTCG format): raw colours, day and night meanings, and each product's own values. `tokens/dist/` has them built as CSS, Swift and JSON. How they fit: [UNIVERSE.md](UNIVERSE.md) |
 | `brand.json` | The brand in one file: name, colours, type, Pip's colour parts, the logo's rules and print processes. [BRAND.md](BRAND.md) explains it |
 | `kit.json` | The characters' names, poses and emoji, read by the gallery page |
@@ -30,11 +30,12 @@ part of the kit.
 The files are drawn from the app's own sprites, so the kit matches the app exactly. After a character changes:
 
 ```sh
-python3 -m venv /tmp/kit && /tmp/kit/bin/pip install pillow fonttools brotli
+python3 -m venv /tmp/kit && /tmp/kit/bin/pip install pillow numpy fonttools brotli
 DOTBUDDY_SRC=~/dot-buddy /tmp/kit/bin/python design/tools/kit.py    # needs a built bin/DotBuddy in that checkout
 /tmp/kit/bin/python design/tools/font.py
 /tmp/kit/bin/python design/tools/mascot.py                          # Pip at 64 dots (no app checkout needed)
 DOTBUDDY_SRC=~/dot-buddy /tmp/kit/bin/python design/tools/platform.py  # design/platform/, after kit.py
 /tmp/kit/bin/python design/tools/brand.py                          # design/brand/ and design/goods/ from brand.json, and BRAND.md's tables
+/tmp/kit/bin/python -I design/tools/pipden_icon.py                # design/apps/pipden/ (no app checkout needed)
 python3 -I design/tools/tokens.py                                   # design/tokens/dist/, after checking contrast (no packages needed)
 ```
