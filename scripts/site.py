@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "dot-buddy/characters"
-APP = "https://doldoldol21.github.io/dot-buddy/"                                   # the app's own page (download, brew, what it does)
+APP = "https://dot-buddy.github.io/"                                   # the app's own page (download, brew, what it does)
 APP_KO = APP + "ko/"
 SITE = "https://dot-buddy.github.io/characters/"
 ICON = "https://raw.githubusercontent.com/doldoldol21/dot-buddy/main/docs/media/icon.png"
