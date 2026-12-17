@@ -2,9 +2,9 @@
 
 English | [한국어](README.ko.md)
 
-[App](https://github.com/doldoldol21/dot-buddy) · **Characters** · [Gallery](https://dot-buddy.github.io/characters/)
+[App](https://github.com/dot-buddy/dot-buddy) · **Characters** · [Gallery](https://dot-buddy.github.io/characters/)
 
-Characters people drew for [Dot Buddy](https://github.com/doldoldol21/dot-buddy), the pixel desktop pet that tells you when your coding agent is done.
+Characters people drew for [Dot Buddy](https://github.com/dot-buddy/dot-buddy), the pixel desktop pet that tells you when your coding agent is done.
 
 <p align="center"><a href="https://dot-buddy.github.io/"><img src="site/download.gif" width="382" alt="Download Dot Buddy, free for macOS 13 or later"></a></p>
 
@@ -45,14 +45,14 @@ Thank you to everyone who drew a character for the gallery. Draw one and you'll 
 
 ## Share your character
 
-1. Draw a character pack as described in [CHARACTERS.md](https://github.com/doldoldol21/dot-buddy/blob/main/CHARACTERS.md). The gallery needs at least `idle`, `walk`, `work`, `sleep`, `ask` and `fall` (or `jump`); every motion you add makes it livelier.
+1. Draw a character pack as described in [CHARACTERS.md](https://github.com/dot-buddy/dot-buddy/blob/main/CHARACTERS.md). The gallery needs at least `idle`, `walk`, `work`, `sleep`, `ask` and `fall` (or `jump`); every motion you add makes it livelier.
 2. Try it: drop the folder on your pet (or put it in your characters folder and choose **Reload Characters**).
 3. Fork this repo and add the folder as `packs/<name>/`. The name is 2–32 characters of `a-z`, `0-9` and `-`, and can't be a built-in character's name (pip, mandu, acorn, sprout, cloud, candle, pebble). One character per pull request, and nothing outside its folder.
 4. Open a pull request. CI checks the pack, loads it in the app and attaches its preview (the `previews` artifact on the run). After the merge, CI draws the preview and adds it to the gallery, the site and the in-app list, and you to the [artists](#artists).
 
 ### chara.json
 
-On top of the [usual keys](https://github.com/doldoldol21/dot-buddy/blob/main/CHARACTERS.md#charajson), a pack here needs three more:
+On top of the [usual keys](https://github.com/dot-buddy/dot-buddy/blob/main/CHARACTERS.md#charajson), a pack here needs three more:
 
 ```json
 {
@@ -81,7 +81,7 @@ Fan art also adds `"based_on": "Character (Series)"`.
 - **Official characters** <img src="site/official.svg" width="14" height="14" alt="Official"> are the ones the Dot Buddy team drew. Other packs can't use their names or call themselves official, and a pack that looks like one (flipped, moved or resized too) waits for a maintainer to compare them.
 - **Fan art is welcome** if you drew it and fill in `based_on`. The original character belongs to its owner; your `license` covers only your drawing.
 - Only you can change your pack: CI checks that `author` is the GitHub account opening the pull request.
-- Only `chara.json` and `<motion>.png` files (motion names are in [CHARACTERS.md](https://github.com/doldoldol21/dot-buddy/blob/main/CHARACTERS.md#motion-names)). No other files.
+- Only `chara.json` and `<motion>.png` files (motion names are in [CHARACTERS.md](https://github.com/dot-buddy/dot-buddy/blob/main/CHARACTERS.md#motion-names)). No other files.
 - Frames are at most 30×32 dots, every motion uses the same frame size, at most 16 frames per motion.
 - Each file is at most 64 KB and the pack at most 512 KB. Pixel art is usually far smaller.
 - Keep it friendly: no violent, sexual or hateful content.

@@ -2,9 +2,9 @@
 
 [English](README.md) | 한국어
 
-[앱](https://github.com/doldoldol21/dot-buddy/blob/main/README.ko.md) · **캐릭터** · [갤러리](https://dot-buddy.github.io/characters/ko/)
+[앱](https://github.com/dot-buddy/dot-buddy/blob/main/README.ko.md) · **캐릭터** · [갤러리](https://dot-buddy.github.io/characters/ko/)
 
-[도트 친구](https://github.com/doldoldol21/dot-buddy)(Dot Buddy)에 쓸 수 있게 사람들이 그린 캐릭터예요. 도트 친구는 코딩 에이전트가 끝나면 알려 주는 맥 바탕화면 도트 펫이에요.
+[도트 친구](https://github.com/dot-buddy/dot-buddy)(Dot Buddy)에 쓸 수 있게 사람들이 그린 캐릭터예요. 도트 친구는 코딩 에이전트가 끝나면 알려 주는 맥 바탕화면 도트 펫이에요.
 
 <p align="center"><a href="https://dot-buddy.github.io/ko/"><img src="site/download.ko.gif" width="382" alt="도트 친구 다운로드, macOS 13 이상 무료"></a></p>
 
@@ -32,14 +32,14 @@ Slack·Discord 이모지, 칼선 스티커, 크게 뽑아도 선명한 SVG, 특�
 
 ## 내 캐릭터 올리기
 
-1. [CHARACTERS.ko.md](https://github.com/doldoldol21/dot-buddy/blob/main/CHARACTERS.ko.md) 대로 캐릭터 꾸러미를 그려요. 갤러리에 올리려면 `idle`, `walk`, `work`, `sleep`, `ask`, `fall`(또는 `jump`)은 있어야 하고, 동작을 더 그릴수록 더 생생해져요.
+1. [CHARACTERS.ko.md](https://github.com/dot-buddy/dot-buddy/blob/main/CHARACTERS.ko.md) 대로 캐릭터 꾸러미를 그려요. 갤러리에 올리려면 `idle`, `walk`, `work`, `sleep`, `ask`, `fall`(또는 `jump`)은 있어야 하고, 동작을 더 그릴수록 더 생생해져요.
 2. 펫에 폴더를 끌어다 놓아 써 봐요(캐릭터 폴더에 넣고 **캐릭터 다시 읽기** 를 눌러도 돼요).
 3. 이 레포를 포크해서 `packs/<이름>/` 으로 폴더를 넣어요. 이름은 `a-z`, `0-9`, `-` 로 2~32자이고, 기본 캐릭터 이름(pip, mandu, acorn, sprout, cloud, candle, pebble)은 못 써요. 풀 리퀘스트 하나에 캐릭터 하나, 그 폴더 밖은 건드리지 않아요.
 4. 풀 리퀘스트를 열어요. CI 가 꾸러미를 검사하고 앱으로 읽어 본 뒤 미리보기를 붙여요(실행 결과의 `previews` 아티팩트). 머지되면 CI 가 미리보기를 그리고 갤러리·사이트·앱 목록에 넣고, [그려 주신 분들](#그려-주신-분들)에 이름을 올려요.
 
 ### chara.json
 
-[원래 키](https://github.com/doldoldol21/dot-buddy/blob/main/CHARACTERS.ko.md#charajson)에 세 가지를 더 넣어요.
+[원래 키](https://github.com/dot-buddy/dot-buddy/blob/main/CHARACTERS.ko.md#charajson)에 세 가지를 더 넣어요.
 
 ```json
 {
@@ -68,7 +68,7 @@ Slack·Discord 이모지, 칼선 스티커, 크게 뽑아도 선명한 SVG, 특�
 - **공식 캐릭터** <img src="site/official.svg" width="14" height="14" alt="공식">는 도트 친구 팀이 그린 캐릭터예요. 다른 꾸러미는 공식 캐릭터의 이름을 쓰거나 공식이라고 할 수 없고, 공식 캐릭터와 닮은 꾸러미(뒤집거나 옮기거나 크기만 바꾼 것 포함)는 메인테이너가 비교한 뒤에 받아요.
 - **팬아트도 받아요.** 직접 그리고 `based_on` 을 적으면 돼요. 원작 캐릭터의 권리는 원작자에게 있고, `license` 는 내가 그린 그림에만 적용돼요.
 - 내 꾸러미는 나만 고칠 수 있어요. CI 가 `author` 와 풀 리퀘스트를 연 GitHub 계정이 같은지 봐요.
-- 파일은 `chara.json` 과 `<동작>.png` 만(동작 이름은 [CHARACTERS.ko.md](https://github.com/doldoldol21/dot-buddy/blob/main/CHARACTERS.ko.md)). 다른 파일은 안 돼요.
+- 파일은 `chara.json` 과 `<동작>.png` 만(동작 이름은 [CHARACTERS.ko.md](https://github.com/dot-buddy/dot-buddy/blob/main/CHARACTERS.ko.md)). 다른 파일은 안 돼요.
 - 칸 크기는 30×32 도트 이하, 모든 동작이 같은 칸 크기, 동작 하나에 16칸까지.
 - 파일 하나 64 KB, 꾸러미 전체 512 KB 까지. 도트 그림은 보통 훨씬 작아요.
 - 폭력·선정·혐오 내용은 안 돼요.

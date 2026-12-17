@@ -30,6 +30,6 @@ python3 -I scripts/site.py _site && open _site/index.html                 # the 
 
 On a pull request, CI checks packs with the checker from `main`, so a change to `scripts/packs.py` takes effect after it's merged.
 
-Problems with the app itself go to [the app repo's issues](https://github.com/doldoldol21/dot-buddy/issues).
+Problems with the app itself go to [the app repo's issues](https://github.com/dot-buddy/dot-buddy/issues).
 
 Everyone here follows the [code of conduct](https://github.com/dot-buddy/.github/blob/main/CODE_OF_CONDUCT.md).

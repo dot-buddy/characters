@@ -15,7 +15,7 @@ Contributors only add packs/<id>/ (chara.json + PNGs). preview.gif, index.json a
 the merge, so a pull request never needs to touch them. Standard library only.
 
 The motion names come from the app's source: DOTBUDDY_SRC=<a dot-buddy checkout>, or else Sources/Charas.swift is read
-from github.com/doldoldol21/dot-buddy. PACKS_ROOT=<dir> checks another checkout with this copy of the script
+from github.com/dot-buddy/dot-buddy. PACKS_ROOT=<dir> checks another checkout with this copy of the script
 (CI runs the base branch's script on a pull request, so a pull request can't loosen its own checks).
 """
 import hashlib, json, os, re, struct, subprocess, sys, urllib.request, zlib
@@ -25,7 +25,7 @@ COMMUNITY = os.path.join(HERE, "packs")
 INDEX = os.path.join(COMMUNITY, "index.json")
 README = os.path.join(HERE, "README.md")
 README_KO = os.path.join(HERE, "README.ko.md")
-APP_SRC = "https://raw.githubusercontent.com/doldoldol21/dot-buddy/main/Sources/Charas.swift"
+APP_SRC = "https://raw.githubusercontent.com/dot-buddy/dot-buddy/main/Sources/Charas.swift"
 
 ID = re.compile(r"^[a-z0-9][a-z0-9-]{1,31}$")
 RESERVED = {"pip", "acorn", "mandu", "sprout", "cloud", "candle", "pebble", "index", "readme"}   # the built-in characters keep their names

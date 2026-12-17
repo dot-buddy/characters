@@ -32,7 +32,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/checkout@v7
         with:
-          repository: doldoldol21/dot-buddy
+          repository: dot-buddy/dot-buddy
           path: .app
       - name: Build Dot Buddy
         working-directory: .app
@@ -103,7 +103,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/checkout@v7
         with:
-          repository: doldoldol21/dot-buddy
+          repository: dot-buddy/dot-buddy
           path: .app
       - name: Build Dot Buddy
         working-directory: .app

@@ -20,7 +20,7 @@ REPO = "dot-buddy/characters"
 APP = "https://dot-buddy.github.io/"                                   # the app's own page (download, brew, what it does)
 APP_KO = APP + "ko/"
 SITE = "https://dot-buddy.github.io/characters/"
-ICON = "https://raw.githubusercontent.com/doldoldol21/dot-buddy/main/docs/media/icon.png"
+ICON = "https://raw.githubusercontent.com/dot-buddy/dot-buddy/main/docs/media/icon.png"
 
 TEXT = {
     "en": dict(title="Dot Buddy characters", lede="Characters people drew for Dot Buddy, the pixel desktop pet that tells you when your coding agent is done.",
