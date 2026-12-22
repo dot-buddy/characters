@@ -1,0 +1,56 @@
+{
+ "name": "Tangerine",
+ "names": {
+  "en": "Tangerine",
+  "ko": "귤"
+ },
+ "frame": [
+  26,
+  26
+ ],
+ "height": 24,
+ "fps": {
+  "default": 3,
+  "walk": 8,
+  "talk": 6,
+  "wave": 5,
+  "cheer": 4,
+  "drag": 6,
+  "sleep": 1,
+  "climb": 5,
+  "hang": 2,
+  "work": 6,
+  "roll": 16,
+  "dizzy": 4,
+  "ask": 2,
+  "hum": 3,
+  "party": 6,
+  "sneak": 5,
+  "stalk": 6,
+  "spin": 8
+ },
+ "eyes": [
+  [
+   11,
+   14,
+   2,
+   3
+  ],
+  [
+   15,
+   14,
+   2,
+   3
+  ]
+ ],
+ "hat": [
+  12,
+  10
+ ],
+ "author": "doldoldol21",
+ "license": "CC-BY-4.0",
+ "description": "A plump winter tangerine with one green leaf.",
+ "descriptions": {
+  "ko": "초록 잎 하나를 단 통통한 겨울 귤"
+ }
+}
