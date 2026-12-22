@@ -98,8 +98,10 @@ jobs:
       discussions: write
     concurrency: publish
     steps:
+      # main as it is now, not at the push: this job may have waited behind another one that committed
       - uses: actions/checkout@v7
         with:
+          ref: main
           fetch-depth: 0
       - uses: actions/checkout@v7
         with:
@@ -121,7 +123,11 @@ jobs:
           git add packs README.md README.ko.md
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Update previews, index, likes and gallery"
-          git push
+          git push && exit 0
+          # Someone merged during the build. That push has its own run waiting, and it draws everything again.
+          git fetch -q origin main
+          if git merge-base --is-ancestor origin/main HEAD; then exit 1; fi
+          echo "::notice::main moved during the build, the next run updates the gallery"
       - name: Site
         run: python3 scripts/site.py _site
       - uses: actions/configure-pages@v6
