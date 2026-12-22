@@ -792,6 +792,197 @@
    "discussion": "https://github.com/dot-buddy/characters/discussions/7"
   },
   {
+   "id": "reindeer",
+   "name": "Reindeer",
+   "author": "doldoldol21",
+   "license": "CC-BY-4.0",
+   "description": "A round little reindeer with a shiny red nose.",
+   "files": [
+    {
+     "name": "ask.png",
+     "sha256": "01c6fdd9b0f039d21f78996700fd856a0e798e0c785a01a51f6ff2aff7ab1472",
+     "size": 438
+    },
+    {
+     "name": "blink.png",
+     "sha256": "42bc5bd4f8fdea147fda4c84f4142ba454ec92a95f758bbd3e51148c64ce286a",
+     "size": 340
+    },
+    {
+     "name": "chara.json",
+     "sha256": "b18f2911154fad3c80c9eec7a68df549ef5427281ff4a76292f917add0dc136a",
+     "size": 681
+    },
+    {
+     "name": "cheer.png",
+     "sha256": "cd1cbc85df2d74f425aa25c7ef4139e7b1a7cb604b42bf385ca0f1c6ff17eba0",
+     "size": 438
+    },
+    {
+     "name": "climb.png",
+     "sha256": "93b311b7a0fe8ce60f39dee848f3e4f9352fbe9e526eeda1d0b460892741f2e2",
+     "size": 445
+    },
+    {
+     "name": "crouch.png",
+     "sha256": "5ffd88cc0d1a0c6410b107ee84ab55d7bfbc930af41a2e7bb2f2c23ca85d409e",
+     "size": 309
+    },
+    {
+     "name": "dive.png",
+     "sha256": "a36fc484e6fb590d54bb2142ec157d3de6adb9197b01f7332b6b57cc27a3e6bb",
+     "size": 338
+    },
+    {
+     "name": "dizzy.png",
+     "sha256": "9e68c0cdcf1e0b371a67155022592feceda5d1c3150dd6f517ad8cde36e76cd4",
+     "size": 443
+    },
+    {
+     "name": "drag.png",
+     "sha256": "1a7c377bb1fbd62156c84513a7e97e895ef650d1f099d2c010f7a1ef7f2d4825",
+     "size": 441
+    },
+    {
+     "name": "fall.png",
+     "sha256": "b41381baf92b48bbaa61c570205938e4cd2d20ef98f9d76c86e69e7b39695964",
+     "size": 355
+    },
+    {
+     "name": "hang.png",
+     "sha256": "1a7c377bb1fbd62156c84513a7e97e895ef650d1f099d2c010f7a1ef7f2d4825",
+     "size": 441
+    },
+    {
+     "name": "happy.png",
+     "sha256": "b09adf26325e88c660f8e32daa8fc3c1c8d33490f665d1ea38261578a3c23d45",
+     "size": 362
+    },
+    {
+     "name": "hum.png",
+     "sha256": "288a51fb5c986608f84e585a8e5cf7b303fc73599ece0f99da00d37e08e6c647",
+     "size": 450
+    },
+    {
+     "name": "idle.png",
+     "sha256": "ce0831e8c53711418aae2397af7686bb3971e06dfdbde53f8c27d42cbbd8b16c",
+     "size": 446
+    },
+    {
+     "name": "jump.png",
+     "sha256": "ca74bd4341edf123a1e890be4812cf36df2f7b81aade1ebbee540c4663e9099f",
+     "size": 350
+    },
+    {
+     "name": "party.png",
+     "sha256": "7f00328f7f600b3db7db8cd4f631f29cdc549339de7ef50fdc7eb697f95b6b65",
+     "size": 514
+    },
+    {
+     "name": "peek.png",
+     "sha256": "a6a82f1d778635263919c4ce3630dd6fb27386a276e5440fe16104f491c72912",
+     "size": 349
+    },
+    {
+     "name": "petted.png",
+     "sha256": "aa3f690e6e480ee4b2a2b099084924cad924a81e4f09830c3136d7ebc3dabc91",
+     "size": 337
+    },
+    {
+     "name": "pout.png",
+     "sha256": "48f548733c0cf68c5f9e84eca5c279cbc7b5e792abfb4d6bcb4886c7affa4ebe",
+     "size": 337
+    },
+    {
+     "name": "roll.png",
+     "sha256": "24eca05d96ff4ff39c7034fb75fd8184ac0e54d398481a9db6c3a79c2b7ea514",
+     "size": 1451
+    },
+    {
+     "name": "shy.png",
+     "sha256": "4f72a8a8dfc636bb17e69912ed6cef81f0e0ba5201c47f71dcc019924f9a942f",
+     "size": 331
+    },
+    {
+     "name": "sit.png",
+     "sha256": "894c7e46434e570b031c8788b01a129b05f88615484276169adf919624046b24",
+     "size": 322
+    },
+    {
+     "name": "sleep.png",
+     "sha256": "fa2999aa7915a1f2f910f970f798a71c82a75f6df39dbc1298e982c8e2ba546c",
+     "size": 418
+    },
+    {
+     "name": "sneak.png",
+     "sha256": "212ceebfba7d15a0ecaa510232137660145d08a2e3375957fdcb5abca50f396e",
+     "size": 465
+    },
+    {
+     "name": "spin.png",
+     "sha256": "ad19997c2b3a2e681e8f4d076c671dfd233d04407367091b3cd2ee02d32b7000",
+     "size": 733
+    },
+    {
+     "name": "squish.png",
+     "sha256": "ee1a7ab6ca8c29d48357df61d73239fb60e8dc8fe672c2e8ccdde3d846fd2729",
+     "size": 296
+    },
+    {
+     "name": "stalk.png",
+     "sha256": "3090308883198a6c806d40d23d747f56fa4b7370b9b67bae0a87efe33f3fd7fd",
+     "size": 452
+    },
+    {
+     "name": "startle.png",
+     "sha256": "4a188779d11b8274a66341ccc115917da72141030ec2188e0b8a245f381f1b1a",
+     "size": 357
+    },
+    {
+     "name": "stretch.png",
+     "sha256": "c17e6f48115dcc5ae39f08769280e09ade343d700cb178f3e8562320f9c5f6a0",
+     "size": 494
+    },
+    {
+     "name": "talk.png",
+     "sha256": "d540c1371f29abd0e5254213a504112764ace8740e510957b1f09bcb21b6c84a",
+     "size": 435
+    },
+    {
+     "name": "walk.png",
+     "sha256": "b4ec7c99219eee48fd00fefe7090b45abdc95ce6d6a21dc319b1329fe9df36d1",
+     "size": 511
+    },
+    {
+     "name": "wave.png",
+     "sha256": "4bfd69ddb099e8229e68b8406d812dcff4bbfd043e9658823e849bb81d3bac9d",
+     "size": 447
+    },
+    {
+     "name": "work.png",
+     "sha256": "ab471108e641d8254672df1d070442d447f3dd4de0ba02b8bd7c87844efcad1e",
+     "size": 425
+    },
+    {
+     "name": "yawn.png",
+     "sha256": "b80a5df2a6df8b69ae928a8356613967cda7407ac815d764e1e5ae2ee9efca84",
+     "size": 582
+    }
+   ],
+   "official": true,
+   "names": {
+    "en": "Reindeer",
+    "ko": "순록"
+   },
+   "descriptions": {
+    "ko": "빨간 코가 반짝이는 동글동글한 순록"
+   },
+   "preview": "preview.gif",
+   "added": "2026-12-22",
+   "discussion": "https://github.com/dot-buddy/characters/discussions/15",
+   "likes": 0
+  },
+  {
    "id": "snowman",
    "name": "Snowman",
    "author": "doldoldol21",
@@ -981,6 +1172,197 @@
    "added": "2026-11-23",
    "likes": 0,
    "discussion": "https://github.com/dot-buddy/characters/discussions/8"
+  },
+  {
+   "id": "tangerine",
+   "name": "Tangerine",
+   "author": "doldoldol21",
+   "license": "CC-BY-4.0",
+   "description": "A plump winter tangerine with one green leaf.",
+   "files": [
+    {
+     "name": "ask.png",
+     "sha256": "c0699821c641b20b2dbe33ff903395a8554a47d12928f5c0bba92bf3eea57f72",
+     "size": 369
+    },
+    {
+     "name": "blink.png",
+     "sha256": "b6e83865308dc2df17da120850e0e3c9747ae6a4325e5b3ce195e36bfcf5a555",
+     "size": 281
+    },
+    {
+     "name": "chara.json",
+     "sha256": "3aa25a1cf964735cc7c11613203b98e98ff6f639ddeead0d878438dbf8771618",
+     "size": 675
+    },
+    {
+     "name": "cheer.png",
+     "sha256": "9744a4821443e637b4b6cf25809f95e1679491639c16893a1fa0a939ec7930f4",
+     "size": 371
+    },
+    {
+     "name": "climb.png",
+     "sha256": "8acabee9eb402207dfaf326bfbf5569fa76e236aff10872f9e5161579f398ea1",
+     "size": 371
+    },
+    {
+     "name": "crouch.png",
+     "sha256": "955f623bc51323804f9aaf9f970c680f7d12111d19643a78f99185bc53d1cb3c",
+     "size": 255
+    },
+    {
+     "name": "dive.png",
+     "sha256": "da41e251d44f4c6c02350f70ea3f683596cc371a908bb127fbccf6a3e8d73fa4",
+     "size": 273
+    },
+    {
+     "name": "dizzy.png",
+     "sha256": "60a1dbbea5cbabde33429ab36aa081595cf1cb7f7470a6ed0a70ac0644999b90",
+     "size": 361
+    },
+    {
+     "name": "drag.png",
+     "sha256": "b6c33b1f016b54fd2b576a741e24ff28720f58c7ca6443df01e2e861cbd78333",
+     "size": 390
+    },
+    {
+     "name": "fall.png",
+     "sha256": "3b15f2792b116db86f42e760160fc565dedc9bca65523a05f3c9c5c35348cd1a",
+     "size": 302
+    },
+    {
+     "name": "hang.png",
+     "sha256": "072bbabd7e84411d8df482a19ad2ee89ba6e1b0d7cf12a4041a72772013674bc",
+     "size": 365
+    },
+    {
+     "name": "happy.png",
+     "sha256": "07c052a8c7e3665b4c0e2fa341ff69a951fe686e92bfa1b6b63cc85b8ca6fd26",
+     "size": 305
+    },
+    {
+     "name": "hum.png",
+     "sha256": "ba648c72d3a011006948b73da48ada2aedf12fe3b8d2220c01455ccf61ddd926",
+     "size": 369
+    },
+    {
+     "name": "idle.png",
+     "sha256": "cb6779b546dce41f1e30d2cfc79b055ca538b6289fb58ef7ccaa0a729b815e98",
+     "size": 362
+    },
+    {
+     "name": "jump.png",
+     "sha256": "0bba4713dda05e2e011df80f4ce90dac531268531d7ac6d7253c44574a3945dd",
+     "size": 288
+    },
+    {
+     "name": "party.png",
+     "sha256": "e81e62a41fe19913a5e8ce49c8c051e5bbf548ccf5ca604517235e69f8eb1240",
+     "size": 473
+    },
+    {
+     "name": "peek.png",
+     "sha256": "75202872560b98d93d054e181804c1ad00673e06c5b45dcb40e1fa8e1db91045",
+     "size": 288
+    },
+    {
+     "name": "petted.png",
+     "sha256": "b159b61037c866aec0af1ca27b32aac65eadbbbaff9738bcd1cbebae58f9d708",
+     "size": 274
+    },
+    {
+     "name": "pout.png",
+     "sha256": "10c007964e2aa61ecbd45bb1b817936b47c5512b4f89ad2241ef7fc85072e89b",
+     "size": 279
+    },
+    {
+     "name": "roll.png",
+     "sha256": "64da4f1d37eae05e7e4aac783f4dd87fa89e4b4ad76ba64d4ef3f97af8e0a5d0",
+     "size": 1309
+    },
+    {
+     "name": "shy.png",
+     "sha256": "79fc0f87813a83c2eec8ad4a54240cda2727b7c69bca7a59f76cdecee67e3f74",
+     "size": 285
+    },
+    {
+     "name": "sit.png",
+     "sha256": "fe4fd5c4cafc2315eca24ebbdb455d7f6e271e268a1f12130a3af3dbffa7f65a",
+     "size": 273
+    },
+    {
+     "name": "sleep.png",
+     "sha256": "041c55f76cb6c84b1a0055e70f36dda96c662fa98bc66cef9aa512b57afd359f",
+     "size": 364
+    },
+    {
+     "name": "sneak.png",
+     "sha256": "ed734c1af959f601f70586a1fbee9a5cd2fc70ee79db3f701562ecddabb2d829",
+     "size": 361
+    },
+    {
+     "name": "spin.png",
+     "sha256": "4625b30c1f1fde2b7dce831b0cf837262188dd301597c4821e6f38b8388c71e5",
+     "size": 647
+    },
+    {
+     "name": "squish.png",
+     "sha256": "e0f00fbbaa06bcf7060245a9e3e2385e1d7e275ad7dafea8347933551c6982a1",
+     "size": 251
+    },
+    {
+     "name": "stalk.png",
+     "sha256": "66d4d6520ac371edafa795965a3d18f83126e189501e81e83bea3992db67d406",
+     "size": 385
+    },
+    {
+     "name": "startle.png",
+     "sha256": "4d6f8e0103019e858a9e9417da165b202a6bb67859f0866a6cc1043a20616590",
+     "size": 307
+    },
+    {
+     "name": "stretch.png",
+     "sha256": "8f9dd358bdade0dbd4d8ec093ae9e343f74772494281c51b8687646bbdc06fd0",
+     "size": 436
+    },
+    {
+     "name": "talk.png",
+     "sha256": "a7a128a7781099f1d48e1bf2eea4aa64122ab0d33e913ed793a84484ce54008a",
+     "size": 366
+    },
+    {
+     "name": "walk.png",
+     "sha256": "8f23fa0ea655c4f992673785e866ae4c15798f35ba7a54ad6ac65674802ac9d9",
+     "size": 431
+    },
+    {
+     "name": "wave.png",
+     "sha256": "0efad486becf27ecc805d337afa39c7c9e48a63add678ae17ffac5ba96de385e",
+     "size": 364
+    },
+    {
+     "name": "work.png",
+     "sha256": "61ff169539f4283bd5b76ea288a5922a5767e61c496c9fcf47885db9c60ce4a8",
+     "size": 350
+    },
+    {
+     "name": "yawn.png",
+     "sha256": "972cd52d9d29928f43be115a4fce8c0c9343fe72c20b6de295110b6011a4c026",
+     "size": 523
+    }
+   ],
+   "official": true,
+   "names": {
+    "en": "Tangerine",
+    "ko": "귤"
+   },
+   "descriptions": {
+    "ko": "초록 잎 하나를 단 통통한 겨울 귤"
+   },
+   "preview": "preview.gif",
+   "added": "2026-12-22",
+   "discussion": "https://github.com/dot-buddy/characters/discussions/16",
+   "likes": 0
   },
   {
    "id": "teacup",
