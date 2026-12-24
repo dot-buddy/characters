@@ -35,7 +35,7 @@ Made only for sponsors. [Sponsor Dot Buddy](https://github.com/sponsors/doldoldo
 
 ## Design kit
 
-Emoji for Slack and Discord, die-cut stickers, SVGs that stay sharp at any size, the special-day hats and a pixel font, all drawn from the app's own sprites: browse and download them on the [design kit page](https://dot-buddy.github.io/characters/design/), or see [design/](design/). Free for your own use with credit; selling things made with them needs permission ([CC BY-NC 4.0](design/LICENSE.md)).
+Emoji for Slack and Discord, die-cut stickers, SVGs that stay sharp at any size, the special-day hats, a wallpaper with a matching screen saver and a pixel font, all drawn from the app's own sprites: browse and download them on the [design kit page](https://dot-buddy.github.io/characters/design/), or see [design/](design/). Free for your own use with credit; selling things made with them needs permission ([CC BY-NC 4.0](design/LICENSE.md)).
 
 ## Artists
 

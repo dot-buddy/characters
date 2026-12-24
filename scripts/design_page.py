@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 KIT = ROOT / "design"
 ZIP = "dot-buddy-design-kit.zip"
-PARTS = ("brand", "mascot", "svg", "sticker", "emoji", "hat", "font", "goods")
+PARTS = ("brand", "mascot", "svg", "sticker", "emoji", "hat", "font", "goods", "wallpaper")
 FILES = ("README.md", "LICENSE.md", "BRAND.md", "brand.json")
 
 TEXT = {
@@ -27,6 +27,9 @@ TEXT = {
                bubble="Bubble emoji", bubble_note="The little pictures Dot Buddy puts in its speech bubbles, 128×128. The faces come in each buddy's colours.",
                stickers="Stickers", stickers_note="Die-cut stickers with a white margin around the drawing.",
                hats="Hats", hats_note="The party hat and the Santa hat the app puts on for special days.",
+               wall="Wallpaper", wall_note="Thirteen buddies as a faint print at dusk, with one awake in colour. Click one to download it.",
+               walls={"buddies-4k": "4K", "buddies-4k-portrait": "4K, upright", "buddies-macbook": "MacBook Pro 14"},
+               saver="There is a screen saver too, where they wake up and stroll about. You build it on your Mac:", saver_link="how to build it",
                font="Dot Buddy Pixel", font_note="A chunky pixel font (draft): capital and lowercase letters, digits, marks and all 11,172 Korean syllables.",
                try_="Type to try", sample="Hello, buddy! 오늘도 수고했어요", get_font="Download the font (TTF)",
                light="Dot Buddy Pixel Light", light_note="The same letters with 1-dot stems (weight 300), for lines longer than a title. Sharp at 16 px.", light_sample="Dot Buddy shows how your coding agents are doing: working, done, or waiting on you. 도트 친구가 코딩 에이전트의 상태를 알려 줘요. 2026-12-09 12:30", get_light="Download Light (TTF)",
@@ -50,6 +53,9 @@ TEXT = {
                bubble="말풍선 이모지", bubble_note="도트 친구가 말풍선에 띄우는 작은 그림이에요. 128×128이고, 얼굴은 버디마다 제 색이에요.",
                stickers="스티커", stickers_note="그림 둘레에 흰 테두리를 두른 칼선 스티커예요.",
                hats="모자", hats_note="앱이 특별한 날에 씌워 주는 파티 모자와 산타 모자예요.",
+               wall="배경화면", wall_note="해 질 녘 바탕에 버디 열셋을 흐리게 깔고, 하나만 색을 입혔어요. 누르면 받아져요.",
+               walls={"buddies-4k": "4K", "buddies-4k-portrait": "4K 세로", "buddies-macbook": "MacBook Pro 14"},
+               saver="버디들이 깨어나 돌아다니는 화면 보호기도 있어요. 맥에서 직접 빌드해요:", saver_link="빌드 방법",
                font="Dot Buddy Pixel", font_note="굵은 픽셀 폰트 시안이에요. 영문 대소문자·숫자·기호와 한글 11,172자가 모두 들어 있어요.",
                try_="입력해 보기", sample="안녕, 버디! 오늘도 수고했어요 12:30", get_font="폰트 받기 (TTF)",
                light="Dot Buddy Pixel Light", light_note="같은 글자를 세로획 1점으로 줄인 굵기(300)예요. 제목보다 긴 줄에 써요. 16px에서 선명해요.", light_sample="도트 친구가 코딩 에이전트의 상태를 알려 줘요. 작업 중, 끝남, 기다리는 중. Dot Buddy shows how your agents are doing. 2026-12-09 12:30", get_light="Light 받기 (TTF)",
@@ -92,6 +98,8 @@ html:lang(ko) body { word-break: keep-all; }
 .hats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
 .hats div { display: flex; gap: 6px; justify-content: center; align-items: flex-end; padding: 12px 6px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
 .hats img { flex: 1 1 0; min-width: 0; height: 96px; object-fit: contain; object-position: bottom; }
+.walls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; margin: 0 0 12px; }
+.walls a { font-size: 13px; } .walls img { display: block; height: 220px; width: auto; max-width: 100%; object-fit: contain; border-radius: 8px; margin-bottom: 4px; }
 .logos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 0 0 12px; }
 .logos figure { margin: 0; display: grid; place-items: center; min-height: 150px; padding: 20px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
 .logos figure.dark { background: var(--navy); border-color: var(--navy); }
@@ -191,6 +199,7 @@ def design_page(lang, kit, css, icon, app, repo, site):
                      for k, v in brand["styles"].items() if isinstance(v, dict))
     hats = "".join(f'<div><img class="px" src="{a}hat/{c["id"]}-party.png" alt="{name(c)} {t["party"]}" loading="lazy">'
                    f'<img class="px" src="{a}hat/{c["id"]}-santa.png" alt="{name(c)} {t["santa"]}" loading="lazy"></div>' for c in chars if c.get("hats"))
+    walls = "".join(f'<a href="{a}wallpaper/{w}.png" download><img src="{a}wallpaper/{w}.png" alt="{t["wall"]} {e(n)}" loading="lazy">{e(n)}</a>' for w, n in t["walls"].items())
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -246,6 +255,10 @@ def design_page(lang, kit, css, icon, app, repo, site):
 
 <section class="kit" id="hats"><h2>{t["hats"]}</h2><p class="note">{e(t["hats_note"])}</p>
 <div class="hats">{hats}</div></section>
+
+<section class="kit" id="wallpaper"><h2>{t["wall"]}</h2><p class="note">{e(t["wall_note"])}</p>
+<div class="walls">{walls}</div>
+<p class="note">{e(t["saver"])} <a href="https://github.com/{repo}/tree/main/design#screen-saver">{t["saver_link"]}</a></p></section>
 
 <section class="kit font" id="font"><h2>{t["font"]}</h2><p class="note">{e(t["font_note"])}</p>
 <label for="try">{t["try_"]}</label><input id="try" value="{e(t["sample"])}" maxlength="60" autocomplete="off">
