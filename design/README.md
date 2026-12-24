@@ -16,6 +16,8 @@ Free for your own use; selling things made with it needs permission ([LICENSE.md
 | `platform/` | A theme for pixel game UI documents and decks: `manifest.json` (light and dark colours, fonts, each character's motion strips with frame counts and speeds, background tiles), `pixel.css` (notched boxes, buttons, HP bars, dialogue box, speech bubble, score board, item slots, game menu), `chars/<id>/<motion>.png`, and seamless tiles in `bg/` |
 | `brand/` | The logo: `dot-buddy-<lockup>-<version>.png` (8 px a dot) and `.svg` — stacked, horizontal, symbol (Pip) and wordmark, each in full colour, navy (one colour) and white (for dark grounds); `brand/styles/` has dressed-up wordmarks for titles and events, and `dot-buddy-brand-sheet.png` shows the brand on one page. How to use them: [BRAND.md](BRAND.md) |
 | `goods/` | Pip ready for print shops (16 px a dot, `-preview.png` beside each): laser engraving, two-colour screen print, a solid silhouette, a colour cut-out for acrylic charms, and the party pose for engraving |
+| `wallpaper/` | Thirteen buddies as a faint print on a dusk gradient, with one awake in colour: `buddies-4k.png` (3840×2160), `buddies-4k-portrait.png` (2160×3840) and `buddies-macbook.png` (3024×1964, the 14-inch MacBook Pro). Each is drawn at the screen's own pixels. Drawn by `tools/wallpaper.py` |
+| `screensaver/` | The same picture as a macOS screen saver: buddies wake up one by one, and now and then one strolls past and the others wave. You build it on your Mac ([below](#screen-saver)) |
 | `grids/` | Small hand-drawn pictures on the 15-dot grid as JSON (rows of letters and a palette), for apps that draw them in code. The same pictures are in `svg/`. Drawn by `tools/grid.py` |
 | `apps/` | App icons for other Dot Buddy products: `apps/pipden/icon-1024.png` for pipden, the terminal, whose prompt `>_` is Pip's winking eyes. Drawn by `tools/pipden_icon.py` |
 | `tokens/` | Design tokens for every Dot Buddy product (DTCG format): raw colours, day and night meanings, and each product's own values. `tokens/dist/` has them built as CSS, Swift and JSON. How they fit: [UNIVERSE.md](UNIVERSE.md) |
@@ -24,6 +26,20 @@ Free for your own use; selling things made with it needs permission ([LICENSE.md
 
 The characters are the app's seven built-ins and the official packs in this repository. Packs by other artists are not
 part of the kit.
+
+## Screen saver
+
+For macOS 13 or later. It needs the Xcode command line tools (`xcode-select --install`).
+
+```sh
+design/screensaver/build.sh preview    # play it in a window first
+design/screensaver/build.sh install    # build it and put it in ~/Library/Screen Savers
+```
+
+Then choose **Dot Buddy** in System Settings → Wallpaper → Screen Saver, under Other. If the display turns off before the
+screen saver starts, set a longer time for it in System Settings → Lock Screen.
+
+To remove it, delete `~/Library/Screen Savers/DotBuddy.saver`.
 
 ## Making it again
 
@@ -37,5 +53,6 @@ DOTBUDDY_SRC=~/dot-buddy /tmp/kit/bin/python design/tools/kit.py    # needs a bu
 DOTBUDDY_SRC=~/dot-buddy /tmp/kit/bin/python design/tools/platform.py  # design/platform/, after kit.py
 /tmp/kit/bin/python design/tools/brand.py                          # design/brand/ and design/goods/ from brand.json, and BRAND.md's tables
 /tmp/kit/bin/python -I design/tools/pipden_icon.py                # design/apps/pipden/ (no app checkout needed)
+/tmp/kit/bin/python -I design/tools/wallpaper.py                    # design/wallpaper/ (no app checkout needed)
 python3 -I design/tools/tokens.py                                   # design/tokens/dist/, after checking contrast (no packages needed)
 ```

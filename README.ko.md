@@ -20,7 +20,7 @@
 
 ## 디자인 키트
 
-Slack·Discord 이모지, 칼선 스티커, 크게 뽑아도 선명한 SVG, 특별한 날 모자, 픽셀 폰트를 앱의 도트 그대로 뽑아 두었어요. [디자인 키트 페이지](https://dot-buddy.github.io/characters/ko/design/)에서 보고 받거나 [design/](design/) 폴더를 보세요. 출처를 밝히면 개인 용도로 자유롭게 쓸 수 있고, 만든 물건을 팔려면 먼저 허락을 받아 주세요([CC BY-NC 4.0](design/LICENSE.md)).
+Slack·Discord 이모지, 칼선 스티커, 크게 뽑아도 선명한 SVG, 특별한 날 모자, 배경화면과 짝이 되는 화면 보호기, 픽셀 폰트를 앱의 도트 그대로 뽑아 두었어요. [디자인 키트 페이지](https://dot-buddy.github.io/characters/ko/design/)에서 보고 받거나 [design/](design/) 폴더를 보세요. 출처를 밝히면 개인 용도로 자유롭게 쓸 수 있고, 만든 물건을 팔려면 먼저 허락을 받아 주세요([CC BY-NC 4.0](design/LICENSE.md)).
 
 ## 그려 주신 분들
 
