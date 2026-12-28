@@ -21,6 +21,7 @@ Free for your own use; selling things made with it needs permission ([LICENSE.md
 | `grids/` | Small hand-drawn pictures on the 15-dot grid as JSON (rows of letters and a palette), for apps that draw them in code. The same pictures are in `svg/`. Drawn by `tools/grid.py` |
 | `apps/` | App icons for other Dot Buddy products: `apps/pipden/icon-1024.png` for pipden, the terminal, whose prompt `>_` is Pip's winking eyes. Drawn by `tools/pipden_icon.py` |
 | `tokens/` | Design tokens for every Dot Buddy product (DTCG format): raw colours, day and night meanings, and each product's own values. `tokens/dist/` has them built as CSS, Swift and JSON. How they fit: [UNIVERSE.md](UNIVERSE.md) |
+| `site/` | What the web pages share: `shell.py` (top bar, opening, closing band, footer), `shell.css`, `doc.py` (pages made from Markdown files), and `preview.py`, which builds all three sites and serves them together |
 | `brand.json` | The brand in one file: name, colours, type, Pip's colour parts, the logo's rules and print processes. [BRAND.md](BRAND.md) explains it |
 | `kit.json` | The characters' names, poses and emoji, read by the gallery page |
 

@@ -28,6 +28,7 @@ Everything lives in this repository. Products take built files from it and never
 |---|---|---|
 | Colours, type sizes, spacing | `design/tokens/` (DTCG 2025.10) | `design/tokens/dist/<product>.tokens.{css,swift,json}` |
 | Characters, the pixel font, the logo | `design/`, `packs/` | SVG, PNG, `.woff2`, and grid JSON |
+| The web pages' top bar, footer and styles | `design/site/` | `shell.py`, imported by each product's `scripts/site.py` |
 
 A change goes: sketch → owner's OK → source → `python3 -I design/tools/tokens.py` → one pull request per product.
 The tool checks contrast before it writes anything, and CI runs it again on every change to the tokens. Each release is tagged (`tokens-v1.0.0`).
@@ -107,6 +108,23 @@ The universe uses Dot Buddy Pixel for titles, labels and numbers, and the system
 In an app's interface, the pixel font is for short English words and numbers. Names people type, and long Korean, use the
 system font: at 16 px a line of pixel Hangul is hard to read.
 A product that ships the font carries its own copy of the licence (see [FONT.md](FONT.md)).
+
+## Web pages
+
+Every page under https://dot-buddy.github.io/ uses the same shell (`design/site/shell.py`), so the same thing is in the same place on all of them.
+
+| Place | What's there |
+|---|---|
+| Top bar, left | The apps, each with its own icon, always in the same order. The one you are in is darker |
+| Top bar, middle | The pages of the app you are in, and only those. The current page is underlined |
+| Top bar, right | The other language, the page's source on GitHub, and a button to get the app |
+| Opening of an app's page | Icon and name, headline, install command with a copy button, one picture |
+| Above the footer | A card for each app, and sponsoring |
+| Footer | Every page of every app, the same on all pages, then the page's own small print |
+
+A new app or page is added once, in `APPS`, `PAGES` and `MENU` in `shell.py`. A menu entry is a page, never a spot inside one, so that exactly
+one entry is current. A page's own script writes only what is its own; text that lives in a repository's Markdown goes through `doc.py`.
+The pages follow `main`, not a tag, so that the menus never differ from each other.
 
 ## Outside the universe
 

@@ -1,0 +1,77 @@
+/* What every Dot Buddy page shares: colours, type, the top bar, the opening of an app's page, the closing band and the footer.
+   shell.py puts the colour tokens (design/tokens/dist/dot-buddy.tokens.css) in front of this. */
+@font-face { font-family: "Dot Buddy Pixel"; src: url("/characters/design/font/DotBuddyPixel.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+:root { --fg: var(--ink); --muted: var(--ink-muted); --card: var(--surface); --chip: var(--surface-sunk); --code: var(--surface-sunk); --link: #0b62d6; --btn: #1f3554; --btn-ink: #fbfaf7; --page: 1080px; }
+@media (prefers-color-scheme: dark) { :root { --line: #2b3a50; --link: #8fd0ff; --btn: #8fd0ff; --btn-ink: #1f3554; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", "Noto Sans KR", sans-serif; }
+:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+a { color: var(--link); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+img { max-width: 100%; height: auto; }
+code { font: .9em/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code); padding: .15em .35em; border-radius: 4px; }
+main { max-width: var(--page); margin: 0 auto; padding: 40px 16px 72px; }
+h1, h2 { font-family: "Dot Buddy Pixel", -apple-system, "Apple SD Gothic Neo", sans-serif; font-weight: 400; color: var(--ink); text-wrap: balance; }
+h1 { font-size: 48px; line-height: 1.2; margin: 0 0 12px; }
+h2 { font-size: 32px; line-height: 1.25; margin: 0 0 12px; }
+.lede { font-size: 18px; color: var(--muted); max-width: 44em; margin: 0 0 24px; text-wrap: pretty; }
+
+.db-top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.4; }
+.db-top > div { max-width: var(--page); margin: 0 auto; padding: 0 16px; min-height: 56px; display: flex; align-items: center; gap: 0 24px; }
+.db-top a { color: var(--muted); text-decoration: none; white-space: nowrap; padding: 6px 0 4px; border-bottom: 2px solid transparent; }
+.db-top a:hover { color: var(--ink); }
+.db-top nav { display: flex; align-items: center; gap: 20px; }
+.db-top .db-apps a { display: flex; align-items: center; gap: 8px; font: 400 16px/1.4 "Dot Buddy Pixel", -apple-system, "Apple SD Gothic Neo", sans-serif; }
+.db-top .db-apps img { width: 26px; height: 26px; image-rendering: pixelated; }
+.db-top .db-apps + nav { border-left: 1px solid var(--line); padding-left: 24px; }
+.db-top [aria-current] { color: var(--ink); }                          /* the app you are in, on every one of its pages */
+.db-top [aria-current="page"] { border-bottom-color: var(--accent); }
+.db-top .db-side { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+.db-btn, .db-top .db-btn { display: inline-flex; align-items: center; justify-content: center; font: inherit; font-size: 15px; font-weight: 600; line-height: 1.2; color: var(--btn-ink); background: var(--btn); border: 0; border-radius: 6px; padding: 9px 14px; text-decoration: none; cursor: pointer; }
+.db-btn:hover, .db-top .db-btn:hover { color: var(--btn-ink); opacity: .88; }
+
+.db-hero { scroll-margin-top: 72px; }
+.db-hero .db-word { display: flex; align-items: center; gap: 12px; font: 400 24px/1 "Dot Buddy Pixel", -apple-system, "Apple SD Gothic Neo", sans-serif; margin: 0 0 20px; }
+.db-hero .db-word img { width: 48px; height: 48px; image-rendering: pixelated; }
+.db-hero h1 { max-width: 20em; margin-bottom: 20px; }
+.db-cmd { display: flex; align-items: center; gap: 12px; background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: 8px 8px 8px 16px; max-width: 860px; }
+.db-cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; background: none; padding: 6px 0; font-size: 14px; }
+.db-cmd button { flex: none; min-height: 44px; padding: 0 18px; }
+.db-need { font-size: 14px; color: var(--muted); max-width: 860px; margin: 12px 0 32px; }
+.db-hero .db-shot { display: block; width: 100%; border-radius: 12px; }
+
+.db-more { width: min(var(--page) - 32px, 100% - 32px); margin: 0 auto; padding: 48px 0 56px; border-top: 1px solid var(--line); }
+.db-more > p { color: var(--muted); margin: 0 0 20px; }
+.db-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 20px; }
+.db-cards a { display: grid; grid-template-columns: 56px 1fr; gap: 0 16px; align-items: center; padding: 18px; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; }
+.db-cards a:hover { border-color: var(--line-strong); }
+.db-cards img { width: 56px; height: 56px; image-rendering: pixelated; }
+.db-cards b { display: block; font: 400 20px/1.4 "Dot Buddy Pixel", -apple-system, "Apple SD Gothic Neo", sans-serif; color: var(--ink); }
+.db-cards span span { font-size: 15px; line-height: 1.5; color: var(--muted); display: block; }
+.db-sponsor { display: block; max-width: 560px; }
+.db-sponsor img { display: block; width: 100%; image-rendering: pixelated; border-radius: 8px; }
+
+.db-foot { background: var(--surface-sunk); border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.db-foot.db-walk { margin-bottom: -72px; padding-bottom: 72px; }   /* walker.js keeps 72 px free under the page for Pip; the footer's colour goes on under him */
+.db-foot > div { max-width: var(--page); margin: 0 auto; padding: 32px 16px 40px; }
+.db-foot .db-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.db-foot b { display: block; color: var(--ink); margin: 0 0 4px; }
+.db-foot ul { list-style: none; margin: 0; padding: 0; }
+.db-foot li a { display: inline-block; padding: 4px 0; color: var(--muted); }
+.db-foot a:hover { color: var(--ink); }
+.db-foot p { margin: 24px 0 0; max-width: 60em; }
+
+@media (max-width: 900px) {
+  .db-top { position: static; } html { scroll-padding-top: 16px; }
+  .db-top > div { flex-wrap: wrap; padding-top: 8px; }
+  .db-top .db-apps + nav { order: 3; flex: 1 1 100%; border-left: 0; padding: 4px 0 8px; overflow-x: auto; }
+}
+@media (max-width: 700px) {
+  main { padding-top: 28px; } h1 { font-size: 32px; } h2 { font-size: 24px; } .lede { font-size: 17px; }
+  .db-cards { grid-template-columns: 1fr; } .db-foot .db-cols { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .db-top nav { gap: 16px; } .db-top > div { gap: 0 12px; } .db-top .db-side { gap: 12px; } .db-top .db-side .db-btn { display: none; }
+  .db-cmd { flex-direction: column; align-items: stretch; padding: 8px 12px 12px; }
+}

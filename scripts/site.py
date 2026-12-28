@@ -7,55 +7,40 @@ One page in English (/) and one in Korean (/ko/). Each pack gets its preview and
 (<id>.zip, one folder inside) that people can drop on their pet to install. Below the gallery, a showcase of the
 supporter-only characters (supporters/index.json + previews; their packs are not here, they go to sponsors).
 The design kit (design/) gets its own page in both languages (scripts/design_page.py). CI runs this after the gallery
-is updated on main (.github/workflows/packs.yml). Standard library only.
+is updated on main (.github/workflows/packs.yml). The top bar, the closing band, the footer and the base styles are
+design/site/shell.py, shared with the other Dot Buddy sites. Standard library only.
 """
 import html, json, os, shutil, sys, zipfile
-sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+sys.path[:0] = [os.path.dirname(os.path.realpath(__file__)), os.path.join(os.path.dirname(os.path.realpath(__file__)), "../design/site")]
+import shell
 from design_page import design_page, write_kit
 from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "dot-buddy/characters"
-APP = "https://dot-buddy.github.io/"                                   # the app's own page (download, brew, what it does)
-APP_KO = APP + "ko/"
 SITE = "https://dot-buddy.github.io/characters/"
-ICON = "https://raw.githubusercontent.com/dot-buddy/dot-buddy/main/docs/media/icon.png"
 
 TEXT = {
     "en": dict(title="Dot Buddy characters", lede="Characters people drew for Dot Buddy, the pixel desktop pet that tells you when your coding agent is done.",
                how="In the app: right-click the pet → Character → <b>More Characters…</b>, or download a zip here and drop it on your pet.",
-               search="Search", by="by", fan="Fan art of {}", get="Download zip", add="Add your character", app="Get Dot Buddy", dl="Download Dot Buddy, free for macOS 13 or later",
-               other="한국어", other_href="ko/", count="{} characters", empty="No match", report="Report a character",
+               search="Search", by="by", fan="Fan art of {}", get="Download zip", add="Add your character",
+               draw="Not here yet? Draw it.", draw_note="Color a few squares in your browser and watch it walk.", draw_go="Draw a buddy", count="{} characters", empty="No match", report="Report a character",
                like="Like it on GitHub (❤️ or 👍)", official="Official: drawn by the Dot Buddy team", newest="Newest", popular="Most liked", sort="Sort",
-               sponsor="Sponsor Dot Buddy and get supporter-only characters", sup="Supporter characters", sup_nav="Supporters",
+               sup="Supporter characters",
                sup_lede="Made only for sponsors. Sponsor Dot Buddy and you get all of them, and new ones show up for you first.",
-               sup_tag="Supporters only", sup_get="Sponsor to get", kit="Design kit", foot="Each character keeps the license its author chose. The original characters behind fan art belong to their owners."),
+               sup_tag="Supporters only", sup_get="Sponsor to get", foot="Each character keeps the license its author chose. The original characters behind fan art belong to their owners."),
     "ko": dict(title="도트 친구 캐릭터", lede="코딩 에이전트가 끝나면 알려 주는 맥 바탕화면 도트 펫, 도트 친구에 쓸 수 있게 사람들이 그린 캐릭터예요.",
                how="앱에서 펫을 오른쪽 클릭 → 캐릭터 → <b>다른 캐릭터 받기…</b> 로 받거나, 여기서 zip 을 받아 펫에 끌어다 놓아도 돼요.",
-               search="검색", by="그린 사람", fan="팬아트 · 원작 {}", get="zip 받기", add="내 캐릭터 올리기", app="도트 친구 받기", dl="도트 친구 다운로드, macOS 13 이상 무료",
-               other="English", other_href="../", count="캐릭터 {}개", empty="맞는 캐릭터가 없어요", report="캐릭터 신고",
+               search="검색", by="그린 사람", fan="팬아트 · 원작 {}", get="zip 받기", add="내 캐릭터 올리기",
+               draw="찾는 친구가 없으면 직접 그려요.", draw_note="브라우저에서 칸을 색칠하면 바로 걸어 다녀요.", draw_go="그리러 가기", count="캐릭터 {}개", empty="맞는 캐릭터가 없어요", report="캐릭터 신고",
                like="GitHub에서 좋아요 누르기 (❤️ 또는 👍)", official="공식: 도트 친구 팀이 그린 캐릭터", newest="최신순", popular="인기순", sort="정렬",
-               sponsor="도트 친구를 후원하면 후원자 전용 캐릭터를 드려요", sup="후원자 캐릭터", sup_nav="후원자 캐릭터",
+               sup="후원자 캐릭터",
                sup_lede="후원해 주신 분들께만 드리는 캐릭터예요. 후원하시면 전부 받을 수 있고, 새 캐릭터도 가장 먼저 받아요.",
-               sup_tag="후원자 전용", sup_get="후원하고 받기", kit="디자인 키트", foot="캐릭터마다 그린 사람이 고른 라이선스를 따라요. 팬아트의 원작 캐릭터 권리는 원작자에게 있어요."),
+               sup_tag="후원자 전용", sup_get="후원하고 받기", foot="캐릭터마다 그린 사람이 고른 라이선스를 따라요. 팬아트의 원작 캐릭터 권리는 원작자에게 있어요."),
 }
 
 CSS = """
-:root { --bg: {paper}; --fg: #1f2328; --ink: {navy}; --muted: #59636e; --line: #d8dee4; --card: #ffffff; --chip: #f2f0eb; --link: #0b62d6; --accent: {accent}; }
-@media (prefers-color-scheme: dark) { :root { --bg: #111316; --fg: #e6e8eb; --ink: #e6e8eb; --muted: #9aa4ae; --line: #30363d; --card: #171a1e; --chip: #1f242a; --link: #6cb0ff; --accent: {accent-dark}; } }
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", "Noto Sans KR", sans-serif; }
-a { color: var(--link); }
-header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 16px; padding: 10px 16px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-header .name { font-weight: 700; color: var(--fg); text-decoration: none; display: flex; align-items: center; gap: 8px; }
-header .name img { width: 24px; height: 24px; image-rendering: pixelated; }
-header nav { margin-left: auto; display: flex; gap: 16px; font-size: 14px; }
-header nav a, header .name { white-space: nowrap; }
-main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
-h1 { font-size: 36px; line-height: 1.2; margin: 8px 0 8px; }
-.lede { color: var(--muted); margin: 0 0 4px; max-width: 680px; }
 .how { margin: 0 0 24px; max-width: 680px; }
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 20px; }
 .bar input { flex: 1 1 240px; max-width: 360px; font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); }
@@ -66,7 +51,7 @@ h1 { font-size: 36px; line-height: 1.2; margin: 8px 0 8px; }
 .card .pic { background: var(--chip); }
 .card .pic img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 .card .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
-.card h2 { font-size: 17px; margin: 0; }
+.card h2 { font: 600 17px/1.5 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", "Noto Sans KR", sans-serif; margin: 0; }
 .card h2 .official { display: inline-flex; vertical-align: -2px; margin-left: 4px; }
 .card h2 .official svg { width: 16px; height: 16px; }
 .card .meta { color: var(--muted); font-size: 13px; }
@@ -77,26 +62,15 @@ h1 { font-size: 36px; line-height: 1.2; margin: 8px 0 8px; }
 .card .like:hover { color: var(--accent); }
 .card .like:focus-visible, .bar select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .bar select { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); }
-.card .get { align-self: flex-start; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--bg); background: var(--ink); padding: 6px 12px; border-radius: 8px; }
+.card .get { align-self: flex-start; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--btn-ink); background: var(--btn); padding: 6px 12px; border-radius: 8px; }
 .card .get:focus-visible, .bar input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .empty { color: var(--muted); }
-footer { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 .showcase { margin: 56px 0 0; padding: 24px 0 0; border-top: 1px solid var(--line); scroll-margin-top: 64px; }
-.showcase > h2 { font-size: 26px; margin: 0 0 4px; }
-.showcase .lede { margin: 0 0 20px; }
 .showcase .grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
 .card .tag { font-size: 12px; color: var(--ink); border: 1px solid var(--accent); border-radius: 999px; padding: 1px 8px; align-self: flex-start; }
-.ctas { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin: 4px 0 24px; } .ctas .sponsor { margin: 0; }
-.dl { display: block; max-width: 382px; } .dl img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
-.sponsor { display: block; max-width: 560px; margin: 4px 0 24px; } .sponsor img { display: block; width: 100%; height: auto; image-rendering: pixelated; border-radius: 8px; }
-@media (max-width: 600px) { h1 { font-size: 28px; } header { gap: 12px; } header nav { gap: 12px; } header nav a.long { display: none; } }
+.draw { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 20px 0 0; padding: 16px 18px; background: var(--chip); border-radius: 12px; }
+.draw b { color: var(--ink); } .draw span { flex: 1 1 280px; color: var(--muted); font-size: 15px; }
 """
-
-# Brand colours come from the design kit's brand.json (design/BRAND.md says where each goes); the rest are the page's own
-BRAND = json.loads((ROOT / "design" / "brand.json").read_text(encoding="utf-8"))["colors"]
-for key, value in {"{paper}": BRAND["paper"]["hex"], "{navy}": BRAND["navy"]["hex"], "{accent-dark}": BRAND["accent"]["dark"], "{accent}": BRAND["accent"]["hex"]}.items():
-    CSS = CSS.replace(key, value)
-
 
 JS = """
 const grid = document.getElementById('packs'), q = document.getElementById('q'), cards = [...grid.querySelectorAll('.card')], count = document.getElementById('count'), empty = document.getElementById('empty');
@@ -134,14 +108,13 @@ def showcase(lang, sups, prefix):
     if not sups:
         return ""
     t, e = TEXT[lang], html.escape
-    sponsor = "https://github.com/sponsors/doldoldol21"
     cards = []
     for c in sups:
         name = c["names"].get(lang) or c["names"]["en"]
         about = c.get("descriptions", {}).get(lang) or c.get("description", "")
         cards.append(f'<article class="card"><div class="pic"><img src="{prefix}supporters/{e(c["id"])}.gif" alt="{e(name)}" loading="lazy"></div>'
                      f'<div class="body"><h2>{e(name)}</h2><span class="tag">{t["sup_tag"]}</span><p>{e(about)}</p>'
-                     f'<div class="acts"><a class="get" href="{sponsor}">{t["sup_get"]}</a></div></div></article>')
+                     f'<div class="acts"><a class="get" href="{shell.SPONSOR}">{t["sup_get"]}</a></div></div></article>')
     return (f'<section class="showcase" id="supporters"><h2>{t["sup"]}</h2><p class="lede">{e(t["sup_lede"])}</p>'
             f'<div class="grid">\n{chr(10).join(cards)}\n</div></section>')
 
@@ -164,36 +137,19 @@ def page(lang, packs, prefix, sups=()):
         cards.append(f'<article class="card" data-text="{e(text)}" data-added="{e(p.get("added", ""))}" data-likes="{int(p.get("likes", 0))}"><div class="pic">{pic}</div><div class="body"><h2>{e(name)}{badge}</h2>'
                      f'<div class="meta">{t["by"]} <a href="https://github.com/{e(p["author"])}">@{e(p["author"])}</a> · {e(p["license"])}</div>{fan}{desc}'
                      f'<div class="acts"><a class="get" href="{prefix}{e(p["id"])}.zip" download>{t["get"]}</a>{like}</div></div></article>')
-    url = SITE + ("ko/" if lang == "ko" else "")
+    paths = shell.PAGES["characters"][:2]
+    note = f'{t["foot"]} <a href="https://github.com/{REPO}/issues/new?template=report_character.yml">{t["report"]}</a>'
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{t["title"]}</title>
-<meta name="description" content="{e(t["lede"])}">
-<link rel="canonical" href="{url}">
-<link rel="alternate" hreflang="en" href="{SITE}">
-<link rel="alternate" hreflang="ko" href="{SITE}ko/">
-<link rel="icon" href="{ICON}">
-<meta property="og:title" content="{t["title"]}">
-<meta property="og:description" content="{e(t["lede"])}">
-<meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}social-preview.png">
-<meta name="twitter:card" content="summary_large_image">
-<style>{CSS}</style>
+{shell.head(lang, t["title"], t["lede"], paths, SITE + "social-preview.png", CSS)}
 </head>
 <body>
-<header>
-  <a class="name" href="{url}"><img src="{ICON}" alt="">{t["title"]}</a>
-  <nav><a href="design/">{t["kit"]}</a><a class="long" href="#supporters">{t["sup_nav"]}</a><a href="{t["other_href"]}">{t["other"]}</a><a class="long" href="{APP_KO if lang == "ko" else APP}">{t["app"]}</a><a class="long" href="https://github.com/{REPO}">GitHub</a></nav>
-</header>
+{shell.header(lang, "characters", paths, f"https://github.com/{REPO}")}
 <main>
 <h1>{t["title"]}</h1>
 <p class="lede">{e(t["lede"])}</p>
 <p class="how">{t["how"]}</p>
-<div class="ctas"><a class="dl" href="{APP_KO if lang == "ko" else APP}"><img src="{prefix}{"download.ko.gif" if lang == "ko" else "download.gif"}" width="382" height="172" alt="{e(t["dl"])}"></a>
-<a class="sponsor" href="https://github.com/sponsors/doldoldol21"><img src="{prefix}{"sponsor.ko.gif" if lang == "ko" else "sponsor.gif"}" width="560" height="128" alt="{e(t["sponsor"])}"></a></div>
 <div class="bar">
   <input id="q" type="search" placeholder="{t["search"]}" aria-label="{t["search"]}">
   <span class="count" id="count" data-fmt="{t["count"]}">{t["count"].format(len(packs))}</span>
@@ -204,11 +160,12 @@ def page(lang, packs, prefix, sups=()):
 {chr(10).join(cards)}
 </div>
 <p class="empty" id="empty" hidden>{t["empty"]}</p>
+<div class="draw"><span><b>{t["draw"]}</b> {t["draw_note"]}</span><a class="db-btn" href="{shell.PAGES["draw"][1 if lang == "ko" else 0]}">{t["draw_go"]}</a></div>
 {showcase(lang, sups, prefix)}
 </main>
-<footer>{t["foot"]} <a href="https://github.com/{REPO}/issues/new?template=report_character.yml">{t["report"]}</a></footer>
+{shell.closing(lang)}
+{shell.footer(lang, REPO, note)}
 <script>{JS}</script>
-<script src="{prefix}walker.js" defer></script>
 </body>
 </html>
 """
@@ -242,9 +199,9 @@ def main():
             shutil.copy(f, out / f.name)
     kit = write_kit(out)                                                                # the design kit page (design/), if the kit is there
     if kit:
-        (out / "design" / "index.html").write_text(design_page("en", kit, CSS, ICON, APP, REPO, SITE))
+        (out / "design" / "index.html").write_text(design_page("en", kit, CSS, REPO, SITE))
         (out / "ko" / "design").mkdir(parents=True)
-        (out / "ko" / "design" / "index.html").write_text(design_page("ko", kit, CSS, ICON, APP, REPO, SITE))
+        (out / "ko" / "design" / "index.html").write_text(design_page("ko", kit, CSS, REPO, SITE))
     today = date.today().isoformat()
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                      + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in ["", "ko/"] + (["design/", "ko/design/"] if kit else []))

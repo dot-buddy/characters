@@ -1,13 +1,15 @@
 """The design kit page of the gallery site (/design/ and /ko/design/), built by site.py from design/kit.json.
 
 write_kit copies the kit files to <site>/design/ and zips them (dot-buddy-design-kit.zip, with the README and license);
-design_page writes one page per language. Standard library only.
+design_page writes one page per language, inside the shared shell (design/site/shell.py). Standard library only.
 """
-import html, json, shutil, zipfile
+import html, json, shutil, sys, zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 KIT = ROOT / "design"
+sys.path.insert(0, str(KIT / "site"))
+import shell
 ZIP = "dot-buddy-design-kit.zip"
 PARTS = ("brand", "mascot", "svg", "sticker", "emoji", "hat", "font", "goods", "wallpaper")
 FILES = ("README.md", "LICENSE.md", "BRAND.md", "brand.json")
@@ -15,7 +17,7 @@ FILES = ("README.md", "LICENSE.md", "BRAND.md", "brand.json")
 TEXT = {
     "en": dict(title="Dot Buddy design kit", lede="Pictures and a font to make your own Dot Buddy things: emoji for your team chat, stickers, wallpapers.",
                license='Free for your own use with credit to Dot Buddy. Selling anything made with it needs permission first (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, <a href="{license}">details</a>).',
-               zip="Download everything (zip)", gallery="Characters", other="한국어", dl="Download Dot Buddy, free for macOS 13 or later",
+               zip="Download everything (zip)",
                mascot="Pip, the mascot", mascot_note="Pip drawn large, 64×64 dots, with eight faces. Click a face to download its SVG.",
                faces={"": "smile", "happy": "happy", "surprised": "surprised", "wink": "wink", "sleepy": "sleepy", "dizzy": "dizzy", "cheer": "cheer", "party": "party"},
                brand="Brand", brand_note="The logo, colours and type, and how Pip goes onto printed things. Use the logo files as they are; the guide has the rules.",
@@ -41,7 +43,7 @@ TEXT = {
                foot="The characters are the app's seven built-ins and the official packs. Packs by other artists are not part of the kit."),
     "ko": dict(title="도트 친구 디자인 키트", lede="도트 친구로 내 물건을 만들 때 쓰는 그림과 폰트예요. 팀 채팅 이모지, 스티커, 배경화면에 써 보세요.",
                license='출처(Dot Buddy)를 밝히면 개인 용도로 자유롭게 쓸 수 있어요. 만든 물건을 팔려면 먼저 허락을 받아 주세요 (<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ko">CC BY-NC 4.0</a>, <a href="{license}">자세히</a>).',
-               zip="전체 받기 (zip)", gallery="캐릭터", other="English", dl="도트 친구 다운로드, macOS 13 이상 무료",
+               zip="전체 받기 (zip)",
                mascot="마스코트 핍", mascot_note="핍을 64×64 도트로 크게 그리고 표정 여덟 가지를 담았어요. 표정 이름을 누르면 SVG가 받아져요.",
                faces={"": "웃음", "happy": "기쁨", "surprised": "놀람", "wink": "윙크", "sleepy": "졸림", "dizzy": "어지러움", "cheer": "응원", "party": "파티"},
                brand="브랜드", brand_note="로고·색·글꼴과 굿즈에 핍을 넣는 방법이에요. 로고는 파일 그대로 쓰고, 규칙은 가이드에 있어요.",
@@ -68,17 +70,14 @@ TEXT = {
 }
 
 KIT_CSS = """
-@font-face { font-family: "Dot Buddy Pixel"; src: url("{font}.woff2") format("woff2"), url("{font}.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Dot Buddy Pixel"; src: url("{font}-Light.woff2") format("woff2"), url("{font}-Light.ttf") format("truetype"); font-weight: 300; font-display: swap; }
 @font-face { font-family: "Dot Buddy Dots"; src: url("{dots}.woff2") format("woff2"), url("{dots}.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
 .px { image-rendering: pixelated; }
 .mascot { display: block; width: 100%; max-width: 592px; height: auto; border-radius: 12px; margin-bottom: 10px; }
-html:lang(ko) body { word-break: keep-all; }
 .kit-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 0 0 8px; }
-.kit-top .get { font-size: 15px; font-weight: 600; text-decoration: none; color: var(--bg); background: var(--ink); padding: 8px 14px; border-radius: 8px; }
 .lic { max-width: 680px; margin: 0 0 8px; font-size: 14px; color: var(--muted); }
 .kit { margin: 48px 0 0; scroll-margin-top: 64px; }
-.kit > h2 { font-size: 24px; margin: 0 0 2px; }
+.kit > h2 { margin: 0 0 4px; }
 .kit > .note { color: var(--muted); margin: 0 0 16px; font-size: 14px; max-width: 680px; }
 .chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
 .chars .pic { display: grid; place-items: center; padding: 12px; }
@@ -111,7 +110,7 @@ html:lang(ko) body { word-break: keep-all; }
 .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin: 0 0 12px; }
 .swatches div { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); font-size: 13px; }
 .swatches i { display: block; height: 48px; box-shadow: inset 0 -1px 0 var(--line); }
-.swatches b, .swatches code { display: block; padding: 0 10px; } .swatches b { padding-top: 6px; } .swatches code { color: var(--muted); padding-bottom: 8px; }
+.swatches b, .swatches code { display: block; padding: 0 10px; } .swatches b { padding-top: 6px; } .swatches code { color: var(--muted); background: none; padding-bottom: 8px; }
 .brand-links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
 .brand-links .ver { color: var(--muted); }
 .font { display: grid; gap: 12px; }
@@ -128,7 +127,7 @@ html:lang(ko) body { word-break: keep-all; }
 .axes input { accent-color: var(--ink); width: 160px; }
 .axes output { font-variant-numeric: tabular-nums; min-width: 3ch; color: var(--fg); }
 .font code { font-size: 13px; color: var(--muted); }
-.font .get { justify-self: start; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--bg); background: var(--ink); padding: 6px 12px; border-radius: 8px; }
+.font .get { justify-self: start; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--btn-ink); background: var(--btn); padding: 6px 12px; border-radius: 8px; }
 """
 
 KIT_JS = """
@@ -162,13 +161,10 @@ def write_kit(out):
     return json.load(open(KIT / "kit.json", encoding="utf-8"))
 
 
-def design_page(lang, kit, css, icon, app, repo, site):
+def design_page(lang, kit, css, repo, site):
     t, e = TEXT[lang], html.escape
     a = "" if lang == "en" else "../../design/"                  # where the kit files are, from this page
-    url = site + ("design/" if lang == "en" else "ko/design/")
-    other = "../ko/design/" if lang == "en" else "../../design/"
-    root = "../" if lang == "en" else "../../"                    # the gallery's root (the download button lives there)
-    app = app if lang == "en" else app + "ko/"
+    paths = shell.PAGES["design"][:2]
     lic = f"https://github.com/{repo}/blob/main/design/LICENSE.md"
     chars = kit["characters"]
     name = lambda c: e(c["names"].get(lang) or c["names"]["en"])
@@ -200,35 +196,20 @@ def design_page(lang, kit, css, icon, app, repo, site):
     hats = "".join(f'<div><img class="px" src="{a}hat/{c["id"]}-party.png" alt="{name(c)} {t["party"]}" loading="lazy">'
                    f'<img class="px" src="{a}hat/{c["id"]}-santa.png" alt="{name(c)} {t["santa"]}" loading="lazy"></div>' for c in chars if c.get("hats"))
     walls = "".join(f'<a href="{a}wallpaper/{w}.png" download><img src="{a}wallpaper/{w}.png" alt="{t["wall"]} {e(n)}" loading="lazy">{e(n)}</a>' for w, n in t["walls"].items())
+    page_css = css + KIT_CSS.replace("{font}", a + "font/DotBuddyPixel").replace("{dots}", a + "font/DotBuddyDots") + f':root {{ --paper: {col["paper"]["hex"]}; --navy: {col["navy"]["hex"]}; }}\n'
+    note = f'{e(t["foot"])} <a href="{lic}">CC BY-NC 4.0</a>'
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{t["title"]}</title>
-<meta name="description" content="{e(t["lede"])}">
-<link rel="canonical" href="{url}">
-<link rel="alternate" hreflang="en" href="{site}design/">
-<link rel="alternate" hreflang="ko" href="{site}ko/design/">
-<link rel="icon" href="{icon}">
-<meta property="og:title" content="{t["title"]}">
-<meta property="og:description" content="{e(t["lede"])}">
-<meta property="og:url" content="{url}">
-<meta property="og:image" content="{site}social-preview.png">
-<meta name="twitter:card" content="summary_large_image">
-<style>{css}{KIT_CSS.replace("{font}", a + "font/DotBuddyPixel").replace("{dots}", a + "font/DotBuddyDots")}:root {{ --paper: {col["paper"]["hex"]}; --navy: {col["navy"]["hex"]}; }}</style>
+{shell.head(lang, t["title"], t["lede"], paths, site + "social-preview.png", page_css)}
 </head>
 <body>
-<header>
-  <a class="name" href="../"><img src="{icon}" alt="">{t["title"]}</a>
-  <nav><a href="../">{t["gallery"]}</a><a href="{other}">{t["other"]}</a><a class="long" href="{app}">Dot Buddy</a><a class="long" href="https://github.com/{repo}/tree/main/design">GitHub</a></nav>
-</header>
+{shell.header(lang, "design", paths, f"https://github.com/{repo}/tree/main/design")}
 <main>
 <h1>{t["title"]}</h1>
 <p class="lede">{e(t["lede"])}</p>
 <p class="lic">{t["license"].format(license=lic)}</p>
-<div class="ctas"><a class="dl" href="{app}"><img src="{root}{"download.ko.gif" if lang == "ko" else "download.gif"}" width="382" height="172" alt="{e(t["dl"])}"></a></div>
-<div class="kit-top"><a class="get" href="{a}dot-buddy-design-kit.zip" download>{t["zip"]}</a></div>
+<div class="kit-top"><a class="db-btn" href="{a}dot-buddy-design-kit.zip" download>{t["zip"]}</a></div>
 
 <section class="kit" id="brand"><h2>{t["brand"]}</h2><p class="note">{e(t["brand_note"])}</p>
 <div class="logos">{logos}</div>
@@ -274,7 +255,8 @@ def design_page(lang, kit, css, icon, app, repo, site):
 <code id="dots-css">font-variation-settings: "ROND" 100, "wght" 900;</code>
 <a class="get" href="{a}font/DotBuddyDots.ttf" download>{t["get_dots"]}</a></section>
 </main>
-<footer>{e(t["foot"])} <a href="{lic}">CC BY-NC 4.0</a></footer>
+{shell.closing(lang)}
+{shell.footer(lang, repo, note)}
 <script>{KIT_JS}</script>
 </body>
 </html>
