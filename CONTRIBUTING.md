@@ -29,8 +29,9 @@ python3 design/site/preview.py                                            # ever
 ```
 
 The preview needs checkouts of `dot-buddy/dot-buddy` and `dot-buddy/pipden` next to this one. The top bar, the closing band, the
-footer and the base styles are shared by all three sites and live in `design/site/`; a change there shows up on the other two
-within the hour after it's merged.
+footer and the base styles are shared by all three sites and live in `design/site/`. After a change there is merged, the other two pick
+it up at their next scheduled run, which GitHub can start hours late. To publish right away, run `gh workflow run pages.yml -R <repo>` for
+`dot-buddy/dot-buddy.github.io` and `dot-buddy/pipden`.
 
 On a pull request, CI checks packs with the checker from `main`, so a change to `scripts/packs.py` takes effect after it's merged.
 
