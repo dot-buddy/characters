@@ -63,7 +63,7 @@ in the table at the end and defined in `styles` in `brand.json`. Styles use bran
 Pip's navy, blue and the icon's yellow are the brand. The accent is only for small marks on the web pages: focus
 rings, tags, the selected state. It is too light to be text on paper (3.6:1, where text needs 4.5:1), so links stay
 blue and buttons are navy. Text on light grounds is navy or near-black. The table below lists them with their hex values.
-The web pages (the app's project page, the gallery, the design kit) read paper, navy and the accent from `brand.json`.
+The web pages take their colours from the design tokens, through the shell they share (`site/`). At night their buttons are pip-blue with navy text.
 
 ## Type
 

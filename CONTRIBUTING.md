@@ -25,8 +25,13 @@ The site is `scripts/site.py` and the checks are `scripts/packs.py`, both Python
 
 ```bash
 DOTBUDDY_SRC=<a dot-buddy checkout> python3 -I scripts/test_packs.py      # the pack rules
-python3 -I scripts/site.py _site && open _site/index.html                 # the site
+python3 design/site/preview.py                                            # every Dot Buddy site together, on localhost
 ```
+
+The preview needs checkouts of `dot-buddy/dot-buddy` and `dot-buddy/pipden` next to this one. The top bar, the closing band, the
+footer and the base styles are shared by all three sites and live in `design/site/`. After a change there is merged, the other two pick
+it up at their next scheduled run, which GitHub can start hours late. To publish right away, run `gh workflow run pages.yml -R <repo>` for
+`dot-buddy/dot-buddy.github.io` and `dot-buddy/pipden`.
 
 On a pull request, CI checks packs with the checker from `main`, so a change to `scripts/packs.py` takes effect after it's merged.
 
