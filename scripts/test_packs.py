@@ -66,6 +66,31 @@ with tempfile.TemporaryDirectory() as td:
     finally:
         cm.COMMUNITY = real
 
+# drawing needs the app, which needs a Mac: only a new or changed pack asks for it, and without the app nothing is half-written
+with tempfile.TemporaryDirectory() as td:
+    keep = {k: getattr(cm, k) for k in ("COMMUNITY", "INDEX", "README", "README_KO")}
+    try:
+        cm.COMMUNITY = os.path.join(td, "packs"); cm.INDEX = os.path.join(cm.COMMUNITY, "index.json")
+        cm.README = os.path.join(td, "README.md"); cm.README_KO = os.path.join(td, "README.ko.md")
+        for i in ids[:2]:
+            shutil.copytree(os.path.join(keep["COMMUNITY"], i), os.path.join(cm.COMMUNITY, i))
+            open(os.path.join(cm.COMMUNITY, i, "preview.gif"), "ab").close()
+        a, b = (os.path.join(cm.COMMUNITY, i) for i in ids[:2])
+        asks = lambda: [cm.stale(d, cm.listed()) for d in (a, b)]
+        check("without a list every pack needs drawing", asks(), [True, True])
+        json.dump({"version": 1, "packs": [dict(cm.entry(d), added="2026-12-01", likes=3) for d in (a, b)]}, open(cm.INDEX, "w", encoding="utf-8"))
+        check("listed packs that didn't change need no drawing", asks(), [False, False])
+        built = cm.build(); now = cm.listed()
+        check("the list is built without the app then, and keeps dates and likes", (built, [(now[i]["added"], now[i]["likes"]) for i in ids[:2]]), (True, [("2026-12-01", 3)] * 2))
+        m = json.load(open(os.path.join(a, "chara.json"), encoding="utf-8")); m["description"] = "changed"
+        json.dump(m, open(os.path.join(a, "chara.json"), "w", encoding="utf-8")); os.remove(os.path.join(b, "preview.gif"))
+        check("a changed pack and one without a preview need drawing", asks(), [True, True])
+        was = open(cm.INDEX, "rb").read()
+        check("without the app the list then stays as it was", (cm.build(), open(cm.INDEX, "rb").read() == was), (True, True))
+    finally:
+        for k, v in keep.items():
+            setattr(cm, k, v)
+
 # the pre-check comment on character pull requests (the model part runs only in CI)
 spec = importlib.util.spec_from_file_location("precheck", os.path.join(os.path.dirname(os.path.abspath(__file__)), "precheck.py"))
 pc = importlib.util.module_from_spec(spec); spec.loader.exec_module(pc)
