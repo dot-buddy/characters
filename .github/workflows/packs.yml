@@ -3,6 +3,7 @@ name: Packs
 # Pull requests: build Dot Buddy, check every pack and load it in the app, check the pull request's own rules
 # (one pack, the author's own) with the base branch's copy of the checker, and upload the changed packs' previews.
 # main: draw previews for new or changed packs, commit packs/index.json and the README gallery, then publish the site.
+# Drawing needs the app and so a Mac, which GitHub sometimes has none free of. When no pack changed it all runs on Linux.
 # Every Monday: check every pack against the app's latest main, so a change in the app that breaks a pack shows up here
 # even when nobody opens a pull request (a failed scheduled run emails the maintainers).
 # Every day: count the likes (❤️ or 👍 on each pack's discussion) into packs/index.json and publish the site again.
@@ -89,10 +90,26 @@ jobs:
           git diff packs/index.json
           gh workflow run packs.yml --ref main
 
+  look:
+    name: Look for new or changed packs
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '41 4 * * *')
+    runs-on: ubuntu-latest
+    outputs:
+      draw: ${{ steps.stale.outputs.draw }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - id: stale
+        run: |
+          packs=$(python3 scripts/packs.py stale)
+          echo "to draw: ${packs:-none}"
+          echo "draw=${packs:+true}" >> "$GITHUB_OUTPUT"
+
   publish:
     name: Update the gallery and the site
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '41 4 * * *')
-    runs-on: macos-15
+    needs: look
+    runs-on: ${{ needs.look.outputs.draw == 'true' && 'macos-15' || 'ubuntu-latest' }}
     permissions:
       contents: write
       discussions: write
@@ -108,12 +125,14 @@ jobs:
           repository: dot-buddy/dot-buddy
           path: .app
       - name: Build Dot Buddy
+        if: needs.look.outputs.draw == 'true'
         working-directory: .app
         run: APP="$RUNNER_TEMP/Dot.app" FORCE=1 ./build.sh
       - name: Previews, index and gallery
         env:
           DOTBUDDY_SRC: .app
-        run: python3 scripts/packs.py build --app .app/bin/DotBuddy
+          DRAW: ${{ needs.look.outputs.draw }}
+        run: python3 scripts/packs.py build ${DRAW:+--app .app/bin/DotBuddy}
       - name: Likes
         env:
           GITHUB_TOKEN: ${{ github.token }}

@@ -5,8 +5,10 @@
   python3 scripts/packs.py check-pr --base <sha> --author <login> [--app <DotBuddy binary> --previews <dir>]
                                                             rules for one pull request: one pack, the author's own, no generated files;
                                                             with --previews, also draw the changed packs' previews there for review
-  python3 scripts/packs.py build --app <DotBuddy binary>     check, draw packs/<id>/preview.gif with the app,
-                                                            write packs/index.json and the gallery in README.md
+  python3 scripts/packs.py stale                             list the packs whose preview.gif has to be drawn (new or changed since index.json)
+  python3 scripts/packs.py build [--app <DotBuddy binary>]   check, draw packs/<id>/preview.gif with the app,
+                                                            write packs/index.json and the gallery in README.md. Without the app
+                                                            (it runs only on a Mac) nothing is drawn: if a pack is stale, all stays as it is
   python3 scripts/packs.py likes                             give each pack a discussion (Show and tell) and write how many
                                                             people liked it (a ❤️ or 👍 on that discussion) into packs/index.json.
                                                             Needs GITHUB_TOKEN with discussions: write
@@ -359,17 +361,31 @@ def added(pid):
     return date.today().isoformat()
 
 
-def build(app):
+def listed():
+    """The packs in index.json as it is now, by id"""
+    if not os.path.exists(INDEX):
+        return {}
+    return {e["id"]: e for e in json.load(open(INDEX, encoding="utf-8")).get("packs", [])}
+
+
+def stale(d, old):
+    """A preview is drawn again only when its pack is new or changed"""
+    pid = os.path.basename(d)
+    return not os.path.exists(os.path.join(d, "preview.gif")) or pid not in old or digest(old[pid]) != digest(entry(d))
+
+
+def build(app=None):
     if not check(app):
         return False
-    old = {}
-    if os.path.exists(INDEX):
-        old = {e["id"]: e for e in json.load(open(INDEX, encoding="utf-8")).get("packs", [])}
-    out = []
+    old, out = listed(), []
+    waiting = [] if app else [os.path.basename(d) for d in packs() if stale(d, old)]
+    if waiting:                                                            # merged after this run chose a machine without the app; that merge has its own run
+        print("index and gallery left as they are, these packs need the app to draw them: " + ", ".join(waiting))
+        return True
     for d in packs():
         pid, e = os.path.basename(d), entry(d)
         gif = os.path.join(d, "preview.gif")
-        if not os.path.exists(gif) or pid not in old or digest(old[pid]) != digest(e):    # draw the preview again only when the pack changed
+        if stale(d, old):
             r = subprocess.run([app, "--demo-gif", gif, "chara:pack:" + pid], capture_output=True, timeout=120, env=dict(os.environ, DOTBUDDY_CHARAS=COMMUNITY))
             if r.returncode:                                                              # (with DOTBUDDY_CHARAS set the built-in packs aren't loaded, so ids can't clash)
                 print(f"preview for {pid} failed: {r.stderr.decode()[:200]}")
@@ -559,7 +575,11 @@ if __name__ == "__main__":
     opt = lambda k: a[a.index(k) + 1] if k in a and a.index(k) + 1 < len(a) else None
     if a[:1] == ["check-pr"] and opt("--base") and opt("--author"):
         sys.exit(0 if check_pr(opt("--base"), opt("--author"), app, opt("--previews")) else 1)
-    if a[:1] == ["build"] and app:
+    if a[:1] == ["stale"]:
+        old = listed()
+        print("\n".join(os.path.basename(d) for d in packs() if stale(d, old)))
+        sys.exit(0)
+    if a[:1] == ["build"] and (app or "--app" not in a):
         sys.exit(0 if build(app) else 1)
     if a[:1] == ["likes"]:
         sys.exit(0 if likes() else 1)
