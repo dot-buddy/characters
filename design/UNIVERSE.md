@@ -73,7 +73,7 @@ Pip's rules are the universe's rules. A new character is drawn by them.
 
 | Rule | Value |
 |---|---|
-| Grids | 15×15 for icons, 26×26 for the animated character, 64×64 for the mascot. Nothing in between |
+| Grids | 15×15 for icons, 7×7 for a one-colour mark beside a name, 26×26 for the animated character, 64×64 for the mascot. Nothing in between |
 | Scale | Whole numbers only, no smoothing |
 | Outline | 1 dot, in the darkest colour of the character's palette. Pip and Nuttle use navy `#1f3554` |
 | Light | From the upper left: a light dot there, a 1-dot shade on the right |
@@ -84,7 +84,7 @@ Pip's rules are the universe's rules. A new character is drawn by them.
   `Chara` subclass with `body()`, `back()` and `front()`; the generator draws the 33 motions and the shading.
 - A character made outside the app (`tools/nuttle.py`) imports that generator rather than copying it.
 - Characters ship as packs (`packs/<id>/`). `scripts/packs.py check` must pass.
-- Icons smaller than 26 dots are drawn by hand on the 15 grid, not shrunk.
+- Icons smaller than 26 dots are drawn by hand on the 15 or 7 grid, not shrunk.
 - An app icon holds one idea. It is seen at about 50 points in the Dock, so a dot is at least 4 px there.
 - An app icon's ground may be shaded (gradient, sheen, edge light) so it sits with the icons around it. The marks on it stay
   square dots. Nothing else in the universe is shaded this way.

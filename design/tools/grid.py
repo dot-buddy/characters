@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hand-drawn small pictures on the 15 grid written as SVG and grid JSON.
+"""Hand-drawn small pictures on the 15 grid, or the 7 grid for marks beside a name, written as SVG and grid JSON.
 
     python3 -I design/tools/grid.py      # writes design/svg/<id>.svg and design/grids/<id>.json
 
@@ -11,7 +11,35 @@ import json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+SIZES = (7, 15)
+
 PICTURES = {
+    # The two agents, for telling their tabs apart: 7 dots, one colour, so a product can paint them in the colour of the
+    # name beside them. Claude is a speech bubble with eyes, Codex an open book. They are ours, not the companies' logos.
+    'agent-claude': dict(
+        palette={'k': '#1f3554'},
+        frames=[[
+            '.kkkkk.',
+            'k.....k',
+            'k.k.k.k',
+            'k.....k',
+            '.kkkkk.',
+            '.kk....',
+            '.k.....',
+        ]],
+        fps=0),
+    'agent-codex': dict(
+        palette={'k': '#1f3554'},
+        frames=[[
+            'kkk.kkk',
+            'k..k..k',
+            'k..k..k',
+            'k..k..k',
+            'k..k..k',
+            'kkkkkkk',
+            '...k...',
+        ]],
+        fps=0),
     # Nuttle as bigcubby's icon: big tail up behind him, holding an acorn. Outline navy like Pip.
     'nuttle-icon': dict(
         palette=dict(k='#1f3554', l='#e8b583', b='#c98a4b', s='#8f5a2e', c='#ffe9a6', e='#2b2222', p='#f08f9a',
@@ -147,7 +175,7 @@ def main():
     for pid, p in PICTURES.items():
         for f in p['frames']:
             n = len(f)
-            assert n == 15 and all(len(r) == n for r in f), pid
+            assert n in SIZES and all(len(r) == n for r in f), pid
             assert set(''.join(f)) <= set(p['palette']) | {'.'}, pid
         with open(os.path.join(ROOT, 'svg', f'{pid}.svg'), 'w') as fh:
             fh.write(svg(p['frames'][0], p['palette']))
